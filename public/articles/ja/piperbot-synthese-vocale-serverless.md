@@ -19,6 +19,10 @@ Discordボットがテキストを音声ファイルに変換する、と聞く�
 
 開発の経緯は興味深いものです。10月15日には、合成のたびにエンジン全体を起動し直さずに済む方法を探していました。翌日にはHTTP APIが登場します。そして11月14日には、eSpeakによるWebAssembly音素化、Vercel上のONNX WASM推論、Cloudflare WorkerでのDiscordインタラクション検証という、まったく異なる方式を試しました。
 
+![PiperBotの経路：キュー付きネイティブPiper推論、またはWorkerとWASM合成APIを介したDiscord interaction。](assets/editorial/piperbot-architecture.svg)
+
+*実行環境、デプロイ、キャッシュに異なるトレードオフがあります。*
+
 ## 最初の段階：フレーズごとにPiperを再起動しない
 
 最初のボットは、`discord.js`を使う常駐型のTypeScriptプロセスです。`/infer run`、`/models`、`/dataset list`、`/help`などのコマンドを提供します。ユーザーはモデルを選び、テキストを入力し、`length_scale`、`noise_scale`、`noise_w`、複数話者モデルのspeaker、文間の無音、音量など、合成パラメーターを調整できます。
@@ -104,11 +108,6 @@ Cloudflare Worker
 面白いアイデアですが、正確に説明する必要があります。これは永続データベースでも、プライバシー保護の手法でもありません。情報はインタラクションの内容に含まれ、Discordのメッセージに紐付いたままです。この仕組みは、表示状態のためにWorker側でセッションテーブルを保持せずに済むようにするものです。
 
 ## もう一つのサーバーレス体験とのつながり
-
-![PiperBotの経路：キュー付きネイティブPiper推論、またはWorkerとWASM合成APIを介したDiscord interaction。](assets/editorial/piperbot-architecture.svg)
-
-*実行環境、デプロイ、キャッシュに異なるトレードオフがあります。*
-
 
 このアーキテクチャは、別の記事で紹介した[Konosuba RPG](/blog/konosuba-rpg)を思い出させます。どちらも、Discordが署名済みHTTPインタラクションをエンドポイントに送信でき、Gateway接続を常時維持するプロセスに依存せずに済みます。両プロジェクトは、クリックごとに永続的なアプリケーション状態を持たないインタラクションの作り方を示しています。
 

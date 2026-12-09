@@ -66,14 +66,13 @@ Bir sonraki başlatmada Windows açılmadan önce katman zinciri geri yükleniyo
 
 ## Önbellek gerçekten işe yarıyor mu?
 
-![AuroFlow imaj hazırlama geçmiş ölçümleri: önbelleksiz 52,79 sn; geri yükleme dahil 42,46 sn.](assets/editorial/auroflow-benchmark.svg)
-
-*Toplam yaklaşık 39 sn geri yükleme ve 3,46 sn hazırlık içerir; Windows’un tam açılış süresi değildir.*
-
-
 Motorun ilk kıyaslama sonuçlarında, önbellek olmadan imajı hazırlamak 52,79 saniye sürüyor. Önbellekle hazırlık süresi 3,46 saniyeye düşüyor. Kulağa inanılmaz geliyor, ancak önbelleği geri yüklemenin de yaklaşık 39 saniye sürdüğünü hesaba katmak gerekiyor.
 
 Sonuçta süre 52,79 saniyeden yaklaşık 42,46 saniyeye iniyor, yani %20'ye yakın bir azalma var. Bunlar Windows'un tamamen açılma süresini ölçmüyor. Bu ayrımı özellikle önemli buluyorum; başka bir yere taşınan işin maliyetini hesaba katmayan bir kıyaslama oldukça yanıltıcı bir izlenim verebilir.
+
+![AuroFlow imaj hazırlama geçmiş ölçümleri: önbelleksiz 52,79 sn; geri yükleme dahil 42,46 sn.](assets/editorial/auroflow-benchmark.svg)
+
+*Toplam yaklaşık 39 sn geri yükleme ve 3,46 sn hazırlık içerir; Windows’un tam açılış süresi değildir.*
 
 Belgelenen ilk fark yedeği yaklaşık 17 saniye sürüyor. Workflow bu işlem için bir zaman aralığı ayırıyor: yapılandırılmış azami süre 300 dakika olduğunda 287. dakikada ACPI üzerinden kapatma istiyor. Düzgün kapatma başarısız olursa tutarsız olabilecek bir diski yayımlamamayı tercih ediyor.
 

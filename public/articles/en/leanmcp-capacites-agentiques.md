@@ -45,11 +45,6 @@ The server therefore doesn't have to guess what "check the machine" means. It ex
 
 ## The first prototype was in Python
 
-![LeanMCP historical RSS observations: Python plus uv approached 97 MiB and native C++ was observed at 9.3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
-
-*These readings were not controlled or collected as a like-for-like benchmark.*
-
-
 The story began with a Python version built on FastMCP and Uvicorn. It let me quickly put together HTTP transport, MCP handling, and practical diagnostic tools. The reference repository remained a separate prototype, with no useful public Git history, so the details of this first stage come from its code and README, not a commit timeline.
 
 This version used Streamable HTTP, a `/mcp` URL, and a token passed as a query parameter. The server compared the token and could expose several tools: listing commands, running a predefined action, inspecting temporary files, and offering cleanup with a preview. An arbitrary shell tool was available as an explicitly enabled option, with a clear warning about its privileges.
@@ -63,6 +58,11 @@ The goal wasn't to prove that C++ is always better. I mainly wanted to understan
 The public [LeanMCP](https://github.com/fox3000foxy/LeanMCP) repository contains a C++20 implementation that uses json-c and OpenSSL, among other things. The server opens a local socket, handles HTTP requests, verifies the token, and speaks JSON-RPC/MCP. The code is short compared with a full Python web stack, but "short" does not automatically mean "safe" or "complete."
 
 The native binary observed in the working tree is about 136 KiB. That's the size of one specific executable, built with one specific configuration. It is not the total installation size, nor the size of shared libraries, configuration files, system commands it invokes, or development tools. The 9.3 MiB figure mentioned for native RSS comes from a historical measurement and should not be confused with the size of this binary. The two values answer different questions.
+
+![LeanMCP historical RSS observations: Python plus uv approached 97 MiB and native C++ was observed at 9.3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*These readings were not controlled or collected as a like-for-like benchmark.*
+
 
 Likewise, the Python and C++ memory observations are not a reproducible "all else being equal" benchmark. Versions, included processes, loaded libraries, sessions, and the timing of the measurement can all change RSS. I consider them clues that motivated a prototype, not a promise of gains for any deployment.
 

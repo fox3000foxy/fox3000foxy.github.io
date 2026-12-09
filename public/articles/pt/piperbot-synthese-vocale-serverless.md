@@ -19,6 +19,10 @@ Esse foi o caminho que explorei com o [PiperBot](https://github.com/fox3000foxy/
 
 A cronologia é bastante reveladora. Em 15 de outubro, eu já tentava evitar reiniciar todo o mecanismo a cada síntese. No dia seguinte, surgiu a API HTTP. Em 14 de novembro, testei um caminho completamente diferente: fonemização eSpeak em WebAssembly, inferência ONNX WASM na Vercel e interações do Discord verificadas em um Cloudflare Worker.
 
+![Caminhos do PiperBot: inferência Piper nativa em fila ou interações Discord por Worker e API WASM.](assets/editorial/piperbot-architecture.svg)
+
+*Os caminhos têm compromissos diferentes de execução, implantação e cache.*
+
 ## Primeira etapa: não reiniciar o Piper para cada frase
 
 A primeira versão do bot é um processo TypeScript persistente com `discord.js`. Ela oferece comandos como `/infer run`, `/models`, `/dataset list` e `/help`. A pessoa escolhe um modelo, digita um texto e pode ajustar vários parâmetros de síntese: `length_scale`, `noise_scale`, `noise_w`, o speaker para modelos com várias vozes, o silêncio entre frases ou o volume.
@@ -104,11 +108,6 @@ As respostas de `/models` e `/dataset` podem ser paginadas com botões. O estado
 É uma ideia interessante, mas precisa ser descrita com precisão. Isso não é um banco de dados durável nem uma técnica de privacidade. A informação está no conteúdo da interação e continua associada à mensagem do Discord. O mecanismo evita manter uma tabela de sessões no Worker para esse estado de apresentação.
 
 ## A ligação com outra experiência serverless
-
-![Caminhos do PiperBot: inferência Piper nativa em fila ou interações Discord por Worker e API WASM.](assets/editorial/piperbot-architecture.svg)
-
-*Os caminhos têm compromissos diferentes de execução, implantação e cache.*
-
 
 Essa arquitetura me lembra o [Konosuba RPG](/blog/konosuba-rpg), que descrevi em outro artigo. Nos dois casos, o Discord pode enviar interações HTTP assinadas a um endpoint, e a aplicação evita depender de um processo que mantenha uma conexão Gateway aberta o tempo todo. Os dois projetos mostram como criar interações sem estado persistente da aplicação para cada clique.
 

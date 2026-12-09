@@ -19,6 +19,10 @@ authors:
 
 项目的时间线颇能说明问题。10 月 15 日，我已经在尝试避免每次合成时都重新启动整个引擎。第二天，HTTP API 出现了。到了 11 月 14 日，我开始测试一条完全不同的路线：用 WebAssembly 运行 eSpeak 音素转换，在 Vercel 上使用 ONNX WASM 推理，并在 Cloudflare Worker 中验证 Discord 交互请求。
 
+![PiperBot 路径：排队的原生 Piper 推理，或通过 Worker 与 WASM 合成 API 处理 Discord 交互。](assets/editorial/piperbot-architecture.svg)
+
+*两条路径在运行时、部署和缓存方面各有取舍。*
+
 ## 第一步：不要每句话都重新启动 Piper
 
 最初版本是一个使用 `discord.js` 的常驻 TypeScript 进程，提供 `/infer run`、`/models`、`/dataset list` 和 `/help` 等命令。用户可以选择模型、输入文字，还能调整多种合成参数：`length_scale`、`noise_scale`、`noise_w`、多说话人模型的 speaker、句间停顿或音量。
@@ -104,11 +108,6 @@ Cloudflare Worker
 这个想法挺有意思，但必须准确描述。它不是持久化数据库，也不是隐私技术。信息由交互内容携带，并且仍与 Discord 消息相关联。该机制只是避免为了保存这类展示状态，而在 Worker 一侧维护会话表。
 
 ## 与另一个无服务器项目的联系
-
-![PiperBot 路径：排队的原生 Piper 推理，或通过 Worker 与 WASM 合成 API 处理 Discord 交互。](assets/editorial/piperbot-architecture.svg)
-
-*两条路径在运行时、部署和缓存方面各有取舍。*
-
 
 这个架构让我想起了 [Konosuba RPG](/blog/konosuba-rpg)，我曾在另一篇文章中介绍过它。这两个项目都能让 Discord 将经过签名的 HTTP 交互请求发送到 endpoint，应用也都不依赖持续维持 Gateway 连接的进程。两者展示了如何在每次点击时都不保存持久应用状态的情况下构建交互功能。
 

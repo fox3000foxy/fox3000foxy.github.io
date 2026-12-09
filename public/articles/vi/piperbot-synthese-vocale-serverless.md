@@ -19,6 +19,10 @@ Một bot Discord chuyển văn bản thành tệp âm thanh nghe có vẻ rất
 
 Dòng thời gian khá đáng chú ý. Ngày 15 tháng 10, tôi đã tìm cách tránh khởi chạy lại toàn bộ engine mỗi lần tổng hợp. Hôm sau, API HTTP xuất hiện. Đến ngày 14 tháng 11, tôi thử một hướng hoàn toàn khác: chuyển văn bản thành âm vị bằng eSpeak qua WebAssembly, suy luận ONNX WASM trên Vercel và xác minh tương tác Discord trong một Cloudflare Worker.
 
+![Các luồng PiperBot: suy luận Piper native có hàng đợi hoặc Discord interaction qua Worker và API WASM.](assets/editorial/piperbot-architecture.svg)
+
+*Các luồng có đánh đổi khác nhau về runtime, triển khai và cache.*
+
 ## Bước đầu tiên: không khởi động lại Piper cho mỗi câu
 
 Phiên bản bot đầu tiên là một tiến trình TypeScript chạy liên tục với `discord.js`. Nó cung cấp các lệnh như `/infer run`, `/models`, `/dataset list` và `/help`. Người dùng chọn một mô hình, nhập văn bản và có thể điều chỉnh nhiều tham số tổng hợp: `length_scale`, `noise_scale`, `noise_w`, speaker cho mô hình đa giọng, khoảng lặng giữa các câu hoặc âm lượng.
@@ -104,11 +108,6 @@ Phản hồi của `/models` và `/dataset` có thể được phân trang bằn
 Đây là ý tưởng thú vị, nhưng cần mô tả chính xác. Nó không phải cơ sở dữ liệu bền vững hay kỹ thuật bảo mật thông tin. Dữ liệu được mang trong nội dung tương tác và vẫn gắn với tin nhắn Discord. Cơ chế này giúp tránh việc lưu một bảng phiên ở phía Worker cho trạng thái trình bày đó.
 
 ## Mối liên hệ với một thử nghiệm serverless khác
-
-![Các luồng PiperBot: suy luận Piper native có hàng đợi hoặc Discord interaction qua Worker và API WASM.](assets/editorial/piperbot-architecture.svg)
-
-*Các luồng có đánh đổi khác nhau về runtime, triển khai và cache.*
-
 
 Kiến trúc này khiến tôi nhớ đến [Konosuba RPG](/blog/konosuba-rpg), dự án tôi đã mô tả trong một bài viết khác. Trong cả hai trường hợp, Discord có thể gửi tương tác HTTP đã ký đến một endpoint, và ứng dụng không cần phụ thuộc vào một tiến trình luôn giữ kết nối Gateway. Cả hai dự án cho thấy cách xây dựng tương tác mà không cần trạng thái ứng dụng bền vững cho từng lần nhấp.
 

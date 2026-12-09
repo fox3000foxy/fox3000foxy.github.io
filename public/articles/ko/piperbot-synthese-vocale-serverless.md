@@ -19,6 +19,10 @@ authors:
 
 개발 순서를 보면 변화가 잘 드러납니다. 10월 15일에는 합성할 때마다 엔진 전체를 다시 실행하지 않는 방법을 찾고 있었습니다. 다음 날 HTTP API가 추가됐습니다. 11월 14일에는 완전히 다른 방식을 시험했습니다. eSpeak 음소 변환은 WebAssembly로, ONNX 추론은 Vercel에서, Discord 상호작용 검증은 Cloudflare Worker에서 처리하는 구조였습니다.
 
+![PiperBot 경로: 대기열이 있는 네이티브 Piper 추론 또는 Worker와 WASM 합성 API를 통한 Discord 상호작용.](assets/editorial/piperbot-architecture.svg)
+
+*런타임, 배포, 캐시 측면에서 서로 다른 절충점이 있습니다.*
+
 ## 첫 단계: 문장마다 Piper를 다시 시작하지 않기
 
 첫 번째 봇은 `discord.js`를 사용하는 상주 TypeScript 프로세스였습니다. `/infer run`, `/models`, `/dataset list`, `/help` 같은 명령을 제공했습니다. 사용자는 모델을 선택하고 텍스트를 입력한 뒤 여러 합성 매개변수를 조절할 수 있었습니다. 예를 들어 `length_scale`, `noise_scale`, `noise_w`, 다중 음성 모델의 speaker, 문장 사이의 무음 길이, 볼륨 등을 설정할 수 있습니다.
@@ -104,11 +108,6 @@ Cloudflare Worker
 재미있는 아이디어지만 정확하게 설명해야 합니다. 영속 데이터베이스도 아니고 개인정보 보호 기술도 아닙니다. 정보는 상호작용의 내용에 담겨 Discord 메시지와 연결된 채 남습니다. 이 방식의 목적은 표시 상태를 위해 Worker 쪽에 세션 테이블을 저장하지 않는 것입니다.
 
 ## 또 다른 서버리스 실험과의 연결점
-
-![PiperBot 경로: 대기열이 있는 네이티브 Piper 추론 또는 Worker와 WASM 합성 API를 통한 Discord 상호작용.](assets/editorial/piperbot-architecture.svg)
-
-*런타임, 배포, 캐시 측면에서 서로 다른 절충점이 있습니다.*
-
 
 이 아키텍처는 다른 글에서 소개한 [Konosuba RPG](/blog/konosuba-rpg)를 떠올리게 합니다. 두 프로젝트 모두 Discord가 서명된 HTTP 상호작용을 엔드포인트로 보내며, 애플리케이션은 Gateway 연결을 계속 유지하는 프로세스에 의존하지 않습니다. 두 사례는 클릭마다 영속적인 애플리케이션 상태를 유지하지 않고 상호작용을 구현하는 방법을 보여 줍니다.
 

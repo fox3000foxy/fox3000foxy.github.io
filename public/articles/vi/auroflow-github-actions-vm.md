@@ -66,14 +66,13 @@ QCOW2 cho phép tạo một đĩa chênh lệch tham chiếu đến ảnh nền 
 
 ## Bộ nhớ đệm có thực sự đáng dùng không?
 
-![Số đo lịch sử chuẩn bị image AuroFlow: không cache 52,79 giây; tổng có phục hồi cache 42,46 giây.](assets/editorial/auroflow-benchmark.svg)
-
-*Tổng gồm khoảng 39 giây phục hồi và 3,46 giây chuẩn bị; không phải thời gian khởi động Windows đầy đủ.*
-
-
 Các phép đo benchmark ban đầu của bộ máy cho thấy cần 52,79 giây để chuẩn bị ảnh khi không dùng bộ nhớ đệm. Khi có bộ nhớ đệm, riêng bước chuẩn bị chỉ còn 3,46 giây. Nghe thật ấn tượng, nhưng cũng cần tính thêm khoảng 39 giây để khôi phục bộ nhớ đệm.
 
 Tính tổng thể, thời gian giảm từ 52,79 xuống khoảng 42,46 giây, tức giảm gần 20%. Đây không phải là số đo thời gian khởi động Windows hoàn chỉnh. Tôi muốn nhấn mạnh điểm này, vì một bài benchmark bỏ qua chi phí của phần việc được chuyển sang nơi khác có thể tạo ra ấn tượng khá sai lệch.
+
+![Số đo lịch sử chuẩn bị image AuroFlow: không cache 52,79 giây; tổng có phục hồi cache 42,46 giây.](assets/editorial/auroflow-benchmark.svg)
+
+*Tổng gồm khoảng 39 giây phục hồi và 3,46 giây chuẩn bị; không phải thời gian khởi động Windows đầy đủ.*
 
 Lần sao lưu dữ liệu chênh lệch đầu tiên được ghi nhận mất khoảng 17 giây. Workflow dành riêng một khoảng thời gian cho thao tác này: với thời lượng tối đa được cấu hình là 300 phút, hệ thống gửi yêu cầu tắt máy qua ACPI sau 287 phút. Nếu không thể tắt máy đúng cách, hệ thống sẽ không công bố ảnh đĩa có thể đã bị lỗi.
 

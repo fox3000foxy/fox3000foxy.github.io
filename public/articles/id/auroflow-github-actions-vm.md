@@ -66,14 +66,13 @@ Saat dinyalakan kembali, engine memulihkan rangkaian lapisan sebelum menjalankan
 
 ## Apakah cache benar-benar sepadan?
 
-![Pengukuran historis persiapan image AuroFlow: 52,79 dtk tanpa cache, 42,46 dtk termasuk pemulihan cache.](assets/editorial/auroflow-benchmark.svg)
-
-*Total mencakup sekitar 39 dtk pemulihan dan 3,46 dtk persiapan; bukan waktu boot Windows penuh.*
-
-
 Benchmark awal engine mencatat waktu 52,79 detik untuk menyiapkan image tanpa cache. Dengan cache, proses persiapannya sendiri turun menjadi 3,46 detik. Angkanya tampak luar biasa, tetapi kita juga perlu menghitung sekitar 39 detik untuk memulihkan cache.
 
 Jadi, total waktunya turun dari 52,79 menjadi sekitar 42,46 detik, atau berkurang hampir 20 persen. Angka ini bukan pengukuran waktu boot Windows secara keseluruhan. Saya suka menegaskan perbedaan ini karena benchmark yang mengabaikan biaya pekerjaan yang dialihkan ke tempat lain bisa memberi kesan yang sangat menyesatkan.
+
+![Pengukuran historis persiapan image AuroFlow: 52,79 dtk tanpa cache, 42,46 dtk termasuk pemulihan cache.](assets/editorial/auroflow-benchmark.svg)
+
+*Total mencakup sekitar 39 dtk pemulihan dan 3,46 dtk persiapan; bukan waktu boot Windows penuh.*
 
 Penyimpanan diferensial pertama yang terdokumentasi membutuhkan sekitar 17 detik. Workflow menyediakan waktu khusus untuk operasi ini: dari durasi maksimum yang disetel menjadi 300 menit, workflow meminta shutdown ACPI setelah 287 menit. Jika shutdown yang tertib gagal, engine memilih untuk tidak menerbitkan disk yang mungkin tidak konsisten.
 

@@ -45,11 +45,6 @@ Jadi, server tidak menebak arti "periksa mesin". Server menyediakan operasi bern
 
 ## Prototipe pertamanya dibuat dengan Python
 
-![Pengamatan RSS historis LeanMCP: Python dengan uv mendekati 97 MiB dan C++ native diamati pada 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
-
-*Ini bukan pengukuran terkontrol atau perbandingan setara.*
-
-
 Kisahnya dimulai dari versi Python yang menggunakan FastMCP dan Uvicorn. Versi ini memungkinkan saya merangkai transport HTTP, pengelolaan MCP, dan alat diagnostik nyata dengan cepat. Repositori acuan tetap menjadi prototipe terpisah tanpa riwayat Git publik yang bisa digunakan, jadi rincian tahap pertama ini berasal dari kode dan README-nya, bukan kronologi commit.
 
 Versi ini menggunakan Streamable HTTP, URL `/mcp`, dan token yang dikirim sebagai parameter kueri. Server membandingkan token tersebut dan dapat menyediakan beberapa alat: mencantumkan perintah, menjalankan aksi yang sudah ditentukan, memeriksa item sementara, serta menawarkan pembersihan dengan pratinjau. Alat shell sembarang tersedia sebagai opsi yang harus diaktifkan secara eksplisit, disertai peringatan jelas tentang hak aksesnya.
@@ -63,6 +58,10 @@ Tujuannya bukan membuktikan bahwa C++ selalu lebih baik. Saya terutama ingin mem
 Repositori publik [LeanMCP](https://github.com/fox3000foxy/LeanMCP) memuat implementasi C++20 yang antara lain menggunakan json-c dan OpenSSL. Server membuka socket lokal, menangani permintaan HTTP, memeriksa token, lalu berkomunikasi menggunakan JSON-RPC/MCP. Kodenya singkat dibandingkan tumpukan web Python lengkap, tetapi "singkat" tidak otomatis berarti "aman" atau "lengkap".
 
 Biner native yang diamati di pohon kerja berukuran sekitar 136 KiB. Ini ukuran satu executable tertentu yang dibuat dengan konfigurasi tertentu. Angka itu bukan ukuran keseluruhan instalasi, juga bukan ukuran pustaka bersama, berkas konfigurasi, perintah sistem yang dipanggil, atau alat pengembangan. Angka 9,3 MiB untuk RSS native berasal dari pengukuran historis dan jangan disamakan dengan ukuran biner tersebut. Keduanya menjawab pertanyaan yang berbeda.
+
+![Pengamatan RSS historis LeanMCP: Python dengan uv mendekati 97 MiB dan C++ native diamati pada 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Ini bukan pengukuran terkontrol atau perbandingan setara.*
 
 Demikian pula, pengamatan memori Python dan C++ bukan benchmark yang dapat direproduksi dengan kondisi "semua hal lainnya sama". Versi, proses yang disertakan, pustaka yang dimuat, sesi, dan waktu pengukuran dapat mengubah RSS. Saya menganggapnya sebagai petunjuk yang mendorong pembuatan prototipe, bukan janji peningkatan untuk sembarang penerapan.
 

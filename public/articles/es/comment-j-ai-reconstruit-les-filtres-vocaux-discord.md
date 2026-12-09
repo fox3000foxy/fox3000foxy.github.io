@@ -13,14 +13,14 @@ Hace unos días volví a una idea que llevaba tiempo dándome vueltas en la cabe
 
 Para situar el contexto, Discord había experimentado con filtros que transformaban la voz en directo. Algunos eran efectos de audio clásicos, otros usaban modelos neuronales. La función había desaparecido, pero yo recordaba las voces, las vistas previas y, sobre todo, los archivos que circularon en su momento.
 
-Creía que lo más difícil sería encontrar los modelos. En realidad, eso era solo el principio.
-
-## El catálogo que estuvimos a punto de perder
-
 ![Filtros de Flamingo: Vencord envía bloques del micrófono a un motor nativo para DSP o al backend MeanVC2 independiente.](assets/editorial/flamingo-architecture.svg)
 
 *La ruta MeanVC2 no restaura el pipeline neuronal histórico de Discord.*
 
+
+Creía que lo más difícil sería encontrar los modelos. En realidad, eso era solo el principio.
+
+## El catálogo que estuvimos a punto de perder
 
 Al principio buscábamos archivos ONNX cuya existencia conocíamos, pero sin las URL correctas ni un inventario aprovechable. Luego encontramos un mensaje antiguo con la información de un catálogo de marzo de 2025. Es de verdad la pieza que desbloqueó la búsqueda.
 

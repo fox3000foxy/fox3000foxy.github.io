@@ -19,6 +19,10 @@ Metni bir ses dosyasına dönüştüren bir Discord botu kulağa oldukça sırad
 
 Zaman çizelgesi oldukça açıklayıcı. 15 Ekim'de, her sentez işleminde tüm motoru yeniden başlatmaktan kaçınmanın yollarını arıyordum. Ertesi gün HTTP API ortaya çıktı. 14 Kasım'da ise tamamen farklı bir yolu denedim: WebAssembly'de eSpeak fonemleştirmesi, Vercel'de ONNX WASM çıkarımı ve Cloudflare Worker'da doğrulanan Discord etkileşimleri.
 
+![PiperBot yolları: kuyruklu yerel Piper çıkarımı veya Worker ve WASM API üzerinden Discord etkileşimleri.](assets/editorial/piperbot-architecture.svg)
+
+*Yolların çalışma zamanı, dağıtım ve önbellek ödünleşimleri farklıdır.*
+
 ## İlk adım: Her cümle için Piper'ı yeniden başlatmamak
 
 Botun ilk sürümü, `discord.js` kullanan kalıcı bir TypeScript süreciydi. `/infer run`, `/models`, `/dataset list` ve `/help` gibi komutlar sunuyordu. Kullanıcı bir model seçip metin giriyor ve sentez için `length_scale`, `noise_scale`, `noise_w`, çok sesli modellerde konuşmacı seçimi, cümleler arasındaki sessizlik veya ses düzeyi gibi çeşitli parametreleri ayarlayabiliyordu.
@@ -104,11 +108,6 @@ Cloudflare Worker
 Bu eğlenceli bir fikir, ancak doğru anlatılması gerekiyor. Kalıcı bir veritabanı ya da gizlilik tekniği değil. Bilgi, etkileşimin içeriğinde taşınıyor ve Discord mesajıyla ilişkili kalıyor. Bu yöntem, Worker tarafında sunum durumunu tutmak için bir oturum tablosu saklama ihtiyacını ortadan kaldırıyor.
 
 ## Başka bir sunucusuz deneyimle bağlantısı
-
-![PiperBot yolları: kuyruklu yerel Piper çıkarımı veya Worker ve WASM API üzerinden Discord etkileşimleri.](assets/editorial/piperbot-architecture.svg)
-
-*Yolların çalışma zamanı, dağıtım ve önbellek ödünleşimleri farklıdır.*
-
 
 Bu mimari bana başka bir yazıda anlattığım [Konosuba RPG](/blog/konosuba-rpg) projesini hatırlatıyor. Her iki durumda da Discord, imzalı HTTP etkileşimlerini bir endpoint'e gönderebiliyor ve uygulama sürekli Gateway bağlantısı tutan bir sürece bağlı kalmıyor. İki proje de her tıklama için kalıcı uygulama durumu olmadan etkileşim kurmanın yollarını gösteriyor.
 

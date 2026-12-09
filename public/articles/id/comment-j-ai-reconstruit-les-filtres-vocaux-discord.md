@@ -13,14 +13,14 @@ Beberapa hari yang lalu, saya kembali menyentuh satu ide yang sudah lama saya si
 
 Untuk konteks, Discord pernah bereksperimen dengan filter yang mengubah suara secara langsung. Sebagian adalah efek audio klasik, sebagian lainnya memakai model neural. Fitur ini sudah menghilang, tapi saya masih ingat suara-suaranya, pratinjaunya, dan terutama berkas-berkas yang sempat beredar pada masa itu.
 
-Saya mengira bagian tersulit adalah menemukan modelnya. Ternyata, itu baru saja permulaan.
-
-## Katalog yang hampir terlewat
-
 ![Filter Flamingo: Vencord mengirim blok mikrofon ke mesin native untuk DSP atau backend MeanVC2 terpisah.](assets/editorial/flamingo-architecture.svg)
 
 *Jalur MeanVC2 bukan pemulihan pipeline neural historis Discord.*
 
+
+Saya mengira bagian tersulit adalah menemukan modelnya. Ternyata, itu baru saja permulaan.
+
+## Katalog yang hampir terlewat
 
 Awalnya, kami mencari berkas ONNX yang keberadaannya sudah kami ketahui, tetapi kami tidak punya URL yang benar maupun inventaris yang bisa dipakai. Lalu kami menemukan kembali pesan lama yang berisi informasi katalog bulan Maret 2025. Barang itu benar-benar yang membuka jalannya pencarian.
 

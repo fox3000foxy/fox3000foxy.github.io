@@ -19,6 +19,10 @@ authors:
 
 ลำดับเหตุการณ์บอกอะไรได้มาก วันที่ 15 ตุลาคม ผมเริ่มหาวิธีไม่ต้องเปิดเอนจินใหม่ทุกครั้งที่สังเคราะห์เสียง วันถัดมาก็มี HTTP API ส่วนวันที่ 14 พฤศจิกายน ผมทดลองแนวทางที่ต่างออกไปโดยสิ้นเชิง นั่นคือแปลง eSpeak เป็นหน่วยเสียงด้วย WebAssembly รัน ONNX WASM บน Vercel และตรวจสอบการโต้ตอบกับ Discord ใน Cloudflare Worker
 
+![เส้นทาง PiperBot: inference Piper native แบบมีคิว หรือ Discord interactions ผ่าน Worker และ WASM API](assets/editorial/piperbot-architecture.svg)
+
+*แต่ละเส้นทางมีข้อแลกเปลี่ยนด้าน runtime การ deploy และแคชต่างกัน*
+
 ## ขั้นแรก: ไม่ต้องเปิด Piper ใหม่ทุกประโยค
 
 บอตเวอร์ชันแรกเป็นโปรเซส TypeScript ที่ทำงานต่อเนื่องและใช้ `discord.js` โดยมีคำสั่งอย่าง `/infer run`, `/models`, `/dataset list` และ `/help` ผู้ใช้เลือกโมเดล ป้อนข้อความ และปรับพารามิเตอร์การสังเคราะห์ได้หลายค่า เช่น `length_scale`, `noise_scale`, `noise_w`, speaker สำหรับโมเดลหลายเสียง ความเงียบระหว่างประโยค หรือระดับเสียง
@@ -104,11 +108,6 @@ Cloudflare Worker
 เป็นแนวคิดที่น่าสนใจ แต่ควรอธิบายให้แม่นยำ นี่ไม่ใช่ฐานข้อมูลถาวรหรือวิธีรักษาความลับ ข้อมูลอยู่ในเนื้อหาของ interaction และยังผูกกับข้อความใน Discord กลไกนี้ช่วยหลีกเลี่ยงการเก็บตารางเซสชันสำหรับสถานะการแสดงผลไว้ฝั่ง Worker
 
 ## ความเชื่อมโยงกับการทดลอง serverless อีกชิ้น
-
-![เส้นทาง PiperBot: inference Piper native แบบมีคิว หรือ Discord interactions ผ่าน Worker และ WASM API](assets/editorial/piperbot-architecture.svg)
-
-*แต่ละเส้นทางมีข้อแลกเปลี่ยนด้าน runtime การ deploy และแคชต่างกัน*
-
 
 สถาปัตยกรรมนี้ทำให้ผมนึกถึง [Konosuba RPG](/blog/konosuba-rpg) ที่ผมเขียนถึงในอีกบทความหนึ่ง ทั้งสองกรณี Discord ส่ง interaction HTTP ที่ลงลายเซ็นมายัง endpoint ได้ และแอปพลิเคชันไม่ต้องพึ่งโปรเซสที่เปิดการเชื่อมต่อ Gateway ค้างไว้ตลอดเวลา ทั้งสองโปรเจกต์แสดงให้เห็นการสร้าง interaction โดยไม่ต้องมีสถานะแอปพลิเคชันถาวรสำหรับทุกคลิก
 

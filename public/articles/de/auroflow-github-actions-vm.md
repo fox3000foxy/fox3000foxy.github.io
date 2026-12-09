@@ -66,14 +66,14 @@ Beim nächsten Start stellt sie die Ebenenkette wieder her, bevor Windows gestar
 
 ## Lohnt sich der Cache wirklich?
 
+Die ersten Benchmarks der Engine ergeben 52,79 Sekunden für die Vorbereitung des Images ohne Cache. Mit Cache dauert die Vorbereitung selbst nur noch 3,46 Sekunden. Das klingt unglaublich, bis man die rund 39 Sekunden für die Wiederherstellung des Caches dazurechnet.
+
+Insgesamt sinkt die Zeit also von 52,79 auf etwa 42,46 Sekunden, eine Verbesserung von knapp 20 Prozent. Das sind keine Messwerte für den vollständigen Start von Windows. Ich finde diese Unterscheidung wichtig, denn ein Benchmark kann ein ziemlich irreführendes Bild vermitteln, wenn er die Kosten der Arbeit ignoriert, die an anderer Stelle anfällt.
+
 ![Historische AuroFlow-Zeiten zur Image-Vorbereitung: 52,79 s ohne Cache gegenüber 42,46 s einschließlich Cache-Wiederherstellung.](assets/editorial/auroflow-benchmark.svg)
 
 *Der Gesamtwert enthält etwa 39 s Wiederherstellung und 3,46 s Vorbereitung; kein vollständiger Windows-Start.*
 
-
-Die ersten Benchmarks der Engine ergeben 52,79 Sekunden für die Vorbereitung des Images ohne Cache. Mit Cache dauert die Vorbereitung selbst nur noch 3,46 Sekunden. Das klingt unglaublich, bis man die rund 39 Sekunden für die Wiederherstellung des Caches dazurechnet.
-
-Insgesamt sinkt die Zeit also von 52,79 auf etwa 42,46 Sekunden, eine Verbesserung von knapp 20 Prozent. Das sind keine Messwerte für den vollständigen Start von Windows. Ich finde diese Unterscheidung wichtig, denn ein Benchmark kann ein ziemlich irreführendes Bild vermitteln, wenn er die Kosten der Arbeit ignoriert, die an anderer Stelle anfällt.
 
 Die erste dokumentierte Sicherung einer differenziellen Ebene dauert etwa 17 Sekunden. Der Workflow reserviert dafür ein Zeitfenster: Bei einer konfigurierten Höchstdauer von 300 Minuten fordert er nach 287 Minuten ein ACPI-Herunterfahren an. Schlägt das ordnungsgemäße Herunterfahren fehl, veröffentlicht er lieber keine möglicherweise inkonsistente Festplatte.
 

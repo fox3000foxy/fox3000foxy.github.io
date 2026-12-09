@@ -19,6 +19,10 @@ Un bot Discord che trasforma il testo in un file audio sembra una cosa quasi ban
 
 La cronologia è piuttosto eloquente. Il 15 ottobre cercavo già di evitare di riavviare l'intero motore a ogni sintesi. Il giorno dopo è arrivata l'API HTTP. Il 14 novembre ho sperimentato un approccio completamente diverso: conversione in fonemi con eSpeak in WebAssembly, inferenza ONNX WASM su Vercel e interazioni Discord verificate in un Cloudflare Worker.
 
+![Percorsi PiperBot: inferenza Piper nativa in coda oppure interazioni Discord tramite Worker e API WASM.](assets/editorial/piperbot-architecture.svg)
+
+*I percorsi hanno compromessi diversi per runtime, distribuzione e cache.*
+
 ## Primo passo: non riavviare Piper per ogni frase
 
 La prima versione del bot è un processo TypeScript persistente con `discord.js`. Espone comandi come `/infer run`, `/models`, `/dataset list` e `/help`. Si sceglie un modello, si inserisce un testo e si possono regolare diversi parametri di sintesi: `length_scale`, `noise_scale`, `noise_w`, lo speaker per i modelli multi-voce, la pausa tra le frasi o il volume.
@@ -104,11 +108,6 @@ Le risposte di `/models` e `/dataset` possono essere paginate con pulsanti. Lo s
 È un'idea interessante, ma va descritta con precisione. Non è un database durevole né una tecnica per garantire la riservatezza. L'informazione è trasportata nel contenuto dell'interazione e resta associata al messaggio Discord. Il meccanismo evita di conservare nel Worker una tabella di sessioni per quello stato di presentazione.
 
 ## Il collegamento con un altro esperimento serverless
-
-![Percorsi PiperBot: inferenza Piper nativa in coda oppure interazioni Discord tramite Worker e API WASM.](assets/editorial/piperbot-architecture.svg)
-
-*I percorsi hanno compromessi diversi per runtime, distribuzione e cache.*
-
 
 Questa architettura mi ricorda [Konosuba RPG](/blog/konosuba-rpg), di cui ho parlato in un altro articolo. In entrambi i casi, Discord può inviare interazioni HTTP firmate a un endpoint e l'applicazione evita di dipendere da un processo che mantenga una connessione Gateway permanente. I due progetti mostrano come gestire le interazioni senza uno stato applicativo durevole per ogni clic.
 

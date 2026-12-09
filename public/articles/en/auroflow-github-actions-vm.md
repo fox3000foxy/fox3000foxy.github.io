@@ -66,14 +66,14 @@ On the next startup, it restores the chain of layers before launching Windows. T
 
 ## Is caching really worth it?
 
+The engine's initial benchmarks show 52.79 seconds to prepare the image without a cache. With the cache, preparation itself drops to 3.46 seconds. That sounds incredible, except that restoring the cache takes about 39 seconds too.
+
+Overall, the time goes from 52.79 to about 42.46 seconds, a reduction of nearly 20%. These aren't measurements of the full Windows startup time. I like making that distinction because a benchmark that ignores the cost of work shifted elsewhere can be pretty misleading.
+
 ![AuroFlow historical image-preparation timings: 52.79 seconds without cache versus 42.46 seconds including cache restoration.](assets/editorial/auroflow-benchmark.svg)
 
 *The cached total includes about 39 seconds of restore and 3.46 seconds of preparation; not full Windows startup.*
 
-
-The engine's initial benchmarks show 52.79 seconds to prepare the image without a cache. With the cache, preparation itself drops to 3.46 seconds. That sounds incredible, except that restoring the cache takes about 39 seconds too.
-
-Overall, the time goes from 52.79 to about 42.46 seconds, a reduction of nearly 20%. These aren't measurements of the full Windows startup time. I like making that distinction because a benchmark that ignores the cost of work shifted elsewhere can be pretty misleading.
 
 The first documented differential backup takes about 17 seconds. The workflow reserves a window for this operation: with a configured maximum duration of 300 minutes, it requests an ACPI shutdown after 287 minutes. If graceful shutdown fails, it would rather not publish a potentially inconsistent disk.
 

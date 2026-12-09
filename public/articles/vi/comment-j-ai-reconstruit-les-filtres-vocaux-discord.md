@@ -13,14 +13,14 @@ Vài ngày trước, tôi quay lại với một ý tưởng đã nằm trong đ
 
 Để có bối cảnh, Discord từng thử nghiệm những bộ lọc biến đổi giọng nói theo thời gian thực. Một số là hiệu ứng âm thanh cổ điển, một số khác dùng mô hình neural. Trải nghiệm đó đã biến mất, nhưng tôi vẫn nhớ tiếng của các giọng đọc, các bản xem trước, và trên hết là những tập tin từng được chuyển tay quanh thời điểm ấy.
 
-Tôi cứ nghĩ phần khó nhất sẽ là tìm lại các mô hình. Hoá ra đó mới chỉ là khởi đầu.
-
-## Cuốn catalogue mà ta suýt bỏ lỡ
-
 ![Bộ lọc Flamingo: Vencord gửi khối microphone tới engine native để xử lý DSP hoặc backend MeanVC2 riêng.](assets/editorial/flamingo-architecture.svg)
 
 *Đường MeanVC2 không khôi phục pipeline neural lịch sử của Discord.*
 
+
+Tôi cứ nghĩ phần khó nhất sẽ là tìm lại các mô hình. Hoá ra đó mới chỉ là khởi đầu.
+
+## Cuốn catalogue mà ta suýt bỏ lỡ
 
 Ban đầu, chúng tôi đi tìm những tập tin ONNX mà mình biết là tồn tại, nhưng không có đúng URL cũng như một bản kê khai dùng được. Rồi chúng tôi tìm thấy một tin nhắn cũ chứa thông tin của một catalogue tháng 3 năm 2025. Chính cái đó đã mở khoá cả cuộc tìm kiếm.
 

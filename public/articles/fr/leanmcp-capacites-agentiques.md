@@ -45,11 +45,6 @@ Le serveur ne devine donc pas ce que « vérifier la machine » veut dire. Il ex
 
 ## Le premier prototype était en Python
 
-![Observations historiques du RSS LeanMCP : Python avec uv approchait 97 Mio et le C++ natif a été observé à 9,3 Mio.](assets/editorial/leanmcp-rss-observations.svg)
-
-*Ces mesures ne sont pas contrôlées ni comparables à conditions égales.*
-
-
 L'histoire commence avec une version Python fondée sur FastMCP et Uvicorn. Elle m'a permis d'assembler rapidement le transport HTTP, la gestion MCP et des outils de diagnostic concrets. Le dépôt de référence est resté un prototype distinct, sans historique Git public exploitable ; les détails de cette première étape viennent donc de son code et de son README, pas d'une chronologie de commits.
 
 Cette version utilisait Streamable HTTP, une URL `/mcp` et un jeton transmis en paramètre de requête. Le serveur comparait le jeton et pouvait exposer plusieurs outils : lister des commandes, exécuter une action prédéfinie, examiner des éléments temporaires et proposer un nettoyage avec prévisualisation. Un outil shell arbitraire existait comme option explicitement activée, avec une mise en garde claire sur ses privilèges.
@@ -63,6 +58,10 @@ L'objectif n'était pas de prouver que le C++ est toujours meilleur. Je voulais 
 Le dépôt public [LeanMCP](https://github.com/fox3000foxy/LeanMCP) contient une implémentation C++20 qui utilise notamment json-c et OpenSSL. Le serveur ouvre un socket local, traite des requêtes HTTP, vérifie le jeton et parle JSON-RPC/MCP. Le code est court par rapport à une pile web Python complète, mais « court » ne veut pas dire automatiquement « sûr » ou « complet ».
 
 Le binaire natif observé dans l'arbre de travail fait environ 136 Kio. C'est la taille d'un exécutable précis, construit dans une configuration précise. Ce n'est ni la taille totale de l'installation, ni celle des bibliothèques partagées, des fichiers de configuration, des commandes système appelées ou des outils de développement. Le chiffre de 9,3 Mio évoqué pour le RSS natif vient d'une mesure historique et ne doit pas être confondu avec la taille de ce binaire. Les deux valeurs répondent à des questions différentes.
+
+![Observations historiques du RSS LeanMCP : Python avec uv approchait 97 Mio et le C++ natif a été observé à 9,3 Mio.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Ces mesures ne sont pas contrôlées ni comparables à conditions égales.*
 
 De même, les observations de mémoire Python et C++ ne sont pas un benchmark reproductible « toutes choses égales par ailleurs ». Les versions, les processus inclus, les bibliothèques chargées, les sessions et le moment de la mesure peuvent changer le RSS. Je les considère comme des indices qui ont motivé un prototype, pas comme une promesse de gain pour n'importe quel déploiement.
 

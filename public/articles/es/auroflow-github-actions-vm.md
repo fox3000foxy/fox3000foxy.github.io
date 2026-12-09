@@ -66,14 +66,13 @@ En el siguiente arranque, restaura la cadena de capas antes de iniciar Windows. 
 
 ## ¿De verdad merece la pena la caché?
 
-![Mediciones históricas de preparación de AuroFlow: 52,79 s sin caché frente a 42,46 s incluyendo su restauración.](assets/editorial/auroflow-benchmark.svg)
-
-*El total con caché incluye unos 39 s de restauración y 3,46 s de preparación; no es el arranque completo de Windows.*
-
-
 Los primeros benchmarks del motor registran 52,79 segundos para preparar la imagen sin caché. Con caché, la preparación en sí tarda solo 3,46 segundos. Parece increíble, hasta que se suman los aproximadamente 39 segundos que lleva restaurar la caché.
 
 En total, se pasa de 52,79 a unos 42,46 segundos, una reducción cercana al 20 %. Estas cifras no miden el arranque completo de Windows. Me gusta hacer esta distinción, porque un benchmark que ignora el coste del trabajo trasladado a otra parte puede dar una impresión bastante engañosa.
+
+![Mediciones históricas de preparación de AuroFlow: 52,79 s sin caché frente a 42,46 s incluyendo su restauración.](assets/editorial/auroflow-benchmark.svg)
+
+*El total con caché incluye unos 39 s de restauración y 3,46 s de preparación; no es el arranque completo de Windows.*
 
 La primera copia de seguridad diferencial documentada tarda unos 17 segundos. El workflow reserva un margen para esta operación: con una duración máxima configurada en 300 minutos, solicita un apagado ACPI tras 287 minutos. Si el apagado ordenado falla, prefiere no publicar un disco que podría ser incoherente.
 

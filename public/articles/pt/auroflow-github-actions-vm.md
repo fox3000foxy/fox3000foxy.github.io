@@ -66,14 +66,13 @@ Na próxima inicialização, ele restaura a cadeia de camadas antes de iniciar o
 
 ## O cache realmente vale a pena?
 
-![Tempos históricos de preparação do AuroFlow: 52,79 s sem cache e 42,46 s incluindo a restauração.](assets/editorial/auroflow-benchmark.svg)
-
-*O total inclui cerca de 39 s de restauração e 3,46 s de preparação; não é a inicialização completa do Windows.*
-
-
 Os primeiros benchmarks do mecanismo indicam 52,79 segundos para preparar a imagem sem cache. Com o cache, a preparação em si cai para 3,46 segundos. Parece incrível, até considerarmos os cerca de 39 segundos necessários para restaurar o cache.
 
 No total, o tempo cai de 52,79 para cerca de 42,46 segundos, uma redução próxima de 20%. Essas não são medições da inicialização completa do Windows. Gosto de fazer essa distinção, porque um benchmark que ignora o custo do trabalho transferido para outro lugar pode dar uma impressão bastante enganosa.
+
+![Tempos históricos de preparação do AuroFlow: 52,79 s sem cache e 42,46 s incluindo a restauração.](assets/editorial/auroflow-benchmark.svg)
+
+*O total inclui cerca de 39 s de restauração e 3,46 s de preparação; não é a inicialização completa do Windows.*
 
 O primeiro backup diferencial documentado leva cerca de 17 segundos. O workflow reserva um intervalo para essa operação: com duração máxima configurada em 300 minutos, ele solicita um desligamento ACPI após 287 minutos. Se o desligamento adequado falhar, ele prefere não publicar um disco potencialmente inconsistente.
 

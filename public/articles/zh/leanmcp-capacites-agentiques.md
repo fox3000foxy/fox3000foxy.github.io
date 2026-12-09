@@ -45,11 +45,6 @@ LeanMCP
 
 ## 第一个原型使用 Python
 
-![LeanMCP 历史 RSS 观察值：Python 与 uv 接近 97 MiB，原生 C++ 观察值为 9.3 MiB。](assets/editorial/leanmcp-rss-observations.svg)
-
-*这不是受控测量，也不是同条件对比。*
-
-
 这个项目始于一个基于 FastMCP 和 Uvicorn 的 Python 版本。它让我能快速搭建 HTTP 传输、MCP 管理和实际的诊断工具。作为参考的仓库一直是独立原型，没有可供参考的公开 Git 历史；因此，关于第一阶段的细节来自代码和 README，而不是提交时间线。
 
 这个版本使用 Streamable HTTP、`/mcp` URL，以及通过查询参数传递的令牌。服务器会比对令牌，并可提供多种工具：列出命令、执行预定义操作、检查临时文件，以及在预览后提出清理方案。任意 shell 工具也存在，但必须显式启用，并且附有关于其权限的明确警告。
@@ -63,6 +58,10 @@ LeanMCP
 公开仓库 [LeanMCP](https://github.com/fox3000foxy/LeanMCP) 中包含一个 C++20 实现，主要使用 json-c 和 OpenSSL。服务器会打开本地套接字、处理 HTTP 请求、验证令牌，并使用 JSON-RPC/MCP。与完整的 Python Web 技术栈相比，代码确实更短，但“短”并不自动等于“安全”或“完整”。
 
 在工作目录中观测到的原生二进制文件约为 136 KiB。这是特定配置下构建出的某个可执行文件大小，不是整个安装包的大小，也不包括共享库、配置文件、调用的系统命令或开发工具。原生版本 RSS 为 9.3 MiB 的说法来自一次历史测量，不应与该二进制文件的大小混为一谈。这两个数值回答的是不同问题。
+
+![LeanMCP 历史 RSS 观察值：Python 与 uv 接近 97 MiB，原生 C++ 观察值为 9.3 MiB。](assets/editorial/leanmcp-rss-observations.svg)
+
+*这不是受控测量，也不是同条件对比。*
 
 同样，Python 和 C++ 的内存观测并非“其他条件完全相同”的可复现基准。版本、纳入统计的进程、已加载的库、会话数量和测量时机都会改变 RSS。我把这些数据看作促使我制作原型的线索，而不是对任何部署都能节省资源的承诺。
 

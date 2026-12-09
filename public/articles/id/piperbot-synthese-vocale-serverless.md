@@ -19,6 +19,10 @@ Itulah alur yang saya jajaki melalui [PiperBot](https://github.com/fox3000foxy/p
 
 Kronologinya cukup menarik. Pada 15 Oktober, saya sudah mencoba menghindari menjalankan ulang seluruh mesin setiap kali melakukan sintesis. Keesokan harinya, API HTTP mulai hadir. Pada 14 November, saya mencoba pendekatan yang sama sekali berbeda: fonemisasi eSpeak dalam WebAssembly, inferensi ONNX WASM di Vercel, dan interaksi Discord yang diverifikasi oleh Cloudflare Worker.
 
+![Jalur PiperBot: inferensi Piper native berantrean atau interaksi Discord melalui Worker dan API WASM.](assets/editorial/piperbot-architecture.svg)
+
+*Keduanya memiliki kompromi runtime, deployment, dan cache yang berbeda.*
+
 ## Tahap pertama: jangan mulai ulang Piper untuk setiap kalimat
 
 Versi pertama bot ini adalah proses TypeScript persisten dengan `discord.js`. Bot menyediakan perintah seperti `/infer run`, `/models`, `/dataset list`, dan `/help`. Pengguna memilih model, memasukkan teks, lalu dapat mengatur beberapa parameter sintesis: `length_scale`, `noise_scale`, `noise_w`, speaker untuk model multi-suara, jeda antarkalimat, atau volume.
@@ -104,11 +108,6 @@ Respons `/models` dan `/dataset` dapat dibagi ke beberapa halaman menggunakan to
 Idenya menarik, tetapi perlu dijelaskan dengan tepat. Ini bukan basis data persisten dan bukan teknik privasi. Informasi dibawa di dalam konten interaksi dan tetap terkait dengan pesan Discord. Mekanisme ini menghindari penyimpanan tabel sesi untuk status tampilan di sisi Worker.
 
 ## Kaitannya dengan eksperimen serverless lainnya
-
-![Jalur PiperBot: inferensi Piper native berantrean atau interaksi Discord melalui Worker dan API WASM.](assets/editorial/piperbot-architecture.svg)
-
-*Keduanya memiliki kompromi runtime, deployment, dan cache yang berbeda.*
-
 
 Arsitektur ini mengingatkan saya pada [Konosuba RPG](/blog/konosuba-rpg), yang saya ceritakan di artikel lain. Dalam kedua kasus, Discord dapat mengirim interaksi HTTP bertanda tangan ke sebuah endpoint, dan aplikasi tidak bergantung pada proses yang terus-menerus mempertahankan koneksi Gateway. Kedua proyek ini menunjukkan cara membangun interaksi tanpa status aplikasi persisten untuk setiap klik.
 

@@ -45,11 +45,6 @@ Il server, quindi, non deve indovinare cosa significhi «controllare la macchina
 
 ## Il primo prototipo era in Python
 
-![Osservazioni RSS storiche LeanMCP: Python con uv si avvicinava a 97 MiB e il C++ nativo è stato osservato a 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
-
-*Non era una misurazione controllata né un confronto a parità di condizioni.*
-
-
 La storia comincia con una versione in Python basata su FastMCP e Uvicorn. Mi ha permesso di assemblare rapidamente il trasporto HTTP, la gestione MCP e strumenti di diagnostica concreti. Il repository di riferimento è rimasto un prototipo separato, senza una cronologia Git pubblica consultabile; i dettagli di questa prima fase provengono quindi dal suo codice e dal README, non dalla sequenza dei commit.
 
 Questa versione usava Streamable HTTP, un URL `/mcp` e un token trasmesso come parametro della richiesta. Il server confrontava il token e poteva esporre diversi strumenti: elencare comandi, eseguire un'azione predefinita, esaminare file temporanei e proporne la pulizia con un'anteprima. Era disponibile anche uno strumento shell arbitrario, come opzione da attivare esplicitamente, accompagnata da un chiaro avvertimento sui privilegi.
@@ -63,6 +58,10 @@ L'obiettivo non era dimostrare che il C++ sia sempre migliore. Volevo soprattutt
 Il repository pubblico [LeanMCP](https://github.com/fox3000foxy/LeanMCP) contiene un'implementazione in C++20 che usa, tra le altre cose, json-c e OpenSSL. Il server apre un socket locale, gestisce richieste HTTP, verifica il token e comunica tramite JSON-RPC/MCP. Rispetto a uno stack web Python completo, il codice è breve, ma «breve» non significa automaticamente «sicuro» o «completo».
 
 Il binario nativo osservato nell'albero di lavoro è di circa 136 KiB. È la dimensione di uno specifico eseguibile, compilato con una determinata configurazione. Non corrisponde alla dimensione totale dell'installazione, né a quella delle librerie condivise, dei file di configurazione, dei comandi di sistema invocati o degli strumenti di sviluppo. Il dato di 9,3 MiB citato per l'RSS nativo proviene da una misurazione storica e non va confuso con la dimensione del binario. Sono due valori che rispondono a domande diverse.
+
+![Osservazioni RSS storiche LeanMCP: Python con uv si avvicinava a 97 MiB e il C++ nativo è stato osservato a 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Non era una misurazione controllata né un confronto a parità di condizioni.*
 
 Allo stesso modo, le misurazioni di memoria di Python e C++ non sono un benchmark riproducibile «a parità di condizioni». Versioni, processi inclusi, librerie caricate, sessioni e momento della misurazione possono modificare l'RSS. Le considero indizi che hanno motivato un prototipo, non una promessa di risparmio per qualsiasi distribuzione.
 

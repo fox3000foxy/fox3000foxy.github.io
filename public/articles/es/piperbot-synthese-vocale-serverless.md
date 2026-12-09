@@ -19,6 +19,10 @@ Ese es el recorrido que exploré con [PiperBot](https://github.com/fox3000foxy/p
 
 La cronología resulta bastante reveladora. El 15 de octubre ya buscaba evitar reiniciar todo el motor en cada síntesis. Al día siguiente apareció la API HTTP. El 14 de noviembre probé una vía completamente distinta: fonemización eSpeak en WebAssembly, inferencia ONNX WASM en Vercel e interacciones de Discord verificadas en un Cloudflare Worker.
 
+![Rutas de PiperBot: inferencia Piper nativa en cola o interacciones de Discord mediante un Worker y una API WASM.](assets/editorial/piperbot-architecture.svg)
+
+*Las rutas tienen distintos compromisos de ejecución, despliegue y caché.*
+
 ## Primera etapa: no reiniciar Piper con cada frase
 
 La primera versión del bot es un proceso persistente en TypeScript que usa `discord.js`. Ofrece comandos como `/infer run`, `/models`, `/dataset list` y `/help`. Una persona elige un modelo, introduce texto y puede ajustar varios parámetros de síntesis: `length_scale`, `noise_scale`, `noise_w`, el speaker para modelos con varias voces, el silencio entre frases o el volumen.
@@ -104,11 +108,6 @@ Las respuestas de `/models` y `/dataset` se pueden paginar con botones. El estad
 Es una idea curiosa, pero hay que explicarla con precisión. No es una base de datos duradera ni una técnica de privacidad. La información viaja en el contenido de la interacción y permanece asociada al mensaje de Discord. El mecanismo evita mantener una tabla de sesiones en el Worker para ese estado de presentación.
 
 ## La conexión con otro experimento serverless
-
-![Rutas de PiperBot: inferencia Piper nativa en cola o interacciones de Discord mediante un Worker y una API WASM.](assets/editorial/piperbot-architecture.svg)
-
-*Las rutas tienen distintos compromisos de ejecución, despliegue y caché.*
-
 
 Esta arquitectura me recuerda a [Konosuba RPG](/blog/konosuba-rpg), que describí en otro artículo. En ambos casos, Discord puede enviar interacciones HTTP firmadas a un endpoint, y la aplicación evita depender de un proceso que mantenga una conexión Gateway permanente. Los dos proyectos ilustran cómo crear interacciones sin estado de aplicación persistente para cada clic.
 

@@ -19,6 +19,10 @@ Discord bot से टेक्स्ट को ऑडियो फ़ाइल 
 
 समयरेखा काफ़ी कुछ बताती है। 15 अक्टूबर को ही मैं हर synthesis पर पूरा इंजन दोबारा शुरू करने से बचने की कोशिश कर रहा था। अगले दिन HTTP API आई। 14 नवंबर को मैंने बिल्कुल अलग रास्ता आज़माया: WebAssembly में eSpeak phonemization, Vercel पर ONNX WASM inference और Cloudflare Worker में सत्यापित Discord interactions।
 
+![PiperBot मार्ग: कतार वाला native Piper inference या Worker और WASM API से Discord interaction।](assets/editorial/piperbot-architecture.svg)
+
+*दोनों मार्गों में runtime, deployment और cache के अलग समझौते हैं।*
+
 ## पहला चरण: हर वाक्य के लिए Piper दोबारा शुरू न करना
 
 Bot का पहला संस्करण `discord.js` के साथ चलने वाली एक स्थायी TypeScript प्रक्रिया है। यह `/infer run`, `/models`, `/dataset list` और `/help` जैसे कमांड देता है। उपयोगकर्ता मॉडल चुनता है, टेक्स्ट दर्ज करता है और synthesis के कई पैरामीटर बदल सकता है: `length_scale`, `noise_scale`, `noise_w`, कई आवाज़ों वाले मॉडल के लिए speaker, वाक्यों के बीच का मौन या वॉल्यूम।
@@ -104,11 +108,6 @@ Cloudflare Worker
 यह एक दिलचस्प विचार है, लेकिन इसे सटीकता से बताना चाहिए। यह न तो स्थायी database है, न गोपनीयता की तकनीक। जानकारी interaction के content में होती है और Discord message से जुड़ी रहती है। यह तरीका Worker की ओर से इस presentation state के लिए session table रखने से बचाता है।
 
 ## एक और serverless प्रयोग से जुड़ाव
-
-![PiperBot मार्ग: कतार वाला native Piper inference या Worker और WASM API से Discord interaction।](assets/editorial/piperbot-architecture.svg)
-
-*दोनों मार्गों में runtime, deployment और cache के अलग समझौते हैं।*
-
 
 यह आर्किटेक्चर मुझे [Konosuba RPG](/blog/konosuba-rpg) की याद दिलाता है, जिसका ज़िक्र मैंने दूसरे लेख में किया है। दोनों मामलों में Discord किसी endpoint पर signed HTTP interactions भेज सकता है और ऐप्लिकेशन लगातार Gateway connection बनाए रखने वाली प्रक्रिया पर निर्भर नहीं रहता। ये दोनों परियोजनाएँ दिखाती हैं कि हर क्लिक के लिए स्थायी ऐप्लिकेशन state के बिना interactions कैसे बनाई जा सकती हैं।
 

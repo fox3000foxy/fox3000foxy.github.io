@@ -19,6 +19,10 @@ That's the path I explored with [PiperBot](https://github.com/fox3000foxy/piperb
 
 The timeline is telling. On October 15, I was already looking for a way to avoid restarting the entire engine for every synthesis. The HTTP API appeared the next day. On November 14, I tried a completely different approach: eSpeak phonemization in WebAssembly, ONNX WASM inference on Vercel, and Discord interactions verified in a Cloudflare Worker.
 
+![PiperBot persistent and serverless paths: queued native Piper inference, or Discord interactions through a Worker and WASM synthesis API.](assets/editorial/piperbot-architecture.svg)
+
+*The paths have different runtime, deployment, and caching trade-offs.*
+
 ## First step: don't restart Piper for every sentence
 
 The first version of the bot is a persistent TypeScript process using `discord.js`. It provides commands such as `/infer run`, `/models`, `/dataset list`, and `/help`. A user chooses a model, enters text, and can adjust several synthesis parameters: `length_scale`, `noise_scale`, `noise_w`, the speaker for multi-voice models, silence between sentences, or volume.
@@ -104,11 +108,6 @@ The `/models` and `/dataset` responses can be paginated with buttons. Pagination
 It's a fun idea, but it needs to be described precisely. This is not a durable database or a privacy technique. The information is carried in the interaction content and remains associated with the Discord message. The mechanism avoids keeping a session table in the Worker for this presentation state.
 
 ## The connection to another serverless experiment
-
-![PiperBot persistent and serverless paths: queued native Piper inference, or Discord interactions through a Worker and WASM synthesis API.](assets/editorial/piperbot-architecture.svg)
-
-*The paths have different runtime, deployment, and caching trade-offs.*
-
 
 This architecture reminds me of [Konosuba RPG](/blog/konosuba-rpg), which I described in another article. In both cases, Discord can send signed HTTP interactions to an endpoint, and the application avoids depending on a process that maintains a Gateway connection all the time. Both projects show how to build interactions without durable application state for every click.
 

@@ -66,14 +66,13 @@ Al successivo avvio, ripristina la catena di livelli prima di avviare Windows. �
 
 ## La cache conviene davvero?
 
-![Tempi storici di preparazione AuroFlow: 52,79 s senza cache contro 42,46 s includendo il ripristino.](assets/editorial/auroflow-benchmark.svg)
-
-*Il totale include circa 39 s di ripristino e 3,46 s di preparazione; non è l’avvio completo di Windows.*
-
-
 I primi benchmark del motore indicano 52,79 secondi per preparare l'immagine senza cache. Con la cache, la preparazione vera e propria scende a 3,46 secondi. Sembra incredibile, finché non si considerano i circa 39 secondi necessari anche per ripristinare la cache.
 
 Nel complesso si passa quindi da 52,79 a circa 42,46 secondi, con una riduzione vicina al 20%. Non si tratta di misurazioni dell'avvio completo di Windows. Tengo molto a questa distinzione, perché un benchmark che ignora il costo del lavoro spostato altrove può dare un'impressione piuttosto fuorviante.
+
+![Tempi storici di preparazione AuroFlow: 52,79 s senza cache contro 42,46 s includendo il ripristino.](assets/editorial/auroflow-benchmark.svg)
+
+*Il totale include circa 39 s di ripristino e 3,46 s di preparazione; non è l’avvio completo di Windows.*
 
 Il primo salvataggio differenziale documentato richiede circa 17 secondi. Il workflow riserva una finestra per questa operazione: con una durata massima configurata di 300 minuti, richiede un arresto ACPI dopo 287 minuti. Se l'arresto corretto non riesce, preferisce non pubblicare un disco potenzialmente incoerente.
 

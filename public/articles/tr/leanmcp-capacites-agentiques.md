@@ -45,11 +45,6 @@ Dolayısıyla sunucu, « makineyi kontrol et » ifadesinin ne anlama geldiğini 
 
 ## İlk prototip Python ile yazılmıştı
 
-![LeanMCP geçmiş RSS gözlemleri: Python ve uv yaklaşık 97 MiB, yerel C++ 9,3 MiB idi.](assets/editorial/leanmcp-rss-observations.svg)
-
-*Bunlar kontrollü ölçüm veya eşit koşullarda karşılaştırma değildir.*
-
-
 Hikâye, FastMCP ve Uvicorn tabanlı bir Python sürümüyle başlıyor. Bu sürüm HTTP aktarımını, MCP yönetimini ve somut tanılama araçlarını hızla bir araya getirmemi sağladı. Referans deposu, kullanılabilir bir herkese açık Git geçmişi olmayan ayrı bir prototip olarak kaldı. Bu nedenle ilk aşamanın ayrıntıları commit zaman çizelgesinden değil, kodundan ve README dosyasından geliyor.
 
 Bu sürüm Streamable HTTP, `/mcp` URL'si ve sorgu parametresiyle iletilen bir belirteç kullanıyordu. Sunucu belirteci karşılaştırabiliyor ve çeşitli araçları kullanıma açabiliyordu: komutları listelemek, önceden tanımlanmış bir eylemi çalıştırmak, geçici öğeleri incelemek ve önizleme eşliğinde temizlik önermek. Açıkça etkinleştirilmesi gereken, rastgele shell komutu çalıştırma aracı da vardı ve bu aracın ayrıcalıkları hakkında net bir uyarı bulunuyordu.
@@ -63,6 +58,10 @@ Amacım C++'ın her zaman daha iyi olduğunu kanıtlamak değildi. Sunucunun ger
 Herkese açık [LeanMCP](https://github.com/fox3000foxy/LeanMCP) deposunda, diğer bileşenlerin yanı sıra json-c ve OpenSSL kullanan bir C++20 uygulaması bulunuyor. Sunucu yerel bir soket açıyor, HTTP isteklerini işliyor, belirteci doğruluyor ve JSON-RPC/MCP iletişimi kuruyor. Kod, eksiksiz bir Python web yığınına kıyasla kısa; ancak « kısa » olması otomatik olarak « güvenli » ya da « eksiksiz » olduğu anlamına gelmiyor.
 
 Çalışma ağacında incelenen yerel ikili dosya yaklaşık 136 Kio büyüklüğünde. Bu, belirli bir yapılandırmayla derlenmiş belirli bir çalıştırılabilir dosyanın boyutu. Kurulumun tamamının, paylaşılan kütüphanelerin, yapılandırma dosyalarının, çağrılan sistem komutlarının veya geliştirme araçlarının boyutu değil. Yerel sürüm için belirtilen 9,3 Mio RSS değeri tarihî bir ölçümden geliyor ve bu ikili dosyanın boyutuyla karıştırılmamalı. İki değer farklı sorulara yanıt veriyor.
+
+![LeanMCP geçmiş RSS gözlemleri: Python ve uv yaklaşık 97 MiB, yerel C++ 9,3 MiB idi.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Bunlar kontrollü ölçüm veya eşit koşullarda karşılaştırma değildir.*
 
 Aynı şekilde Python ve C++ bellek gözlemleri, « diğer her şey eşitken » tekrarlanabilir bir kıyaslama değil. Sürümler, ölçüme dâhil edilen süreçler, yüklenen kütüphaneler, oturumlar ve ölçüm anı RSS değerini değiştirebilir. Bu ölçümleri herhangi bir dağıtım için kazanım vaadi olarak değil, prototipi yapmama yol açan işaretler olarak görüyorum.
 

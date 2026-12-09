@@ -45,11 +45,6 @@ Vì vậy, máy chủ không tự đoán “kiểm tra máy” nghĩa là gì. N
 
 ## Bản mẫu đầu tiên viết bằng Python
 
-![Quan sát RSS lịch sử LeanMCP: Python cùng uv gần 97 MiB, C++ native được ghi nhận 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
-
-*Đây không phải phép đo có kiểm soát hay so sánh cùng điều kiện.*
-
-
 Câu chuyện bắt đầu với một phiên bản Python dựa trên FastMCP và Uvicorn. Phiên bản này giúp tôi nhanh chóng ghép nối giao thức HTTP, khả năng quản lý MCP và các công cụ chẩn đoán thực tế. Kho tham chiếu vẫn là một bản mẫu riêng biệt, không có lịch sử Git công khai để khai thác; vì vậy, thông tin về giai đoạn đầu đến từ mã nguồn và README, chứ không phải dòng thời gian commit.
 
 Phiên bản này dùng Streamable HTTP, URL `/mcp` và token được truyền dưới dạng tham số truy vấn. Máy chủ so sánh token và có thể cung cấp một số công cụ: liệt kê lệnh, chạy một hành động định sẵn, kiểm tra các mục tạm thời và đề xuất dọn dẹp kèm bản xem trước. Một công cụ shell tùy ý cũng có sẵn dưới dạng tùy chọn phải bật rõ ràng, cùng cảnh báo về đặc quyền của nó.
@@ -63,6 +58,10 @@ Mục tiêu không phải chứng minh C++ luôn tốt hơn. Tôi chủ yếu mu
 Kho công khai [LeanMCP](https://github.com/fox3000foxy/LeanMCP) có một bản triển khai C++20 sử dụng, trong số những thư viện khác, json-c và OpenSSL. Máy chủ mở một socket cục bộ, xử lý yêu cầu HTTP, xác minh token và giao tiếp bằng JSON-RPC/MCP. So với một bộ web Python hoàn chỉnh, mã nguồn ngắn hơn, nhưng “ngắn” không tự động có nghĩa là “an toàn” hay “đầy đủ”.
 
 Tệp nhị phân native được quan sát trong cây làm việc có dung lượng khoảng 136 KiB. Đây là kích thước của một tệp thực thi cụ thể được xây dựng với một cấu hình cụ thể. Nó không phải tổng dung lượng cài đặt, cũng không bao gồm các thư viện dùng chung, tệp cấu hình, lệnh hệ thống được gọi hay công cụ phát triển. Con số RSS native 9,3 MiB được nhắc đến là từ một phép đo trước đây và không nên nhầm với dung lượng của tệp nhị phân này. Hai giá trị trả lời hai câu hỏi khác nhau.
+
+![Quan sát RSS lịch sử LeanMCP: Python cùng uv gần 97 MiB, C++ native được ghi nhận 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Đây không phải phép đo có kiểm soát hay so sánh cùng điều kiện.*
 
 Tương tự, các quan sát về bộ nhớ Python và C++ không phải benchmark có thể tái lập theo kiểu “mọi yếu tố đều như nhau”. Phiên bản, các tiến trình được tính, thư viện đã nạp, phiên và thời điểm đo đều có thể làm RSS thay đổi. Tôi xem chúng là những manh mối thúc đẩy việc tạo bản mẫu, chứ không phải lời hứa về mức cải thiện cho mọi kiểu triển khai.
 

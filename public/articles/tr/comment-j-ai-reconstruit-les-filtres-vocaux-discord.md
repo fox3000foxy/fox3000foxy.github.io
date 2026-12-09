@@ -13,14 +13,14 @@ Birkaç gün önce, bir süredir aklımda olan bir fikrin peşine düştüm: **D
 
 Durumu özetlemek gerekirse, Discord sesi canlı olarak dönüştüren filtreler denemişti. Bazıları klasik ses efektleri, bazıları ise sinir ağı modelleri kullanıyordu. O deney çoktan kaldırılmıştı ama ben o sesleri, önizlemeleri ve özellikle o dönemde dolaşıma giren dosyaları hatırlıyordum.
 
-En zor işin modelleri bulmak olacağını sanıyordum. Aslında o daha sadece başlangıçtı.
-
-## Neredeyse gözden kaçırdığımız katalog
-
 ![Flamingo filtreleri: Vencord mikrofon bloklarını DSP veya ayrı MeanVC2 için yerel motora iletir.](assets/editorial/flamingo-architecture.svg)
 
 *MeanVC2 yolu Discord’un tarihsel sinir ağı hattının geri yüklemesi değildir.*
 
+
+En zor işin modelleri bulmak olacağını sanıyordum. Aslında o daha sadece başlangıçtı.
+
+## Neredeyse gözden kaçırdığımız katalog
 
 Başlangıçta var olduklarını bildiğimiz ONNX dosyalarını arıyorduk ama doğru URL'ler de kullanılabilir bir envanter de elimizde yoktu. Sonra Mart 2025 tarihli bir kataloğun bilgilerini içeren eski bir mesaja rastladık. Aramayı gerçekten açan şey buydu.
 

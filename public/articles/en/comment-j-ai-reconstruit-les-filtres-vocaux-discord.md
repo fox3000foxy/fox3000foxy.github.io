@@ -7,6 +7,11 @@ tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "
 
 A few days ago, I went back to an idea I had been carrying around for a while: **recovering Discord's old voice filters**. Not simply rebuilding an interface that resembles them. I wanted to understand how they worked and, if possible, get them running again.
 
+![Flamingo voice filtering: Vencord routes microphone blocks to a native engine for DSP effects or a separate MeanVC2 backend.](assets/editorial/flamingo-architecture.svg)
+
+*The MeanVC2 path is not a restoration of Discord’s historical neural pipeline.*
+
+
 ![Historical Discord voice filters interface, reference illustration from the Discord documentation](assets/flamingo/discord-historical-interface.png)
 
 *The historical Discord interface, kept as a visual reference. This is not a screenshot of the current Flamingo plugin. Source: [Discord Support](https://support.discord.com/hc/en-us/articles/30152512891543-How-to-Use-Voice-Filters-on-Discord).*
@@ -16,11 +21,6 @@ For context, Discord had experimented with filters that transformed your voice i
 I thought the hardest part would be tracking down the models. In fact, that was only the beginning.
 
 ## The catalog we almost missed
-
-![Flamingo voice filtering: Vencord routes microphone blocks to a native engine for DSP effects or a separate MeanVC2 backend.](assets/editorial/flamingo-architecture.svg)
-
-*The MeanVC2 path is not a restoration of Discord’s historical neural pipeline.*
-
 
 At first, we were looking for ONNX files we knew existed, but without the right URLs or a usable inventory. Then we found an old message containing the information from a March 2025 catalog. That really was the thing that unblocked the search.
 

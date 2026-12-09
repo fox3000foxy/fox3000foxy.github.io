@@ -13,14 +13,14 @@ Il y a quelques jours, je suis reparti sur une idée que j'avais en tête depuis
 
 Pour situer, Discord avait expérimenté des filtres qui transformaient la voix en direct. Certains étaient des effets audio classiques, d'autres utilisaient des modèles neuronaux. L'expérience avait disparu, mais je me souvenais des voix, des aperçus et surtout des fichiers qui avaient circulé à l'époque.
 
-Je pensais que le plus compliqué serait de retrouver les modèles. En fait, c'était seulement le début.
-
-## Le catalogue qu'on a failli rater
-
 ![Filtrage Flamingo : Vencord envoie les blocs du microphone au moteur natif pour les effets DSP ou au backend MeanVC2 distinct.](assets/editorial/flamingo-architecture.svg)
 
 *Le chemin MeanVC2 ne restaure pas le pipeline neural historique de Discord.*
 
+
+Je pensais que le plus compliqué serait de retrouver les modèles. En fait, c'était seulement le début.
+
+## Le catalogue qu'on a failli rater
 
 Au départ, on cherchait des fichiers ONNX dont on connaissait l'existence, mais sans avoir les bonnes URL ni un inventaire exploitable. Puis on a retrouvé un ancien message contenant les informations d'un catalogue de mars 2025. C'est vraiment le truc qui a débloqué la recherche.
 

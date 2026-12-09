@@ -19,6 +19,10 @@ Diesen Weg habe ich mit [PiperBot](https://github.com/fox3000foxy/piperbot) erku
 
 Die Chronologie ist aufschlussreich. Am 15. Oktober suchte ich bereits nach einer Möglichkeit, die Engine nicht bei jeder Synthese neu zu starten. Am folgenden Tag kam die HTTP-API hinzu. Am 14. November probierte ich einen völlig anderen Weg aus: eSpeak-Phonemisierung in WebAssembly, ONNX-WASM-Inferenz auf Vercel und in einem Cloudflare Worker verifizierte Discord-Interaktionen.
 
+![PiperBot-Pfade: native Piper-Inferenz mit Warteschlange oder Discord-Interaktionen über Worker und WASM-API.](assets/editorial/piperbot-architecture.svg)
+
+*Die Wege unterscheiden sich bei Laufzeit, Bereitstellung und Cache-Verhalten.*
+
 ## Erster Schritt: Piper nicht für jeden Satz neu starten
 
 Die erste Version des Bots ist ein dauerhaft laufender TypeScript-Prozess mit `discord.js`. Er stellt Befehle wie `/infer run`, `/models`, `/dataset list` und `/help` bereit. Nutzer wählen ein Modell, geben Text ein und können verschiedene Syntheseparameter einstellen: `length_scale`, `noise_scale`, `noise_w`, den Sprecher bei Modellen mit mehreren Stimmen, die Stille zwischen Sätzen oder die Lautstärke.
@@ -104,11 +108,6 @@ Die Antworten auf `/models` und `/dataset` lassen sich über Schaltflächen pagi
 Das ist eine nette Idee, muss aber präzise beschrieben werden. Es ist weder eine dauerhafte Datenbank noch eine Datenschutztechnik. Die Information wird im Inhalt der Interaktion mitgeführt und bleibt mit der Discord-Nachricht verknüpft. Der Mechanismus dient dazu, für diesen Darstellungsstatus keine sitzungsbezogene Tabelle im Worker vorhalten zu müssen.
 
 ## Verbindung zu einem anderen Serverless-Experiment
-
-![PiperBot-Pfade: native Piper-Inferenz mit Warteschlange oder Discord-Interaktionen über Worker und WASM-API.](assets/editorial/piperbot-architecture.svg)
-
-*Die Wege unterscheiden sich bei Laufzeit, Bereitstellung und Cache-Verhalten.*
-
 
 Diese Architektur erinnert mich an [Konosuba RPG](/blog/konosuba-rpg), das ich in einem anderen Artikel beschrieben habe. In beiden Fällen kann Discord signierte HTTP-Interaktionen an einen Endpunkt senden, sodass die Anwendung nicht auf einen Prozess angewiesen ist, der dauerhaft eine Gateway-Verbindung aufrechterhält. Beide Projekte zeigen, wie sich Interaktionen ohne dauerhaft gespeicherten Anwendungszustand für jeden Klick umsetzen lassen.
 
