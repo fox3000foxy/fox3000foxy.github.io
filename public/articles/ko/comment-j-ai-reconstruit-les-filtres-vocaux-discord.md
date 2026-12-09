@@ -3,6 +3,8 @@ title: "Discord 음성 필터를 되살려 보았어요"
 description: "간신히 되찾은 오래된 카탈로그, 512MB 분량의 ONNX 모델, 해부해야 하는 네이티브 모듈, 몇 시간에 걸친 오디오 테스트. 그리고 마침내 Flamingo, 사라진 Discord 음성 필터를 되살려 주는 Vencord 플러그인이에요."
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "EZztVyICpiPcrsBNkfPyHKC7TisgdrEe+PlYsZz48vLwljlWuFXCgfLSdGTkIwigV5CezrSwI/xM60SKoFUmMg=="
 ---
 
 며칠 전, 한동안 마음에 담아 두었던 아이디어로 다시 나섰어요: **사라진 Discord의 옛 음성 필터를 되찾는 것**. 비슷하게 생긴 인터페이스를 흉내 내는 정도가 아니었어요. 그 필터들이 어떻게 동작하는지 이해하고, 가능하다면 다시 돌려 보고 싶었어요.

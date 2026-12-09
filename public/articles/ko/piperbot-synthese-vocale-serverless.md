@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "XAJG4vm09GtuvodHtOTcMbz/zz8S70F3ZkDqu2yhUFXJVW2t9RNVNmF1HtoBKc46DjYMEZlHUOrYA2rMGUID+A=="
 ---
 
 텍스트를 오디오 파일로 바꿔 주는 Discord 봇은 얼핏 단순해 보입니다. 하지만 `/infer run` 같은 명령 뒤에는 여러 단계가 숨어 있습니다. 음성을 찾고, 모델을 내려받고, 텍스트를 음소로 바꾸고, ONNX를 실행한 다음 WAV 파일을 만들어 Discord로 전송해야 합니다. 이 모든 일을 하면서 머신을 계속 점유하지 않는 방법도 고민해야 합니다.

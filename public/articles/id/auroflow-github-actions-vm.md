@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "b/vt1dvKDfppLb3IHcd0J3wDeSTs24gtlAfXABQP0s95tPNx48DFod/JGfQNqq2jH5Kq1hz73E7/fBgxPkOLTA=="
 ---
 
 Anda mungkin mengenal GitHub Actions sebagai alat untuk mengompilasi proyek, menjalankan pengujian, atau menerapkan situs web. Namun, apa sebenarnya runner GitHub Actions itu? Runner adalah mesin tempat kita bisa menjalankan kode selama waktu terbatas.

@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "CZs4cgxuykSCoCGYB2V2+ZJ5ql7705UlEKT20DqQd1DCD419euwXTzf4SKo8/gLFWW84QeK5gDcae+vSlcpkuQ=="
 ---
 
 外から見ると、ボイスフィルターは単純そうです。声を選んで話せば、音が変わる。しかし、WAVを生成するモデルから、自然に聞こえるリアルタイム変換までには、サンプリング周波数、処理ウィンドウ、モデルの再帰状態、バッファー、オーディオデバイス、プラットフォームの制約など、多くの要素を調整する必要があります。

@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "X6pQFQ80Tj2RHLbpH8pPqhyaGw/Ftfy17d8F8wruYcIjdifDv/1MNaZXcFVhF6jtdxoTjiZg9IBmMGNXWPLj9g=="
 ---
 
 Discordボットがテキストを音声ファイルに変換する、と聞くと簡単そうです。しかし、`/infer run`のようなコマンドの裏には、音声の検索、モデルのダウンロード、テキストの音素化、ONNXの実行、WAVの作成、そしてマシンを常時稼働させずにDiscordへファイルを送る、といった問題が隠れています。

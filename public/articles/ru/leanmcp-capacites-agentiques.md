@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "UIyCB3Wmi7bfVlHmL1fybVELnVNBYEB6ABfhmMS9T0hIbA/fmJ+7ffHhML1uaOS7mqvOnb053Zz8TTKFstvp7w=="
 ---
 
 ИИ, который умеет объяснить команду Linux, это удобно. ИИ, который может проверять состояние машины и выполнять несколько строго определённых операций, уже инструмент другого класса. Изначальная цель казалась почти парадоксальной: дать ИИ агентные возможности, не устанавливая в клиент целый набор специальных инструментов. [Model Context Protocol](https://modelcontextprotocol.io/) позволяет вынести эти возможности в отдельный сервер. Именно на этой идее основан [LeanMCP](https://github.com/fox3000foxy/LeanMCP): он связывает совместимого с MCP ассистента с диагностикой Linux, не начиная с выдачи ему неограниченного доступа к shell.

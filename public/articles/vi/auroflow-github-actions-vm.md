@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "xO+BE+g6akgiy3GpvRFto7Q8rsOpuaqnleDJgm8jC7fBQZFzMrcCOkd3lUp4lwNe2zWAyxukENh+yirHuK56aA=="
 ---
 
 Có lẽ bạn biết GitHub Actions dùng để biên dịch dự án, chạy kiểm thử hoặc triển khai trang web. Nhưng rốt cuộc, runner của GitHub Actions là gì? Đó là một máy tính cho phép chạy mã trong một khoảng thời gian giới hạn.

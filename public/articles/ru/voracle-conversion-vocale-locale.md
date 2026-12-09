@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "+TxC4Mn0DFxm6zONizOfujBzlSObBGWMRcU1LjNXWMHNYmFbhXWCHFaR+pq3yn+rnikUQmVMhgALBXv2DJ3eyw=="
 ---
 
 Голосовой фильтр может показаться простым: выбираешь голос, говоришь, и звук меняется. Но между моделью, которая выдаёт WAV, и приятным преобразованием в реальном времени нужно согласовать множество компонентов: частоты дискретизации, окна обработки, рекуррентные состояния модели, буферы, аудиоустройства и ограничения платформы.

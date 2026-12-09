@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "hO6psxFWtK5K3VSoIRp3fNQcoTiu9nrUtG7mzd32zu0/9Y7EUZcZ/UvU1rFzA6FAUSgfuUo+dMp6wzkt8oj5DA=="
 ---
 
 Bir Linux komutunu açıklayabilen yapay zekâ kullanışlıdır. Bir makinenin durumunu inceleyip önceden tanımlanmış birkaç işlemi gerçekleştirebilen yapay zekâ ise bambaşka türde bir araçtır. Başlangıçtaki hedefim neredeyse paradoksaldı: istemciye özel araçlar koleksiyonu yüklemeden bir yapay zekâya ajan yetenekleri kazandırmak. [Model Context Protocol](https://modelcontextprotocol.io/), bu yetenekleri açıkça tanımlanmış bir sunucuya taşımayı mümkün kılıyor. [LeanMCP](https://github.com/fox3000foxy/LeanMCP) fikri de buradan doğdu: MCP uyumlu bir asistanı, işe sınırsız bir shell erişimi vererek başlamadan Linux tanılama araçlarına bağlamak.

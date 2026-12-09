@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "Sgbr+HAwHcGttdqXOnPtQo/llqQ2CGYmQz6b4uyu6B4jtFQ3WQ2q+AwyFYm1DZd2KkQUz1rjSspVKe5PcZeZNQ=="
 ---
 
 Bot Discord yang mengubah teks menjadi berkas audio terdengar biasa saja. Namun, di balik perintah seperti `/infer run` tersembunyi beberapa pekerjaan: menemukan suara, mengunduh model, memfonemkan teks, menjalankan ONNX, membuat WAV, lalu mengirimkan berkas itu ke Discord tanpa membiarkan mesin terus sibuk.

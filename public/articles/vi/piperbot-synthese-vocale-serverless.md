@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "/AUiudthKdjEcTJ1E57R2oGHjz1YHd3Ow26NNs/up/He0uZjiJjlrkl4Rqzbm60lWHiLmMSApvizfefRy3YHUQ=="
 ---
 
 Một bot Discord chuyển văn bản thành tệp âm thanh nghe có vẻ rất bình thường. Thế nhưng, đằng sau một lệnh như `/infer run` là nhiều vấn đề cần giải quyết: tìm giọng đọc, tải mô hình, chuyển văn bản thành âm vị, chạy ONNX, tạo tệp WAV, rồi gửi tệp đó cho Discord mà không phải để một máy tính bận chạy liên tục.

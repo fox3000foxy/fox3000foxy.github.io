@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "dMB+caxBwhGpA9Wn0eprYueNSe4ofJ6ThJ4rjZdHhOICS23iUG3O8KL+SGVKqD2fhlOh8RE1KjHxNIis/prgRA=="
 ---
 
 Linux कमांड समझा सकने वाला AI उपयोगी है। किसी मशीन की स्थिति देख सके और कुछ तयशुदा कार्रवाइयाँ चला सके, तो वह एक अलग ही श्रेणी का टूल बन जाता है। मेरा शुरुआती लक्ष्य थोड़ा विरोधाभासी था: क्लाइंट में खास टूल्स का संग्रह इंस्टॉल किए बिना AI को एजेंटिक क्षमताएँ देना। [Model Context Protocol](https://modelcontextprotocol.io/) इन क्षमताओं को एक स्पष्ट सर्वर पर रखने का रास्ता देता है। [LeanMCP](https://github.com/fox3000foxy/LeanMCP) के पीछे यही विचार है: MCP-संगत असिस्टेंट को Linux डायग्नोस्टिक्स से जोड़ना, बिना उसे शुरुआत में ही असीमित शेल सौंपे।

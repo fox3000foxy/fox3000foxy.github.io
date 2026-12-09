@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "fzht+TGEQJ8SfBdLyhlLRqrEtVriGwIXprhdrZOBVhHAttHa/Zc+S1zjFgoL6+YcJIKE0QHnJam15glMY/iyfg=="
 ---
 
 คุณน่าจะรู้จัก GitHub Actions ในฐานะเครื่องมือสำหรับคอมไพล์โปรเจกต์ รันทดสอบ หรือดีพลอยเว็บไซต์ แต่แท้จริงแล้ว runner ของ GitHub Actions คืออะไร? มันก็คือเครื่องที่เราใช้รันโค้ดได้ในช่วงเวลาจำกัด

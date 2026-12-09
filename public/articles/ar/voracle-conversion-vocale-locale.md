@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "gDEialm10I/fbkOzTIeQURpS7bwZnEqpepblAEqgstr+t/2smEf+oSwt+hrX8uGTN6HamoDOWEp/ySwzZw+Vag=="
 ---
 
 قد يبدو مرشح الصوت بسيطًا من الخارج: تختار صوتًا، وتتحدث، فيتغير الصوت. لكن بين نموذج ينتج ملف WAV وتحويل مباشر سلس، هناك أمور كثيرة ينبغي مواءمتها: معدلات أخذ العينات، ونوافذ المعالجة، والحالات المتكررة للنموذج، والمخازن المؤقتة، وأجهزة الصوت، وقيود المنصة.

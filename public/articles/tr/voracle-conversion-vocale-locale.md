@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "jyNJFVsu57sgNX1k26etysUXd7Dk6bRJAy8EIoyr8g81zmJVrgNak8ZAA0Ne0wmjbcYIw/3kC85JWM+DUNbaxA=="
 ---
 
 Bir ses filtresi dışarıdan bakınca basit görünebilir: bir ses seçersiniz, konuşursunuz ve ses değişir. Ancak WAV üreten bir model ile kulağa hoş gelen canlı bir dönüşüm arasında eşleştirilmesi gereken pek çok şey vardır: örnekleme hızları, işleme pencereleri, modelin yinelenen durumları, buffer'lar, ses aygıtları ve platform kısıtları.

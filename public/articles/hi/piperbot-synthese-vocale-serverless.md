@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "Mg44HaAT0PQKx+m3+skXA1phJmLWj9YlgqfYauSGXg9hJcAHuFQDpjkeeWMu1oysJcCWasLZMSN72Cu3qqfGmA=="
 ---
 
 Discord bot से टेक्स्ट को ऑडियो फ़ाइल में बदलवाना देखने में बहुत सामान्य लगता है। लेकिन `/infer run` जैसे कमांड के पीछे कई छिपे काम होते हैं: आवाज़ें ढूँढ़ना, मॉडल डाउनलोड करना, टेक्स्ट का phonemization करना, ONNX चलाना, WAV बनाना और फिर फ़ाइल Discord को भेजना, वह भी बिना किसी मशीन को लगातार व्यस्त रखे।

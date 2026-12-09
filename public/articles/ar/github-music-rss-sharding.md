@@ -10,6 +10,8 @@ tags:
   - automation
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "SFd2zl/YoyRD4HdqjiGMmgNx1HlMY3XzLMVxmm/9kNalltja/59Wgf6VFotcWwFm9z79JNqkDktd/iXfVPtejQ=="
 ---
 
 أحب البرمجة أثناء الاستماع إلى الموسيقى. وأحب أيضًا البحث عن حلول لمشكلات يمكنني على الأرجح حلها بطريقة أبسط بكثير.

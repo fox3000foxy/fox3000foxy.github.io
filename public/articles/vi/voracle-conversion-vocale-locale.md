@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "KMIDnX3QVOEciggyGhGrlxPOVzOKosCU+ScuMqoF81K0eycvnPIB4QRtXcWiU7wyAK6FpG4feFWHTOlHbkbyAA=="
 ---
 
 Nhìn từ bên ngoài, bộ lọc giọng nói có vẻ đơn giản: chọn một giọng, nói, âm thanh thay đổi. Nhưng giữa một mô hình tạo ra tệp WAV và quá trình chuyển đổi mượt mà theo thời gian thực là rất nhiều thứ cần đồng bộ: tần số lấy mẫu, cửa sổ xử lý, trạng thái lặp lại của mô hình, bộ đệm, thiết bị âm thanh và giới hạn của nền tảng.

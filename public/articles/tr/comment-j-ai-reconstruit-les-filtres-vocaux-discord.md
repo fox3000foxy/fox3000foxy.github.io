@@ -3,6 +3,8 @@ title: "Discord'un ses filtrelerini diriltmeye çalıştım"
 description: "Son anda kurtulan eski bir katalog, 512 MB'lık ONNX modelleri, içi çözülmesi gereken yerel bir modül, saatlerce ses testi ve sonunda Flamingo: Discord'un kaybolan ses filtrelerini yeniden hayata döndüren bir Vencord eklentisi."
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "m3hMndJcpYharposRn/IG/GzwqaxsosTSSpCAHBLmtk+h9yvJm0OpBB9c31breUWxTCOCUraRRZiAzX+wFNBEg=="
 ---
 
 Birkaç gün önce, bir süredir aklımda olan bir fikrin peşine düştüm: **Discord'un eski ses filtrelerini geri bulmak**. Sadece onlara benzeyen bir arayüz yapmak değildi niyetim. Nasıl çalıştıklarını anlamak ve mümkünse yeniden çalıştırmak istiyordum.

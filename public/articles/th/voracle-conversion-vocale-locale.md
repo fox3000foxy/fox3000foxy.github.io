@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "eJjJ1F1nwjiT+d8bX5iLoxxFRoLOtw5h3eAOszu/Iaf3fPoPLXEdXWTux7CVFVGszcsV7qJ6iv8rCpwjoWxxtQ=="
 ---
 
 จากภายนอก ฟิลเตอร์เสียงอาจดูเรียบง่าย แค่เลือกเสียง พูด แล้วเสียงก็เปลี่ยน แต่ระหว่างโมเดลที่สร้างไฟล์ WAV กับการแปลงเสียงสดที่ฟังราบรื่น มีหลายอย่างที่ต้องทำให้สอดคล้องกัน ทั้งอัตราสุ่มตัวอย่าง หน้าต่างประมวลผล สถานะที่โมเดลเก็บต่อเนื่อง บัฟเฟอร์ อุปกรณ์เสียง และข้อจำกัดของแพลตฟอร์ม

@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "rBQlAZw4Yt+sQHOV6ZMwkp24qP+/FxsD0bD9ESY4rL6LvqcXgP6eLSp0fCEONVOI8V4O8+5XMqStoerju3c+6Q=="
 ---
 
 A voice filter can seem simple from the outside: choose a voice, speak, and the sound changes. But between a model that produces a WAV and a pleasant live conversion, a lot of things have to line up: sample rates, processing windows, recurrent model states, buffers, audio devices, and platform limitations.

@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "l6Gl+FfEbboDGdLFdS9UtCgG+aueY4Ivq1k76rrzSiG9P6B8TxC3DPjOd1h73RO6/KyFW/wNfQbIb22BNnt0YQ=="
 ---
 
 让 Discord 机器人把文字转换成音频文件，听起来似乎很普通。但像 `/infer run` 这样的命令背后藏着不少问题：发现语音、下载模型、进行音素转换、运行 ONNX、生成 WAV，然后把文件发到 Discord，同时又不让一台机器一直忙碌。

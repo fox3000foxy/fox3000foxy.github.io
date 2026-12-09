@@ -3,6 +3,8 @@ title: "حاولت إحياء فلاتر الصوت في ديسكورد"
 description: "فهرس قديم استُرجى في اللحظة الأخيرة، و512 ميجابايت من نماذج ONNX، ووحدة أصلية تنتظر التشريح، وساعات من اختبارات الصوت، ثم في النهاية Flamingo، إضافة Vencord تعيد الحياة إلى فلاتر الصوت المختفية في ديسكورد."
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "XPp73i2j7b0MO2AtxZ3sw/GFoGzYZSzuW19QRccYNGLF/leOmrgHoAjv37R+OtcCbvVcLvZMWlxiRVx9tjVewA=="
 ---
 
 قبل أيام قليلة، عدت إلى فكرة كنت أحملها في ذهني منذ مدة: **استرجاع فلاتر الصوت القديمة في ديسكورد**. لم يكن الهدف مجرد إعادة بناء واجهة تشبهها. أردت أن أفهم كيف كانت تعمل، وإن أمكن، أن أجعلها تعمل من جديد.

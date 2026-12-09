@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "n0DdR+/naZDhCOOyFVN7Z5meQMGdPOs93NL60Xx487SvXeNeKjFDSekCG4EJct/73Q/BB1R+E6Dh980b+2JjMg=="
 ---
 
 من المفيد أن يعرف الذكاء الاصطناعي شرح أمر في Linux. أما أن يتمكن من الاطلاع على حالة جهاز وتشغيل بعض العمليات المحددة جيدًا، فذلك نوع مختلف تمامًا من الأدوات. كان هدفي الأول متناقضًا تقريبًا: منح الذكاء الاصطناعي قدرات وكيلية من دون تثبيت مجموعة من الأدوات الخاصة في العميل. يتيح [بروتوكول سياق النموذج (Model Context Protocol)](https://modelcontextprotocol.io/) نقل هذه القدرات إلى خادم صريح. هذه هي فكرة [LeanMCP](https://github.com/fox3000foxy/LeanMCP): ربط مساعد متوافق مع MCP بأدوات تشخيص Linux، من دون أن نبدأ بمنحه صدفة أوامر مفتوحة بلا قيود.

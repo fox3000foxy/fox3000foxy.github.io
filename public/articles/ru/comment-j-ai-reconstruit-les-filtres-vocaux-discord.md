@@ -3,6 +3,8 @@ title: "Я попытался оживить голосовые фильтры D
 description: "Едва найденный старый каталог, 512 МБ моделей ONNX, нативный модуль для реверс-инжиниринга, часы аудиотестов и в итоге Flamingo, плагин Vencord, который возвращает к жизни исчезнувшие голосовые фильтры Discord."
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "mFDl7pXlxI3jsg/Kdwxl2tmgCWEhcOGR2DbsLbQLCqGjA3qnDSJSIRCSo9f1ICxZwKpkBbIEWPJ59gJmQ/sCWQ=="
 ---
 
 Несколько дней назад я вернулся к идее, которую давно носил в голове: **отыскать старые голосовые фильтры Discord**. Не просто сделать похожий интерфейс. Я хотел понять, как они работали, и, если получится, заставить их снова звучать.

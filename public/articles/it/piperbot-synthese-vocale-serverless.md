@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "cCeK9fTS0WwToPwgwzwHj0y9WAmA2MTuQyApcOaOgs1oMj/8wz3+hawc4etpTT0cLWEfupQ3N2nCEUsC4MZBuA=="
 ---
 
 Un bot Discord che trasforma il testo in un file audio sembra una cosa quasi banale. Eppure, dietro a un comando come `/infer run` si nascondono diversi passaggi: trovare le voci, scaricare i modelli, convertire il testo in fonemi, eseguire ONNX, creare un WAV e infine inviare il file a Discord senza tenere una macchina occupata in permanenza.

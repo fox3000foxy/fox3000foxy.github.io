@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "SheHS/hMDQAaMnV3q8JJ5eTJKfJ88M7f15QsrqFdzkOiOMzSEPP84Q1V/TpObul7dHrfWFVqChpzWp92uZqNzQ=="
 ---
 
 GitHub Actions'ı muhtemelen bir projeyi derlemek, testleri çalıştırmak ya da bir web sitesini dağıtmak için biliyorsunuz. Peki GitHub Actions runner'ı aslında nedir? Sınırlı bir süre boyunca kod çalıştırabildiğiniz bir makinedir.

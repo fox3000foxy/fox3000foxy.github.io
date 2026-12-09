@@ -10,6 +10,8 @@ tags:
   - automation
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "F+Gk0WPZPysoQ/LhE6I+rfV8eIMYJ32FYfoBLgzA3DPmWUITIhXkHPTXfOvqrk0C09WIPBLE6m7Hh04Dq8gRUQ=="
 ---
 
 音楽を聴きながらコードを書くのが大好きです。そして、もっと簡単に解決できそうな問題に対して、わざわざ解決策を見つけるのも大好きです。

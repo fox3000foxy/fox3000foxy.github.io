@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "Q+3AMJ2F9q0XlmjGehwy+64kC4ToC56NQSuVgHvsn66JdnqI1HUvW4rj7hWPq1gTqURbys3ccfgvVgdFuct0xg=="
 ---
 
 AI ที่อธิบายคำสั่ง Linux ได้ก็มีประโยชน์อยู่แล้ว แต่ AI ที่ตรวจดูสถานะของเครื่องและสั่งงานบางอย่างที่กำหนดขอบเขตไว้ได้ นับเป็นเครื่องมืออีกระดับหนึ่ง เป้าหมายแรกของผมแทบจะฟังดูย้อนแย้ง: เพิ่มขีดความสามารถแบบเอเจนต์ให้ AI โดยไม่ต้องติดตั้งชุดเครื่องมือเฉพาะไว้ในไคลเอนต์ [Model Context Protocol](https://modelcontextprotocol.io/) ช่วยย้ายความสามารถเหล่านี้ไปไว้ในเซิร์ฟเวอร์ที่แยกออกมาอย่างชัดเจน นี่คือแนวคิดเบื้องหลัง [LeanMCP](https://github.com/fox3000foxy/LeanMCP): เชื่อมผู้ช่วยที่รองรับ MCP เข้ากับเครื่องมือวินิจฉัย Linux โดยไม่เริ่มจากการมอบเชลล์ที่ไม่มีขอบเขตให้

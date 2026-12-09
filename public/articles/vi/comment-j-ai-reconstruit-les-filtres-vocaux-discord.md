@@ -3,6 +3,8 @@ title: "Tôi đã thử hồi sinh các bộ lọc giọng nói của Discord"
 description: "Một catalogue cũ tìm lại được trong tích tắc, 512 MB mô hình ONNX, một module native cần mổ xẻ, hàng giờ kiểm thử âm thanh và cuối cùng là Flamingo, một plugin Vencord làm sống lại những bộ lọc giọng nói đã biến mất của Discord."
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "jlmFHBzxrq8Ppy8QuouPbc5ZkN8wQjnXtA7ot2Cl/lRMLIXqyBZib+kQju+melqiXkhhTz1asy0N6wWyGgI0Yw=="
 ---
 
 Vài ngày trước, tôi quay lại với một ý tưởng đã nằm trong đầu từ lâu: **tìm lại những bộ lọc giọng nói cũ của Discord**. Không đơn thuần là làm lại một giao diện giống chúng. Tôi muốn hiểu chúng vận hành thế nào và, nếu có thể, khiến chúng chạy trở lại.

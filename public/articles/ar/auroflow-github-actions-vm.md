@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "ID3MylfASdDDEMNTkTzJp8qAOnvT9t8lG0sYpV/QKXWI1HYZ4v1WOWCMBxkebR2ZFi14jPmoSmnwgAZayNS++Q=="
 ---
 
 على الأرجح تعرف GitHub Actions بوصفه أداة لبناء مشروع، أو تشغيل الاختبارات، أو نشر موقع ويب. لكن ما هو عامل تشغيل GitHub Actions في جوهره؟ إنه جهاز يمكننا تشغيل الشيفرة عليه لمدة محدودة.

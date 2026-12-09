@@ -3,6 +3,8 @@ title: "我尝试复活 Discord 的变声滤镜"
 description: "一个险些失传的旧目录、512 MB 的 ONNX 模型、一个需要逆向拆解的原生模块、数小时的音频测试,最终有了 Flamingo:一个让 Discord 消失已久的变声滤镜重获新生的 Vencord 插件。"
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "CT/g7p5/nGYmxylQE+vW464EkJUISYr7YSzLH05N9dD/Wr0dvwFJbqfxHpN0PdPQCtTJtelhpfP7XfwgFEE2mg=="
 ---
 
 几天前,我又拾起了一个在脑子里盘旋已久的主意:**找回 Discord 早期的变声滤镜**。不是简单地做一个长得像的界面。我想弄清楚它们究竟是怎么工作的,并且,如果可能,让它们再次跑起来。

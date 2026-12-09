@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "0JngzoZRy4dZGeDD8TKblxbMdkJFp2jiW/0bN4pBsZkdQCz6Slrr9vaQAdQKlTUxSGhnZbDY3ohxa0ZpHIMLqg=="
 ---
 
 Metni bir ses dosyasına dönüştüren bir Discord botu kulağa oldukça sıradan gelebilir. Oysa `/infer run` gibi bir komutun ardında birçok gizli sorun var: sesleri bulmak, modelleri indirmek, metni fonemlere dönüştürmek, ONNX'i çalıştırmak, WAV oluşturmak ve sürekli meşgul bir makineye ihtiyaç duymadan dosyayı Discord'a göndermek.

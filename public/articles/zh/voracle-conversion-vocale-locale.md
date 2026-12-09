@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "P2DvQ+nQYFZLLx0jvcHbYqmurqRYiKGvoULh+8I3ehz9ej/9Xq9PQABeqP2z1m3LcCAlX+kZZGWdYZi8GfbLTA=="
 ---
 
 从外面看，语音滤镜似乎很简单：选择一种声音，说话，声音就变了。但从能生成 WAV 的模型到令人满意的实时转换，中间有许多环节需要协调：采样率、处理窗口、模型的循环状态、缓冲区、音频设备，以及平台本身的限制。

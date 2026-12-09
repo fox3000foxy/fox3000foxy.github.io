@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "Hh/VD4/iG9GyMRTTYWcjzGMGyZxgMaXmaTuSP68E+51rIf430hkCEY/jWIx4dG3+kYdAhhP9+H3i4+cMWsovcw=="
 ---
 
 Ein Stimmfilter wirkt von außen betrachtet einfach: Man wählt eine Stimme aus, spricht und der Klang verändert sich. Zwischen einem Modell, das eine WAV-Datei erzeugt, und einer angenehmen Umwandlung in Echtzeit müssen jedoch viele Dinge aufeinander abgestimmt werden: Abtastraten, Verarbeitungsfenster, wiederkehrende Modellzustände, Puffer, Audiogeräte und Plattformgrenzen.

@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "XAZ/EncDzoGermRRIITCEoPnlycKOFnmLnIUw0kl1Pc/NmFuk4qygVavS4xTfu/vzA9hc6gQ0L2mxKH6B+gRtQ=="
 ---
 
 GitHub Actions를 프로젝트 빌드, 테스트 실행 또는 웹사이트 배포에 사용하는 분이 많을 겁니다. 그런데 GitHub Actions 러너란 무엇일까요? 일정 시간 동안 코드를 실행할 수 있는 머신입니다.

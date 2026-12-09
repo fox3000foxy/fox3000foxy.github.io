@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "piTEzzH9OAcV9sVOyT7QaSbjO+wFYZY6Au10RVoDr0IwLg1+xMYNi7hYpdm5jfDIUYPOLUP65plXSXGrlK68UA=="
 ---
 
 Linux 명령어를 설명할 줄 아는 AI는 유용합니다. 실제 머신의 상태를 확인하고 몇 가지 정해진 작업을 수행할 수 있는 AI는 전혀 다른 수준의 도구입니다. 처음 세운 목표에는 거의 역설적인 면이 있었습니다. 클라이언트에 전용 도구를 잔뜩 설치하지 않고도 AI에 에이전트 기능을 제공하는 것이었습니다. [Model Context Protocol](https://modelcontextprotocol.io/)을 사용하면 이런 기능을 명시적인 서버로 분리할 수 있습니다. 이것이 [LeanMCP](https://github.com/fox3000foxy/LeanMCP)의 출발점입니다. MCP를 지원하는 어시스턴트를 Linux 진단 기능과 연결하되, 처음부터 제한 없는 셸을 건네지는 않는 것이죠.

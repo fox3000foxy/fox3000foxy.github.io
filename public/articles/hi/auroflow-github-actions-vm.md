@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "eMmsyqaCGYisXdt6zLlQ9lpJH4lWeyWRicy0CaCCYCk3HVOB9zJrMmYwHbb/QovdGqH/vG7CR/bhq8TAEIyBCw=="
 ---
 
 आप शायद GitHub Actions का इस्तेमाल किसी प्रोजेक्ट को बिल्ड करने, टेस्ट चलाने या वेबसाइट डिप्लॉय करने के लिए करते होंगे। लेकिन आखिर GitHub Actions runner होता क्या है? यह एक ऐसी मशीन है जिस पर सीमित समय के लिए कोड चलाया जा सकता है।

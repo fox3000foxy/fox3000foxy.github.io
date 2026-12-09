@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "yJajiytA7fFNag0yZ1mPBfmZqKNxrf+7ujojXFQrPHYM2F6rxL2GZtRwJB5zOAHmKZkYr37WPE4vnwXP37E8Ow=="
 ---
 
 Бот Discord, который превращает текст в аудиофайл, на первый взгляд кажется чем-то обыденным. Но за командой вроде `/infer run` скрывается немало задач: найти голос, скачать модели, выполнить фонемизацию текста, запустить ONNX, собрать WAV, а затем отправить файл в Discord, не занимая машину постоянно.

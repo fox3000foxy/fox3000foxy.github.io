@@ -10,6 +10,8 @@ tags:
   - automation
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "lxO5JMWk/x+7n/5AufCfUfqXfrlm3/NkXuK3y8EJtzWtBc7gJMWwkbokA4bAvdM1Ki1ijneTlMKojdG7h0pZaA=="
 ---
 
 음악을 들으며 코딩하는 걸 좋아합니다. 아마 훨씬 간단하게 해결할 수 있는 문제에 대한 해법을 찾아내는 것도 좋아합니다.

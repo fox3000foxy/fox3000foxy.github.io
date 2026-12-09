@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "NJvv20jPmeZaVG8HpKThXFFOh15hfp5OMgUFjH3FbIfULH9HKQvXgR6SjHHwDoGhPHljOGiiWueOnrZRy8PrHQ=="
 ---
 
 قد يبدو بوت Discord الذي يحول النص إلى ملف صوتي أمرًا عاديًا جدًا. لكن أمرًا مثل `/infer run` يخفي وراءه عدة مشكلات: اكتشاف الأصوات، وتنزيل النماذج، وتحويل النص إلى فونيمات، وتشغيل ONNX، وإنشاء ملف WAV، ثم إرسال الملف إلى Discord من دون إبقاء جهاز مشغولًا طوال الوقت.

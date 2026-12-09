@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "7ExbtLoVQqXV73tjPlSutIHOB7/fLdbYXnnF4f2MTMNmXekkX6XBDAZW9Pa1gq8TqrFxMbU8ZLEdHGPBf11/UQ=="
 ---
 
 음성 필터는 겉으로 보면 단순해 보일 수 있습니다. 음성을 고르고 말하면 소리가 바뀝니다. 하지만 WAV를 생성하는 모델과 자연스러운 실시간 변환 사이에는 맞춰야 할 것이 많습니다. 샘플링 주파수, 처리 윈도, 모델의 반복 상태, 버퍼, 오디오 장치, 플랫폼의 제약이 모두 들어맞아야 합니다.

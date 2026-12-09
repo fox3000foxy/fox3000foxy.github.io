@@ -3,6 +3,8 @@ title: "Discordのボイスフィルターを復活させてみた"
 description: "危うく見逃すところだった古いカタログ、512MBのONNXモデル、解剖すべきネイティブモジュール、何時間にも及ぶオーディオのテスト、そしてついに完成したFlamingo。Discordで消えてしまったボイスフィルターを蘇らせるVencordプラグインです。"
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "nSs6mmjgnVMEXvWrRbXXr34BXzY8F9H+4z1Og3gAhvcgH17x/2dYlkOKWYdqmvP37wAooRix8aHK5eBnsgQ8Sg=="
 ---
 
 数日前、ずっと頭の中にあったあるアイデアに再び取り掛かりました。**Discordの昔のボイスフィルターを取り戻す**というものです。見た目だけ似たインターフェースを 作り直すのではありません。あのフィルターがどう動いていたのかを理解し、できればもう一度動かしたい。そう考えていました。

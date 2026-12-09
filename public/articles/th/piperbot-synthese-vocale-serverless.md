@@ -11,6 +11,8 @@ tags:
   - vercel
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "Rm8DWQ0oC32l6ffo4oZXi7ssYcooIAVO8m7J1Xo4TbBCiR8/vkknhmi3RNHiUudiXGJQlNVoyL8oXt5yIKUq7w=="
 ---
 
 บอต Discord ที่แปลงข้อความเป็นไฟล์เสียงอาจดูเป็นเรื่องธรรมดา แต่เบื้องหลังคำสั่งอย่าง `/infer run` มีปัญหาซ่อนอยู่หลายอย่าง ตั้งแต่ค้นหาเสียง ดาวน์โหลดโมเดล แปลงข้อความเป็นหน่วยเสียง รัน ONNX สร้างไฟล์ WAV ไปจนถึงส่งไฟล์ให้ Discord โดยไม่ต้องเปิดเครื่องทิ้งไว้ตลอดเวลา

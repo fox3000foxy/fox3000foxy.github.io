@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "CMPeronDZy+QwoblP+g2EFcrTkJVOQURqr7HEAj2yhNXdRYeued3nbMdUiweg00bd4whm5cSmJFew8cSRFP2VA=="
 ---
 
 Un filtro de voz puede parecer sencillo desde fuera: se elige una voz, se habla y el sonido cambia. Pero entre un modelo que genera un WAV y una conversión agradable en tiempo real hay que coordinar muchas cosas: las frecuencias de muestreo, las ventanas de procesamiento, los estados recurrentes del modelo, los búferes, los dispositivos de audio y los límites de la plataforma.

@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "zB9QNlPNNKVdnXHGTxGqIaiG33y+uxqP9qpHia8ByrjKc2wur9oGK9ODiwymNQGXf3uFj0dF5k6aprN6wgjabw=="
 ---
 
 你可能知道，GitHub Actions 可以用来编译项目、运行测试或部署网站。但归根结底，GitHub Actions 的 runner 是什么？它是一台可以在有限时间内运行代码的机器。

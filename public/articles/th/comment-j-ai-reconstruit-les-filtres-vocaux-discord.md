@@ -3,6 +3,8 @@ title: "ผมลองชุบชีวิตฟิลเตอร์เสี
 description: "แคตตาล็อกเก่าที่หายได้อย่างหวุดหวิด, โมเดล ONNX รวม 512 MB, โมดูลเนทีฟที่ต้องแกะทีละชิ้น, ชั่วโมงนับไม่ถ้วนที่ทุ่มให้การทดสอบเสียง และจบลงที่ Flamingo ปลั๊กอิน Vencord ที่พาฟิลเตอร์เสียงอันหายสาบสูญของ Discord กลับมามีชีวิตอีกครั้ง"
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "d+oU2jQpRIAMU17dVIiBNSjFu8R1/GaUlNbgwz2qLyOkjXX9VqLkpCtxHE/WycidW3Kz3pnNYxZjpLKCskeSoQ=="
 ---
 
 เมื่อไม่กี่วันก่อน ผมกลับไปลุยกับไอเดียที่ค้างคาอยู่ในหัวมานานแล้ว: **ตามหาฟิลเตอร์เสียงรุ่นเก่าของ Discord ให้เจอ** ไม่ใช่แค่ทำหน้าตาปุ๊บปั๊บเหมือนมันขึ้นมาใหม่ ผมอยากเข้าใจว่ามันทำงานยังไง และถ้าทำได้ ก็อยากให้มันเดินได้อีกครั้ง

@@ -3,6 +3,8 @@ title: "मैंने Discord के वॉइस फ़िल्टर्स 
 description: "बाल-बाल बचा हुआ एक पुराना कैटलॉग, 512 MB के ONNX मॉडल्स, एक नेटिव मॉड्यूल जिसका खंगालना था, घंटों के ऑडियो टेस्ट, और आख़िर में Flamingo, एक Vencord प्लगइन जो Discord के गुम हो चुके वॉइस फ़िल्टर्स को लौटा आता है।"
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "oWaaUCtCToRt4VEREabFNHik/XKjf5NX/UFLFhHTrx4ZUrufVRgmLQhI4/SyUCRuIWtyB8bYdMRKa6ployWoEg=="
 ---
 
 कुछ दिन पहले, मैं उस आइडिया पर लौटा जो मेरे दिमाग में काफ़ी समय से चल रहा था: **Discord के पुराने वॉइस फ़िल्टर्स को दोबारा ढूँढना**। सिर्फ़ एक ऐसा interface नहीं बनाना जो उनकी तरह दिखे। मैं यह समझना चाहता था कि वे काम कैसे करते थे, और मुमकिन हो तो उन्हें दोबारा चलाना चाहता था।

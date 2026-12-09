@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "mHrOUrLA9/qeLp21mycwvLSMtz8dp8UchcWFmj35OiGFRfOr+GkPJsXCp/vWlE82J3MUShn55t0kva6ofV5zgQ=="
 ---
 
 Eine KI, die einen Linux-Befehl erklären kann, ist praktisch. Eine KI, die den Zustand eines Rechners prüfen und einige klar definierte Aktionen ausführen kann, ist eine ganz andere Art von Werkzeug. Mein ursprüngliches Ziel war beinahe paradox: einer KI agentische Fähigkeiten geben, ohne dem Client eine Sammlung spezieller Werkzeuge installieren zu müssen. Das [Model Context Protocol](https://modelcontextprotocol.io/) ermöglicht es, diese Fähigkeiten in einen eigenen Server auszulagern. Das ist die Idee hinter [LeanMCP](https://github.com/fox3000foxy/LeanMCP): einen MCP-kompatiblen Assistenten mit Linux-Diagnosen zu verbinden, ohne ihm gleich eine uneingeschränkte Shell zu geben.

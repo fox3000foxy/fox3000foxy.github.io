@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "WFNFgZPG5uwSSHjrcqkofKRptPboj8oZfrEh3qdpeqM8tWrwjdYWnOpKmzkPVS7yioz53V4eis1i7bgjnx3aVg=="
 ---
 
 Một AI có thể giải thích lệnh Linux thì rất tiện. Nhưng một AI có thể xem trạng thái máy và thực hiện một vài thao tác được xác định rõ lại thuộc một loại công cụ khác. Mục tiêu ban đầu của tôi gần như là một nghịch lý: trao cho AI năng lực tác tử mà không phải cài cả bộ công cụ chuyên biệt vào ứng dụng khách. [Model Context Protocol](https://modelcontextprotocol.io/) cho phép chuyển những năng lực này sang một máy chủ riêng biệt, minh bạch. Đó là ý tưởng đằng sau [LeanMCP](https://github.com/fox3000foxy/LeanMCP): kết nối một trợ lý tương thích MCP với các công cụ chẩn đoán Linux mà không bắt đầu bằng việc cấp cho nó một shell không giới hạn.

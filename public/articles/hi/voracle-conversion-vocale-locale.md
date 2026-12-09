@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "jM1IcjQf/IpEmjpIbmLTua/R3ToRvt1zXNdHjvDqVz/wwQ6EbZ1sGlY7p+TY1VpbCVdy1bOzPWxlYBo1rLXfLg=="
 ---
 
 बाहर से देखने पर वॉइस फ़िल्टर आसान लग सकता है: आवाज़ चुनें, बोलें और ध्वनि बदल जाए। लेकिन WAV बनाने वाले मॉडल से लेकर सहज live conversion तक कई चीज़ें एक साथ सही बैठनी चाहिए: sample rate, processing windows, मॉडल की recurrent states, buffers, audio devices और प्लेटफ़ॉर्म की सीमाएँ।

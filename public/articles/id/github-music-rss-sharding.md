@@ -10,6 +10,8 @@ tags:
   - automation
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "nBL3Yccvp7Vd3QAM+ljoIkLIPryEdL8O6Oy3i0IhbyZ9GSZrKPMpmy7vypl0k1bbemtl9aEEGWFM3oaYsVZRyw=="
 ---
 
 Saya suka menulis kode sambil mendengarkan musik. Saya juga senang mencari solusi untuk masalah yang mungkin sebenarnya bisa saya selesaikan dengan jauh lebih sederhana.

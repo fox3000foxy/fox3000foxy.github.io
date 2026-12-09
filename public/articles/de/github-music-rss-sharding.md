@@ -10,6 +10,8 @@ tags:
   - automation
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "hFvlKYsdTsXqfZ7Na/KQ9MDAMvxmXijcexx0VI15KLxGl99AdKrWtImJMiFKKJ+k+Qz0Jxo2um2dB4MM0rCfoQ=="
 ---
 
 Ich programmiere gern, während ich Musik höre. Und ich finde es auch großartig, Lösungen für Probleme zu suchen, die ich wahrscheinlich viel einfacher lösen könnte.

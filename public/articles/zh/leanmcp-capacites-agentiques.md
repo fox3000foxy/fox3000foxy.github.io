@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "z+5IU85elrWnlJuPff1HRE/+hY8obpYmjmVaO8ZRy6p+d3qIQRSsXjQpG+xcxSwI+CNOfVTpOi7NOxfV1nv+sA=="
 ---
 
 能解释 Linux 命令的 AI 很实用。能查看机器状态并执行几项明确定义操作的 AI，则属于另一类工具。我最初的目标几乎有些矛盾：不在客户端里安装一整套专用工具，也能赋予 AI 智能体能力。[Model Context Protocol](https://modelcontextprotocol.io/) 可以把这些能力放到一个明确的服务器中。这就是 [LeanMCP](https://github.com/fox3000foxy/LeanMCP) 背后的想法：将兼容 MCP 的助手接入 Linux 诊断功能，而不是一开始就给它不受限制的 shell。

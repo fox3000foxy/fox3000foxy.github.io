@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "mBNlw3xldFV8dBDnvsDj9StHMX5F7Mba64x2F2BBqeP3R5l31UPMLi1GIIRYJxLi7wCUzIz6sP8HHe8/X4J/rA=="
 ---
 
 Вы, вероятно, знаете GitHub Actions как инструмент для сборки проекта, запуска тестов или публикации сайта. Но что вообще представляет собой runner GitHub Actions? Это машина, на которой можно выполнять код в течение ограниченного времени.

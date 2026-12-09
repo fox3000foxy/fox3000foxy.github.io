@@ -9,6 +9,8 @@ tags:
   - infrastructure
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "TT9aDLJJ64aRNVPU31M/TznPe5pS+9iGe2sBcZGJ7hSfvHqCz5d8rfW7/8aArqVVvGwUSJLVhaAHBl4nbBAOng=="
 ---
 
 GitHub Actionsといえば、プロジェクトのビルドやテストの実行、Webサイトのデプロイに使うものだと思っている方が多いでしょう。では、GitHub Actionsのランナーとは何でしょうか。一定時間、コードを実行できるマシンです。

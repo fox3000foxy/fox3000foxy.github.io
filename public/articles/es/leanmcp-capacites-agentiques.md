@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "UgDfWKNUtqjy9cUd+jGaVMtyDIllt0vZ10uqXlQmRb4v4pPdtdfuBDOriQkfoEZlfwq1tI8BrWTVkSHv1+Bxuw=="
 ---
 
 Una IA que sabe explicar un comando de Linux resulta práctica. Una IA que puede consultar el estado de una máquina y ejecutar algunas operaciones bien definidas pertenece a otra categoría de herramientas. Mi objetivo inicial era casi paradójico: dotar a una IA de capacidades agénticas sin instalar una colección de herramientas específicas en el cliente. El [Model Context Protocol](https://modelcontextprotocol.io/) permite trasladar esas capacidades a un servidor explícito. Esa es la idea detrás de [LeanMCP](https://github.com/fox3000foxy/LeanMCP): conectar un asistente compatible con MCP con diagnósticos de Linux, sin empezar por darle un shell sin límites.

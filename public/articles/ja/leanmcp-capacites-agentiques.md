@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "KN5kI9m0Dahbo1tLwkzS1eEUGhIjUtfm880O9k27jsUn+L+Am4q+7o9jFE5n0a7q5W1EBfBQCLUoNp/g95fYXw=="
 ---
 
 Linuxコマンドを説明できるAIは便利です。マシンの状態を調べ、決められた操作をいくつか実行できるAIとなると、また別の種類のツールになります。私が最初に掲げた目標は、少し逆説的でした。クライアントに専用ツールをいくつもインストールすることなく、AIにエージェント機能を与えたいと考えたのです。[Model Context Protocol](https://modelcontextprotocol.io/)を使えば、こうした機能を明示的なサーバーに分離できます。それが[LeanMCP](https://github.com/fox3000foxy/LeanMCP)のアイデアです。MCP対応アシスタントをLinux診断機能につなぎ、最初から制限のないシェルを渡すことはしません。

@@ -10,6 +10,8 @@ tags:
   - automation
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "03/5U9ptiIOuFegalREgEQc9TdsQ+zsKa4UUqZPSCRnZo5AlegJhBZtpiwfVzRa94Ivt8+24tIy1eckCLMggTQ=="
 ---
 
 Tôi rất thích viết mã trong khi nghe nhạc. Tôi cũng thích tìm lời giải cho những vấn đề mà có lẽ mình hoàn toàn có thể xử lý theo cách đơn giản hơn.

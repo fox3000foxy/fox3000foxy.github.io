@@ -11,6 +11,8 @@ tags:
   - open-source
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "2Ue1Oac/XNCd/myvk5V/MbiTW5JaD6kzPygL2K65Tr21YwsQJdmtSIxlYju5rJUgZkkfQHhMbI2W+WYWjQJYMw=="
 ---
 
 Filter suara mungkin tampak sederhana dari luar: pilih suara, bicara, lalu suara berubah. Namun, antara model yang menghasilkan WAV dan konversi langsung yang nyaman didengar, ada banyak hal yang harus diselaraskan: frekuensi sampel, jendela pemrosesan, status model yang berulang, buffer, perangkat audio, dan batasan platform.

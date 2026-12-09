@@ -10,6 +10,8 @@ tags:
   - security
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "uaMSbnc+ZkzaiTVdsfM0Bzck0XMW+8x9z6ogZu4SUBjnR5ebcsSaI2O0M3idM5i0nslWvaBpqO/aiGgV5RYS0w=="
 ---
 
 AI yang bisa menjelaskan perintah Linux itu praktis. AI yang bisa memeriksa keadaan mesin dan menjalankan beberapa operasi yang sudah ditentukan adalah jenis alat yang berbeda. Tujuan awal saya nyaris paradoks: memberi AI kemampuan agentik tanpa memasang kumpulan alat khusus di klien. [Model Context Protocol](https://modelcontextprotocol.io/) memungkinkan kemampuan ini ditempatkan di server tersendiri. Itulah gagasan di balik [LeanMCP](https://github.com/fox3000foxy/LeanMCP): menghubungkan asisten yang kompatibel dengan MCP ke diagnostik Linux tanpa langsung memberinya shell tanpa batas.

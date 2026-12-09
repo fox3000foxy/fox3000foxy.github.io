@@ -10,6 +10,8 @@ tags:
   - automation
 authors:
   - fox3000foxy
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "6wbEaQ/k33/OcT+nuPAVKtrsR6MHjXYl21duZTFnR89IcZYnIyAGINbaVqtu4bI+95OWKqBAFS/04x3J16I32Q=="
 ---
 
 Обожаю писать код под музыку. И обожаю искать решения для проблем, которые, вероятно, можно было бы решить гораздо проще.

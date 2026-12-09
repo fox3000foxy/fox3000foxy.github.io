@@ -3,6 +3,8 @@ title: "Saya mencoba menghidupkan kembali filter suara Discord"
 description: "Katalog lama yang hampir terlewat, 512 MB model ONNX, modul native yang harus dibedah, berjam-jam pengujian audio, dan akhirnya Flamingo, plugin Vencord yang menghidupkan kembali filter suara Discord yang sudah hilang."
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "9GcAKBWCfELiiphqeAWm4AQry2i77Bd9kYmiA54jG6sdCN8IrCmRD90vPShqmiTF0D4QZ/wM2uiRBMxudvsMQQ=="
 ---
 
 Beberapa hari yang lalu, saya kembali menyentuh satu ide yang sudah lama saya simpan: **menemukan kembali filter suara lama Discord**. Bukan sekadar membuat ulang antarmuka yang menyerupainya. Saya ingin memahami cara kerjanya dan, kalau memungkinkan, menjalankannya lagi.

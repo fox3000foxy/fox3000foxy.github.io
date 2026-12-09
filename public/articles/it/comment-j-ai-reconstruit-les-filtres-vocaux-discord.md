@@ -3,6 +3,8 @@ title: "Ho provato a resuscitare i filtri vocali di Discord"
 description: "Un vecchio catalogo recuperato alla bell'e meglio, 512 MB di modelli ONNX, un modulo nativo da dissezionare, ore di test audio e alla fine Flamingo, un plugin Vencord che fa rivivere i filtri vocali scomparsi di Discord."
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
+author_pubkey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFS9I15CAZojXYc6NMqggEYGct9o9b3JnWdXWOtlzgs2lclmqw8adtWgXUeeBMRHvm5LoajQ+OcImaAyA8jwYA=="
+author_sig: "WjTbIb+2qjfyCTPgNSlJ5K7/ErXSEFqPZ9TmYEY8Iykag35+eVJGbdGfh9pAxeRQ2QnkTS4NxjoT33bdmg662g=="
 ---
 
 Qualche giorno fa sono ripartito da un'idea che avevo in testa da un po' di tempo: **ritrovare i vecchi filtri vocali di Discord**. Non semplicemente ricreare un'interfaccia che somigliasse a quella di allora. Volevo capire come funzionavano e, se possibile, farli girare di nuovo.
