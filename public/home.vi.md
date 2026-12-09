@@ -12,6 +12,8 @@ Tôi là người yêu thích khái niệm mã nguồn mở, vì tôi yêu thíc
 
 Tôi là người tháo vát -- tôi luôn tìm ra các giải pháp niche miễn phí do chính mình nghĩ ra, thay vì các lựa chọn hiển nhiên nhưng đắt đỏ. Tôi cũng yêu thích tìm ra các cách giải quyết để không phải trả tiền cho các thứ mà phải trả tiền, hoặc bạn sẽ phải trả tiền nếu bạn không nghĩ ra ngoài hộp. Là một ví dụ, Nibi là một trong những dự án cuối cùng của tôi mà tôi tìm được một cách giải quyết miễn phí cho việc xử lý lệnh, quản lý dữ liệu và các daemon. Và thánh chúa, việc chơi với GitHub Actions và các quy trình làm việc là một trong những cảm giác tốt nhất mà tôi đã có. Tôi cũng bắt đầu ký tên các commit của mình bằng một khóa SSH, và bạn có thể tìm thấy script mà tôi tạo ra trên gist này.
 
+Tôi cũng rất thích tìm cách không phải tự lưu trữ các dịch vụ của mình mà vẫn không tốn đồng nào. Dù là GitHub Actions, Cloudflare Workers, Vercel hay những dịch vụ khác có gói miễn phí, tôi thích kết hợp các thành phần vốn không nhất thiết được thiết kế để hoạt động cùng nhau. Hơi nghịch lý một chút: tôi có thể dành hàng giờ tìm giải pháp phức tạp cho một bài toán kiến trúc rất đơn giản, chỉ để khỏi phải vận hành thêm một máy chủ. Và đó chính là điều khiến tôi thấy vui!
+
 Tôi viết code trước hết vì yêu mã nguồn mở. Những giá trị của mình thôi thúc tôi chia sẻ miễn phí các dự án, nội dung và kiến thức. Tôi từng nghĩ đến việc kiếm tiền từ một số dự án nhưng chưa bao giờ thực sự quyết tâm làm vậy. Điều tôi thích là giúp công nghệ dễ tiếp cận hơn và để người khác học hỏi từ công việc của mình.
 
 ## Ngôn ngữ và Công nghệ

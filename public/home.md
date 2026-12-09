@@ -12,6 +12,8 @@ I'm someone who loooooooves the open source concept, because I love sharing thin
 
 I'm resourceful -- I always find niche free solutions that I invent myself, instead of going for the obvious but expensive alternatives. As an example [Nibi](https://github.com/Let-s-Learn-Japanese-Together/Nibi) was one of my last creation that I found free workaround for commands handling, database management, and daemons. And oh God, playing with Github Actions and workflows is one of the best feeling I've got. I also started to sign my commits with an SSH Key, and you can find the script I made on [this gist](https://gist.github.com/fox3000foxy/95500d129cd4bf5c173c323d2492569a).
 
+I also love finding ways to avoid hosting my services myself while keeping the cost at zero. Whether it's GitHub Actions, Cloudflare Workers, Vercel or other services with free tiers, I enjoy putting together building blocks that weren't necessarily designed to work together. I'm a bit of a contradiction: I can spend hours coming up with a complicated solution to a perfectly simple architecture problem just so I don't have to run another server. And that's exactly what makes it fun!
+
 I code first and foremost because I love open source. My values drive me to share my projects, content and knowledge for free. I've thought about monetizing some of my projects before, but I've never quite been able to bring myself to do it. What I enjoy is making things accessible and letting others learn from my work.
 
 ## Languages & Technologies

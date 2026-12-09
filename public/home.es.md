@@ -12,6 +12,8 @@ Soy alguien que amaaaaa el concepto del open source, porque me encanta compartir
 
 Soy ingenioso -- siempre encuentro soluciones nicho gratuitas que invento yo mismo, en lugar de optar por las alternativas obvias pero caras. También me encanta encontrar soluciones para no pagar por cosas que son de pago, o que tendrías que pagar si no piensas fuera de la caja. Por ejemplo [Nibi](https://github.com/Let-s-Learn-Japanese-Together/Nibi) fue una de mis últimas creaciones donde encontré workarounds gratuitos para la gestión de comandos, gestión de bases de datos, y demonios. Y oh Dios, jugar con GitHub Actions y los workflows es una de las mejores sensaciones que he tenido. También empecé a firmar mis commits con una clave SSH, y puedes encontrar el script que hice en [este gist](https://gist.github.com/fox3000foxy/95500d129cd4bf5c173c323d2492569a).
 
+También me encanta encontrar formas de no tener que alojar mis propios servicios y seguir gastando cero euros. Ya sea con GitHub Actions, Cloudflare Workers, Vercel u otros servicios con planes gratuitos, disfruto combinando piezas que no necesariamente fueron diseñadas para funcionar juntas. Soy un poco contradictorio: puedo pasar horas buscando una solución complicada a un problema de arquitectura muy sencillo, solo para no tener que mantener otro servidor. ¡Y eso es precisamente lo que me divierte!
+
 Programo ante todo por amor al código abierto. Mis valores me llevan a compartir gratuitamente mis proyectos, contenidos y conocimientos. He pensado en monetizar algunos proyectos, pero nunca he conseguido decidirme a hacerlo. Lo que me gusta es hacer las cosas accesibles y permitir que otros aprendan de mi trabajo.
 
 ## Lenguajes y Tecnologías

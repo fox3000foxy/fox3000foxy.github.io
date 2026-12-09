@@ -12,6 +12,8 @@ Açık kaynak konseptini çooooook seven biriyim, çünkü bir şeyleri paylaşm
 
 Becerikli biriyim -- bariz ama pahalı alternatifler yerine her zaman kendi icat ettiğim ücretsiz niş çözümler bulurum. Ayrıca ücretli olan şeyler için ödeme yapmamak için geçici çözümler bulmayı seviyorum, ya da kutu dışında düşünmezsen ödemen gereken şeyler için. Örneğin [Nibi](https://github.com/Let-s-Learn-Japanese-Together/Nibi) komut yönetimi, veritabanı yönetimi ve daemonlar için ücretsiz geçici çözümler bulduğum son yaratımlarımdan biriydi. Ve aman Tanrım, GitHub Actions ve workflow'larla oynamak şimdiye kadar yaşadığım en iyi duygulardan biri. Ayrıca commitlerimi bir SSH anahtarıyla imzalamaya başladım ve yaptığım scripti [bu gist'te](https://gist.github.com/fox3000foxy/95500d129cd4bf5c173c323d2492569a) bulabilirsin.
 
+Kendi servislerimi barındırmak zorunda kalmadan maliyeti sıfırda tutmanın yollarını bulmaya da bayılıyorum. GitHub Actions, Cloudflare Workers, Vercel veya ücretsiz plan sunan başka hizmetlerle, aslında birlikte çalışmak üzere tasarlanmamış parçaları bir araya getirmeyi seviyorum. Biraz çelişkili: sırf bir sunucu daha çalıştırmak zorunda kalmamak için basit bir mimari sorununa karmaşık bir çözüm bulmaya saatler harcayabilirim. İşin eğlencesi de tam olarak burada!
+
 Her şeyden önce açık kaynağı sevdiğim için kod yazıyorum. Değerlerim projelerimi, içeriklerimi ve bilgilerimi ücretsiz paylaşmaya yöneltiyor. Bazı projelerimden para kazanmayı düşündüm ama bir türlü bunu yapmaya gönlüm elvermedi. Teknolojiyi erişilebilir kılmayı ve başkalarının çalışmalarımdan öğrenebilmesini seviyorum.
 
 ## Diller ve Teknolojiler

@@ -12,6 +12,8 @@ Saya adalah seseorang yang mencintai konsep open source karena saya mencintai be
 
 Saya banyak akal -- saya selalu menemukan solusi niche gratis yang saya ciptakan sendiri, daripada alternatif yang jelas tapi mahal. Contohnya, Nibi adalah salah satu karya terakhir saya yang saya temukan cara bebas untuk mengelola perintah, manajemen database, dan daemon. Dan oh Tuhan, bermain dengan GitHub Actions dan alur kerja adalah salah satu perasaan terbaik yang saya miliki. Saya juga mulai menandatangani komit saya dengan SSH Key, dan Anda dapat menemukan skrip yang saya buat di gist ini.
 
+Saya juga suka mencari cara agar tidak perlu lagi meng-host layanan sendiri tanpa mengeluarkan uang. Entah menggunakan GitHub Actions, Cloudflare Workers, Vercel, atau layanan lain dengan paket gratis, saya senang merangkai komponen yang awalnya belum tentu dirancang untuk bekerja bersama. Agak paradoks memang: saya bisa menghabiskan waktu berjam-jam mencari solusi rumit untuk masalah arsitektur yang sebenarnya sederhana, hanya agar tidak perlu menjalankan satu server lagi. Justru di situlah serunya!
+
 Saya membuat kode terutama karena cinta pada open source. Nilai-nilai saya mendorong saya untuk membagikan proyek, konten, dan pengetahuan secara gratis. Saya pernah mempertimbangkan monetisasi beberapa proyek, tetapi tidak pernah benar-benar tega melakukannya. Saya senang membuat teknologi lebih mudah diakses dan membantu orang lain belajar dari karya saya.
 
 ## Bahasa dan Teknologi
