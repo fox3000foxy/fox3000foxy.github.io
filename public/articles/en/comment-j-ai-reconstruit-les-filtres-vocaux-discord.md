@@ -1,173 +1,212 @@
 ---
-title: "I Tried to Bring Discord's Voice Filters Back to Life"
-description: "An almost-lost catalog, 512 MB of ONNX models, native reverse engineering, days of audio experiments, and finally Flamingo, a Vencord plugin bringing back Discord's discontinued voice filters."
+title: "I Tried to Resurrect Discord's Voice Filters"
+description: "An old catalog recovered just in time, 512 MB of ONNX models, a native module to pick apart, hours of audio testing, and finally Flamingo, a Vencord plugin bringing Discord's vanished voice filters back to life."
 date: 2026-12-09
 tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "audio"]
 ---
 
-A few days ago, I went back to an idea I'd had for a while: **recovering Discord's old voice filters**. Not just recreating something that looks like the original interface. I wanted to understand how the filters worked and, if possible, get them running again.
+A few days ago, I went back to an idea I had been carrying around for a while: **recovering Discord's old voice filters**. Not simply rebuilding an interface that resembles them. I wanted to understand how they worked and, if possible, get them running again.
 
-![Historical Discord Voice Filters interface](assets/flamingo/discord-historical-interface.png)
+![Historical Discord voice filters interface, reference illustration from the Discord documentation](assets/flamingo/discord-historical-interface.png)
 
-*Historical Discord interface, preserved for reference. This is not a screenshot of the current Flamingo plugin. Source: [Discord Support](https://support.discord.com/hc/en-us/articles/30152512891543-How-to-Use-Voice-Filters-on-Discord).*
+*The historical Discord interface, kept as a visual reference. This is not a screenshot of the current Flamingo plugin. Source: [Discord Support](https://support.discord.com/hc/en-us/articles/30152512891543-How-to-Use-Voice-Filters-on-Discord).*
 
-Discord had experimented with real-time voice effects. Some were conventional DSP effects; others used neural models. The experiment disappeared, but I remembered the voices, the previews, and especially the files that had circulated back then.
+For context, Discord had experimented with filters that transformed your voice in real time. Some were classic audio effects, others used neural models. The experiment disappeared, but I remembered the voices, the previews, and above all the files that had circulated back then.
 
-I thought recovering the models would be the hard part. Turns out that was only the beginning.
+I thought the hardest part would be tracking down the models. In fact, that was only the beginning.
 
 ## The catalog we almost missed
 
-We started by looking for ONNX files we knew existed, without having usable URLs or a proper inventory. Then an old message surfaced with information from a March 2025 catalog. That was the breakthrough.
+At first, we were looking for ONNX files we knew existed, but without the right URLs or a usable inventory. Then we found an old message containing the information from a March 2025 catalog. That really was the thing that unblocked the search.
 
-It linked voices to models and referenced the files Discord used to distribute. And, surprisingly, **some of those URLs still worked**.
+It had the associations between voices and models, with references to the files distributed by Discord. And surprise: **some of those URLs still worked**.
 
-We recovered four models:
+We managed to recover four models:
 
 | Model | Approximate size | Purpose |
 | --- | ---: | --- |
 | `asr_large` | 383 MB | Extract speech features |
 | `pitch_small_3` | 11.6 MB | Estimate voice pitch |
 | `energy_small_1` | 5.3 MB | Extract energy features |
-| `vocoder_large_2` | 112.4 MB | Reconstruct audio |
+| `vocoder_large_2` | 112.4 MB | Reconstruct the audio signal |
 
-That's **over 512 MB** of models. We had recovered major pieces of the puzzle, but not the instructions for assembling them.
+A little over **512 MB** in total. We had recovered a large part of the puzzle pieces, but not how to assemble them correctly.
 
-I also wanted to preserve references and SHA-256 hashes. Some files could be verified through the Wayback Machine, but not all of them. The point was to document what we actually found, not pretend the archive was complete.
+I also wanted to preserve the references and their SHA-256 fingerprints. Some files could be verified through the Wayback Machine, but not all of them. The goal was to document what we had recovered, not to pretend the archiving was complete.
 
 ## Finding the original engine
 
-Models alone weren't enough. We needed to know the execution order, audio preprocessing, how states carried over between blocks, and how Discord selected a filter.
+The models alone were not enough. We needed to know the order to call them in, how to prepare the audio, how to handle states between two blocks, and how Discord selected a filter.
 
-By following old `discord-datamining` manifests, we found the `discord_voice_filters` distribution for a Windows Discord client. Inside were a native `.node` module, ONNX Runtime, DirectML, and JavaScript bridging everything to Discord.
+By tracing back the old `discord-datamining` manifests, we found the distribution of the `discord_voice_filters` module for a Windows Discord client. Inside: a native `.node` file, ONNX Runtime, DirectML, and JavaScript to bridge it with the client.
 
-That's where Ghidra came in. We started disassembling and decompiling the module to understand functions, constants, and processing paths. Generated pseudocode is not the original C++ source, of course, but it gives you something concrete to investigate.
+That's where Ghidra entered the story. We started disassembling and decompiling the module to understand the functions, the constants, and the processing paths. This is obviously not the original source code: the pseudo-C generated by a decompiler remains an interpretation of the binary. But it gives very concrete starting points.
 
-We found voice vectors, DSP effect constructors, references to development filters, and recurrent vocoder states. Some names in the binary weren't even in the recovered catalog. That doesn't mean those effects were ever released publicly, only that the code existed in that module.
+Among other things, we found the voice vectors, DSP effect constructors, references to development filters, and the recurrent vocoder states. Some names hidden in the binary did not even appear in the known catalog. That does not mean they were ever distributed publicly, only that they existed in that version of the module.
 
-## Saturday, December 5: getting the original module to produce sound
+## The moment we finally heard something
 
-A big part of Saturday came down to one question: **how do you get audio out of the original Discord module without running Discord itself?** On paper, you load the `.node` file and call its functions. In practice, it expected a particular Electron environment and native dependencies.
+We built a first test engine with ONNX Runtime, then used reference recordings to produce WAVs. **Skye** was one of the first audible results.
 
-We tried different approaches under Wine, investigated N-API calls, and worked out why some attempts exited with code `-3`. We had to deal with signature checks and CPU-only execution before we had a useful test environment. We weren't trying to distribute a modified Discord binary. We wanted an **oracle**, a reference output to compare against our own implementation.
+Except that a generated WAV file is not a successful reconstruction. It can have the right duration and a recognizable voice while being very different from the original filter. So we started comparing the captures, the spectra, the waveforms, and above all listening to the results.
 
-The first non-silent PCM output after selecting Skye was a milestone. But the output still wasn't stable. Some processing windows took more than 10 ms to compute 10 ms of audio. That's a backlog waiting to happen. And because the work was asynchronous, timing the JavaScript call itself told us very little.
+There were some fairly absurd moments. One version of **Villain** did produce sound, but the rendering did not match what we were after. **Ghost** was far more complex than a simple reverb. **Space Bunny** seemed close on some measurements, without that being enough to demonstrate perceptual equivalence. And some comparisons were skewed because the recordings were not even aligned in time.
 
-Eventually we captured the eight original DSP effects using the same reference recording, **Record 17**, feeding the module blocks of 480 samples at 48 kHz. Each block represented 10 ms of audio. Our test harness deliberately waited 25 ms between blocks to make capturing reliable. The results were listenable, but they proved nothing about real-time performance.
+It reminded me of one thing: in audio, **a benchmark is no substitute for listening**. A correlation or an average spectrum can be encouraging, but if the result sounds wrong, it sounds wrong.
 
-That distinction kept coming back: a good WAV file doesn't automatically mean you have a working Discord voice engine.
+## Eight DSP effects and seven neural voices
 
-## Early reconstructions: lots of WAV files, lots of wrong turns
+We ended up structuring the work around the **15 filters**: eight DSP effects and seven neural voices. For the DSPs, the goal was to reconstruct the processing in C++, with reproducible tests. For the voices, we also had to deal with model cost, loading, latency, and audio continuity.
 
-Initially, we were aiming for effects that sounded recognizable. **Robot**, also called DR01D, went through several versions before the fifth sounded convincing enough. We still knew its random generator and some resonators weren't exact matches for the original.
+We spent a lot of time on the question of determinism. To compare a reconstructed function against a reference, getting exactly the same outputs can be very useful. But artificially freezing certain behaviors in the final engine could also degrade the rendering. So we separated the needs of testing from those of real listening.
 
-**Deep Fried** followed. It sounded functional, but the output level was aggressive. On our reference WAV, the RMS was around 0.627 and the peak nearly 0.99. We accepted it as a functional prototype and flagged its gain and clipping behavior for later review.
+Same thing for performance. An **RTF below 1** means processing one second of audio in less than a second of computation, but that does not guarantee a good live experience. Stutters, startup, buffers, and transitions between blocks matter just as much. We experimented with threads, model preloading, and several backends.
 
-**Cave** began as an independent C++ reverb using a Schroeder-style structure, feedback delays, and allpass diffusion. It sounded like a cave. But that wasn't proof we'd reconstructed Discord's actual coefficients or topology. Those are two different claims.
+## So what if we made it a real Discord plugin?
 
-**Megaphone** was more straightforward. We compared a limiter-based version and accepted the listening result. At that stage, four DSP prototypes were functional to our ears: Robot, Deep Fried, Cave, and Megaphone.
+At some point, having demo WAVs was no longer enough. I wanted to select a filter from within Discord, hear its preview, and actually use it on my microphone.
+
+So we moved on to a **Vencord** integration. That meant working on PCM capture, injection into the audio path, interactions with WebRTC, the microphone menu interface, and a native server in charge of processing the samples.
+
+The first big hurdle was getting the DSP effects to work. For the neural voices, we ultimately chose a separate **MeanVC2** backend rather than depending on Discord's original neural pipeline. This is an important distinction: the project restores the filter experience, but the current neural engine is not an exact reproduction of the historical engine.
+
+We also automated installation: downloading the runtime suited to the platform, verifying SHA-256 hashes, installing the necessary assets, and reusing files already present. The idea was to avoid asking people to manually juggle every model and binary before the first try.
+
+## The last-minute bug, of course
+
+Just before publication, the neural voices worked on Windows, but some DSP effects made the native server exit with **code 3**. The problem was not in Space Bunny itself.
+
+The server tried to load **Skye at startup**, even when we only wanted a DSP effect. Except that Discord's old neural models were no longer downloaded by the installer, since the voices now used MeanVC2. As a result, the server shut down before it could process a single effect.
+
+The fix was ultimately fairly simple: stop initializing the historical neural engine in that server, and load the requested DSP at the moment it is used. It's the kind of bug that seems obvious once found, but that can waste a lot of time when you first look at the filter that fails.
+
+## Saturday, December 5: getting the original module to talk
+
+On Saturday, we spent a good part of the day trying to answer a fairly basic question: **how do you get audio output from the real Discord module without having Discord around?** On paper, it was enough to load the `.node` and call the exposed functions. In practice, the module expected a whole Electron environment and specific native dependencies.
+
+We tried several paths under Wine, explored N-API calls, worked out how to initialize the catalog, and understood why some runs exited with code `-3`. It took signature patches and a CPU mode to get a usable environment. The goal was not to distribute that modified binary, but to build an **oracle**, that is, a reference to compare our future engine against.
+
+The first non-silent PCM signal after selecting Skye was a real milestone. Except the output was not reliable yet. Some tests exceeded 10 ms of computation for a 10 ms audio window. In other words, we were accumulating delay. And when processing happens asynchronously, measuring only the time of the call on the JavaScript side tells you very little.
+
+We ended up recording the eight original DSP effects onto a single reference file, **Record 17**, feeding the module blocks of 480 samples at 48 kHz. That's the equivalent of 10 ms of audio per block. To make the capture reliable, the harness deliberately left 25 ms between blocks. The outputs were listenable, but that proved absolutely nothing about running them in real time.
+
+That nuance came back throughout the project: a correct audio file does not mean you have an engine ready for a Discord call.
+
+## Early reconstructions: lots of WAV files, plenty of false leads
+
+At the start, we were mostly trying to reconstruct an effect recognizable by ear. **Robot**, also called DR01D, went through several versions before the rendering was convincing. The fifth version was accepted on listening. We knew, however, that the pseudo-random generator and some resonators were not yet those of the native module.
+
+**Deep Fried** followed. There, it was almost the opposite: the result seemed to work quickly, but the output level was very high. On the reference WAV, we measured an RMS around 0.627 and a peak close to 0.99. Not ideal if you want to keep a comfortable margin before saturation. We kept it as a functional prototype, noting that a quality pass would be necessary.
+
+**Cave** started as an independent C++ reverb, with a Schroeder-style structure, delay lines, and allpass diffusers. It gave the expected impression of a voice in a cave, but the coefficients and the exact topology of Discord's engine were not demonstrated. You really have to separate these two claims: "it sounds like Cave" and "we ported Cave".
+
+**Megaphone** was more direct. We were able to compare a version with a limiter and get listening validation. At that stage, four DSPs were considered functional in our prototypes: Robot, Deep Fried, Cave, and Megaphone.
 
 Then came Ghost.
 
-## Ghost: a plausible idea that was completely wrong
+## Ghost, or how to waste time on a good bad idea
 
-I initially thought Ghost could be approximated with modulated delays, diffusion, and reverb. The first version sounded nothing like the reference. So we tried a spectral approach, with an FFT, magnitude history, and randomized phases. Still wrong.
+I initially thought we could approach Ghost with modulated delays, a bit of diffusion, and reverb. First version: the rendering had nothing to do with the reference. So we tried a second, more spectral version, with an FFT, magnitude memory, and random phases. Still nothing.
 
-Back to Ghidra. The original effect involved spectral memory banks, internal states, and a much more involved algorithm. Meanwhile, we questioned whether our supposedly native reference capture even applied the filter to the correct session. An early harness audit suggested it didn't. A controlled baseline-versus-Ghost test later showed that selection did change the output. We had to revise our interpretation instead of ignoring the contradiction.
+So we went back into Ghidra. The real processing path used spectral memory banks, internal states, and logic noticeably more complicated than the reverb imagined at first. In parallel, we asked ourselves whether our so-called "native" capture actually applied the right filter to the right session. The first audit of the harness suggested it did not. A separate baseline-versus-Ghost test then showed that the selection did change the output. We had to correct our interpretation, not erase the experiment.
 
-That was a pretty accurate picture of these days. We'd make progress, form a hypothesis, see a test that seemed to confirm it, then discover a better-controlled test that changed the conclusion. Eventually I decided to leave Ghost for last and work through the other filters.
+It's a fairly representative example of those days. We made progress, we formed a hypothesis, a test seemed to confirm it, then a better-controlled test forced us to revisit the conclusion. I ended up asking that we postpone Ghost and finish the other filters before coming back to it.
 
-## Space Bunny and Tunetron: spectra aren't the whole story
+## Space Bunny and Tunetron: when two spectra tell two stories
 
-**Space Bunny** and **Tunetron** presented another problem. How do you judge whether a reconstruction sounds like the original when the official previews use different voices and sentences from your test input? Comparing their average spectra would have been tempting, but misleading.
+**Space Bunny** and **Tunetron** posed another problem: how do you know whether our rendering is really close to the original when the official previews use neither the same voice nor the same sentence as our tests? Comparing their average spectra directly would have been tempting, but it would have produced a fragile conclusion.
 
-So we recorded native outputs using **the same Record 17**, with separate baseline and filter sessions. The results were revealing. In the 500 to 1,000 Hz band, our C++ Tunetron output contained about 9.89% of the energy, compared with 40.05% in the native capture. Space Bunny was closer in its overall envelope, with an RMS-envelope correlation of 0.9647 in that comparison. Encouraging, yes. Proof of identical sound, no.
+So we recorded native outputs on **the same Record 17**, with a baseline and separate sessions. The difference was striking. For Tunetron, in the 500 to 1,000 Hz band, the C++ rendering contained about 9.89% of the energy versus 40.05% for the native capture. For Space Bunny, the RMS envelope correlation reached 0.9647 in that comparison, which was far more encouraging. But even that good value was not enough to say the voices sounded identical.
 
-We kept those early versions as experiments, not as evidence that we'd fully ported the effects.
+We also tried to recover internal behaviors, like pitch variations and reverb processing. The first implementations contained assumptions we could not attribute to Discord with certainty. They were kept as experiments, not artificially transformed into final versions.
 
-## A different method: from “sounds similar” to bit-exact
+## Changing method: from "it sounds like it" to the exact bit
 
-One of the biggest turning points was to stop comparing two entire audio engines and start isolating individual native functions. We built deterministic harnesses, fixed random seeds and clock values, captured internal states, and compared arrays of `float32` values **bit for bit**.
+One of the biggest changes was to work on isolated native functions rather than comparing two big audio engines end to end. We built deterministic harnesses, fixed the seeds and the clock, captured internal states, and compared arrays of `float32` values **bit by bit**.
 
-It might sound excessive for voice filters, but it made debugging much more precise. If an FFT matches on 12,288 out of 12,288 values, you don't need to keep investigating the FFT. If the divergence begins after a particular multiplication or envelope correction, you know where to look.
+It sounds excessive for voice filters, but it was very practical for pinpointing a specific error. When an FFT produces 12,288 identical values out of 12,288, you know you don't need to look for the problem in that FFT. When the divergence starts after a multiplication or an envelope correction, you know where to look.
 
-The journal records exact matches on controlled corpora for Tunetron, Deep Fried, Cave, and later stages of Ghost and Villain. Ghost's modulation initially matched **110,927 of 113,664** values. The remaining differences were **signed IEEE 754 zeros**. Preserving the original order of operations brought that to 113,664 out of 113,664.
+The journal documents several certifications on controlled corpora this way: Tunetron, Deep Fried, Cave, then pieces of Ghost and Villain. For Ghost, we first got **110,927 identical values out of 113,664** in a modulation step. The remaining differences were **IEEE 754 signed zeros**. By preserving the exact order of operations, we got to 113,664 out of 113,664.
 
-That raises an interesting question: should an optimized audio engine preserve a multiplication by zero just to keep the exact bit pattern? In the reference implementation, yes, because exact comparison is useful. In the optimized version, not necessarily, provided we check that sound and behavior don't regress. We kept **bit-exact reference code** separate from the **optimized engine**.
+It's technically fascinating, but it raises a question: do we absolutely have to keep a multiplication by zero if it doesn't change the sound? For the reference engine, yes, because it's useful for testing. For an optimized version, not necessarily, as long as we check that behavior and quality don't regress. So we distinguished between the **bit-exact reference** and the **optimized engine**.
 
-Those certifications also had specific conditions: 48 kHz, 480-sample blocks, fixed seeds and clocks, and sometimes captured initialization tables. They don't prove every possible sample rate or configuration matches Discord.
+The exact validations were always tied to precise conditions: 48 kHz, blocks of 480 samples, fixed seed and clock, sometimes captured initialization tables. That's not proof that every sample rate and every configuration is identical to Discord.
 
-## Villain: the pitch detector behind the effect
+## Villain: a pitch detector hidden behind the rendering
 
-Villain shows why this method helped. Our first versions were nowhere near the reference. Instead of endlessly adjusting EQ, we isolated the pitch detector, IIR filters, peak search, controller, and pitch shifter.
+Villain is a good example of the work the previous method enabled. The first versions were very far from the reference. Rather than keep tinkering with equalizations, we isolated the pitch detector, its IIR filters, the peak search, the controller, and the pitch shifter.
 
-Even the grouping of floating-point operations mattered. Two mathematically equivalent expressions could produce different bits. Once those details were corrected, comparisons of the FFT, magnitude, envelope, and controller stages began matching.
+We discovered that the order of operations mattered down to floating-point details. A mathematically equivalent expression could produce different bits because the compiler or the decompiler had grouped the multiplications differently. After fixing those points, the comparisons of the FFT, magnitude, envelope, and controller stages started matching.
 
-The journal eventually reports **30,720 out of 30,720 matching samples**, then **245,760 out of 245,760** on a longer corpus with an autonomous controller. Strong evidence for those test cases, not a blanket claim about every possible input.
+The journal ends up reporting **30,720 identical samples out of 30,720**, then **245,760 out of 245,760** for a long corpus with an autonomous controller. That's solid evidence on those tests, without claiming we certified every possible input.
 
-## Seven neural voices, four models, and a latency problem
+## The neural voices: four models, plenty of states, and a real latency question
 
-The neural pipeline was a different beast. Its models use different windows and feature rates. We had to extract speech features, estimate pitch and energy, assemble vocoder inputs, and preserve states between calls.
+For the neural voices, the original pipeline was of a different nature. The models do not all work on the same windows or the same frequencies. We had to extract features, estimate pitch and energy, build the vocoder inputs, and maintain its states from one call to the next.
 
-The research notes mention **54 recurrent vocoder states** and feature windows that needed careful alignment. A small offset could still produce audible audio while damaging transitions or changing the timbre.
+The journal notably records **54 recurrent states** for the vocoder and feature windows that had to be synchronized. An offset error between blocks could produce an audible audio file while damaging the transitions or changing the timbre.
 
-We experimented with the seven voice embeddings. Early outputs were useful research results, but not a general certification of fidelity. For the actual plugin, we later explored a different backend based on **MeanVC2**. That's what we ultimately used for the released neural voices.
+The seven voices were explored with their embeddings. The first renderings had research value, but no general validation of fidelity. For the versions meant for actual use, we then experimented with another backend, based on **MeanVC2**. That's the one finally chosen for the neural voices of the released plugin.
 
-Performance was another challenge. We tried preloading ONNX models, changing thread counts, and comparing WebAssembly, WebGPU, and native server paths. In some experiments, WebGPU reached around 0.6 RTF on a Windows machine, while WASM sometimes exceeded 2 RTF. Those numbers depend on the machine, model, and test procedure; they aren't universal benchmarks.
+On the performance side, we tested different configurations: preloaded ONNX, thread counts, WebAssembly, WebGPU, and native server. Some trials ran below real time, others did not. In our experiments, WebGPU could get down to around 0.6 RTF on a Windows setup, while WASM sometimes exceeded 2 RTF. These numbers depend on the machines, the models, and the measurement protocol; they are not universal benchmarks.
 
-![Spectrogram comparison from our audio experiments](assets/flamingo/spectrogram-experiment.png)
+![Experimental spectrogram comparison made during the audio research](assets/flamingo/spectrogram-experiment.png)
 
-*An experimental spectral comparison from the research. It illustrates the analysis method, not proof that every filter matches the original.*
+*Spectral comparison from the research experiments. It illustrates the analysis method, not proof of fidelity for every filter.*
 
-The frustrating part was that a good average RTF didn't prevent glitches in the first few seconds. We had files with no missing samples that still stuttered at the start, and faster versions that sounded flatter than earlier previews. We had to look at buffers, crossfades, persistent states, and preload behavior, not just inference speed.
+The most frustrating part is that a good average RTF does not prevent cutouts at the beginning of a recording. We had files that lost no samples but whose first seconds stuttered, and fast versions whose rendering was more monotonous than the earlier preview. That pushed us to look at buffers, crossfades, persistent states, and preloading rather than simply trying to run the models faster.
 
-## Sunday and Monday: turning a lab experiment into a Vencord plugin
+## Sunday, December 6 and Monday, December 7: turning a lab into a Vencord plugin
 
-At that point, WAV demos weren't enough. I wanted to pick a filter inside Discord, hear a preview, and actually use it on my microphone.
+From there, we really started building the interface and the integration. The Git repository tells a fairly dense succession of changes: microphone context menu, filter grid, voice cards, portraits, gradients, icons, previews, selection indicators, and updating Discord's settings.
 
-The Git history shows a dense sequence of interface changes: microphone context menu, filter grid, voice cards, portraits, gradients, icons, previews, selection indicators, and live updates to Discord's settings.
+I wanted to recapture the spirit of the historical interface, not just display fifteen buttons. So we reworked the grid, the colors associated with the voices, the layout of portraits that slightly overflow the cards, and the selection states. The details mattered: the star on the microphone should only appear when a filter is selected, the menu on the right should refresh immediately, and the compute settings had no business being in the microphone context menu.
 
-I wanted to preserve the feel of the historical interface rather than display fifteen generic buttons. We adjusted card layouts, voice colors, portraits extending above their banners, and selection behavior. Small details mattered: the microphone sparkle should appear only when a filter was active, the adjacent menu should update immediately, and compute settings didn't belong in the microphone context menu.
+The big problem remained the sound. Vencord can modify the interface, but **injecting transformed PCM into a Discord call** is far more complicated. We explored voice connections, raw recording callbacks, WebRTC entry points, and the media filtering mechanisms. Some attempts managed to grab samples but not to reinject them into the right path. Others disturbed the camera or screen sharing.
 
-But audio routing was the real challenge. Vencord can modify the UI, while **injecting transformed PCM into Discord's actual voice path** is much harder. We investigated voice connections, raw recording callbacks, WebRTC entry points, and media-filter hooks. Some attempts could capture samples but couldn't inject them back into the right path. Others interfered with camera or screen sharing.
+So we made several round trips between the audio engines, with one simple constraint: a voice filter must not break the rest of a Discord call. The final version of the plugin uses WebRTC by default in the tested configuration.
 
-We kept moving between audio paths with one simple constraint: a voice filter shouldn't break the rest of a Discord call. The released plugin uses WebRTC by default in the tested configuration.
+## Monday, December 7: making the engine installable without doing everything by hand
 
-## Making installation less painful
+At first, running the engine meant knowing the right paths, the models, the DSP tables, and the dependencies. That was acceptable for experimenting on Stella, much less so for someone cloning the repository on Windows.
 
-Early on, using the engine meant knowing exactly where to put models, DSP tables, binaries, and dependencies. Fine for experimenting on Stella, not great for someone cloning the project on Windows.
+So we added multi-platform builds in GitHub Actions, versioned archives, and a `SHA256SUMS` file. The plugin downloads its runtime based on the system and verifies the files. It also fetches the tables needed by the DSPs. Later, we integrated installation of the MeanVC2 assets and their dependencies.
 
-So we added multi-platform GitHub Actions builds, versioned archives, and `SHA256SUMS`. The plugin downloads the correct runtime for the operating system and verifies it. It also fetches the required DSP tables. Later we integrated MeanVC2 asset and dependency installation.
+That doesn't make Flamingo a one-click install yet: you still have to build Vencord with the *userplugin*. But at least, once the plugin is in place, there's no longer any need to manually place every ONNX model in the right folder.
 
-That doesn't make Flamingo a one-click install yet: users still have to build Vencord with the source userplugin. But once it's enabled, they no longer have to place every ONNX model by hand.
+## Tuesday, December 8: the last miles are always the longest
 
-## Tuesday, December 8: the last mile
+On Tuesday, we mostly consolidated what worked separately. The menu could look nice and the engine could produce good WAVs without the two working together during a real call.
 
-Tuesday was mostly about connecting pieces that worked independently. A polished menu and a backend that generates nice WAV files don't automatically work together during a real call.
+We worked on monitoring continuity, microphone selection, audio block processing, preserving filter state, and error handling. The MeanVC2 backend was hooked into plugin startup and the audio calls. We also experimented with a separate desktop application, but it remained at the preview stage, without a full virtual microphone.
 
-We worked on persistent monitoring, microphone selection, audio block handling, filter state, and error reporting. MeanVC2 was connected to plugin startup and processing calls. We also experimented with a separate desktop companion, but that remained a preview without complete virtual microphone routing.
+Another source of problems was the difference between the native runtime and the neural engine. The DSP filters could work while the voices failed because of a Python environment or a missing model, and vice versa. We ended up separating the processes to avoid a filter change triggering unnecessary resets.
 
-The native DSP runtime and neural backend could fail for completely different reasons. We separated their processes to avoid restarting everything on each filter switch, and made error messages more useful. “Neural backend not connected yet” wasn't enough to tell whether a model download, an ONNX session, or a process had failed.
+That's also when we started treating error messages as a real feature. "Neural backend not connected yet" was not enough to understand whether the problem came from a download, an ONNX session, or the process itself. We needed actionable diagnostics, not simply a button that does nothing.
 
-## Wednesday, December 9: release day and one last crash
+## Wednesday, December 9: the release, then the final crash
 
-By Wednesday morning, the Windows integration was finally working. Neural voices ran, the interface responded, and assets installed automatically. But when we tested DSP effects, Space Bunny caused the native server to exit with code 3.
+On Wednesday morning, we finally had an integration that worked on Windows. The neural voices went through, the interface responded, the assets installed automatically. But when it was time to check the DSPs, Space Bunny made the native server exit with code 3.
 
-The cause wasn't Space Bunny. The DSP server was still initializing Skye using Discord's old neural models, even though the plugin now used MeanVC2 for neural voices. Those original models weren't installed anymore. We removed the unnecessary initialization, kept DSP sessions separate, and rebuilt the binaries.
+After inspecting the startup, we found the hidden dependency: the DSP server was still initializing Skye with Discord's old models, while the plugin now used MeanVC2 for the voices. We removed that useless initialization, kept the DSP effects, and regenerated the binaries.
 
-**Flamingo v1.0.1** was then published with Windows, Linux, and macOS archives, MeanVC2 assets, and checksums. We tested the plugin again on Windows and announced the release.
+The **v1.0.1** release was then published with its archives for Windows, Linux, and macOS, the MeanVC2 assets, and the checksums. The plugin was retested on Windows, then announced publicly.
 
-## What we actually shipped
+In the end, the five days were not about writing fifteen filters and an interface in one sitting. We alternated archive recovery, reverse engineering, measurements, listening, discarded prototypes, low-level fixes, tests under Wine, Discord integration, and packaging. And there are still open threads. That's precisely what makes this project interesting to tell.
 
-Flamingo is an independent, unofficial project. It isn't affiliated with Discord, and I don't claim that every filter is bit-for-bit identical to the 2025 implementation. The Vencord plugin currently installs as a source userplugin, not a standalone one-click extension. The neural voices use our MeanVC2 backend rather than the historical Discord neural engine.
 
-Still, we went from memories of discontinued filters and an old catalog to a public C++ project with audio effects, neural voices, a working interface, and multi-platform releases.
+## Flamingo v1.0.1
 
-The most interesting part wasn't how much code we wrote in a few days. It was how often we had to go back to evidence: a hash, a manifest, a native call, a WAV, a measurement, a Windows test. Without that, it would have been very easy to confuse “it makes sound” with “we've reconstructed the original behavior.”
+On **December 9, 2026**, we released [Flamingo v1.0.1](https://github.com/fox3000foxy/Flamingo/releases/tag/v1.0.1), with the native engine and the Vencord plugin documented. The repository is public: [fox3000foxy/Flamingo](https://github.com/fox3000foxy/Flamingo).
 
-There's still work ahead on acoustic fidelity, latency, tests, and the original engine's finer details. But we finally have something people can use.
+This is not an official Discord plugin, nor a guarantee that every filter is bit-for-bit identical to the 2025 one. The Vencord plugin currently installs as a *userplugin* to build with Vencord, not as a standalone extension to install in one click. And the neural models use our MeanVC2 backend.
 
-**Repository:** [fox3000foxy/Flamingo](https://github.com/fox3000foxy/Flamingo)  
-**Release:** [v1.0.1](https://github.com/fox3000foxy/Flamingo/releases/tag/v1.0.1)  
-**Historical module manifest:** [discord-datamining](https://github.com/xhyrom/discord-datamining/blob/a93b84477393985cdee4e32d15998b2b278cd238/data/client/channels/stable/host/modules/discord_voice_filters/info.json)
+But the result is there: we went from memories of vanished filters and an old catalog to a C++ project with audio effects, voices, an interface, and multi-platform releases.
 
-*Historical models and artwork remain subject to their respective owners' rights.*
+What struck me most was not even the amount of code written in a few days. It was the number of times we had to go back to the evidence: a hash, a manifest, a native call, a WAV, a measurement, a Windows test. Without that, we could easily have confused "it produces sound" with "we recovered the original behavior".
+
+And there is still plenty left to do: improving acoustic fidelity, reducing latency, consolidating the tests, and continuing to understand the details of the historical engine. But for a first usable version, that's already quite a milestone.
+
+---
+
+*Technical sources: [the Flamingo repository](https://github.com/fox3000foxy/Flamingo), [the v1.0.1 release](https://github.com/fox3000foxy/Flamingo/releases/tag/v1.0.1), [the historical module manifest](https://github.com/xhyrom/discord-datamining/blob/a93b84477393985cdee4e32d15998b2b278cd238/data/client/channels/stable/host/modules/discord_voice_filters/info.json). The historical models and assets remain subject to their owners' rights.*
