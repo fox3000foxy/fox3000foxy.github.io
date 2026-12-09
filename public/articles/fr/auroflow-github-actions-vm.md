@@ -1,0 +1,67 @@
+---
+title: "AuroFlow : et si GitHub Actions pouvait héberger une machine virtuelle Windows ?"
+description: "Une expérience de virtualisation avec QEMU/KVM, Windows, GitHub Actions et un stockage persistant sur Hugging Face."
+date: 2026-12-09
+tags:
+  - github
+  - virtualization
+  - open-source
+  - infrastructure
+authors:
+  - fox3000foxy
+---
+
+Vous connaissez probablement GitHub Actions pour compiler un projet, lancer des tests ou déployer un site web. Mais au fond, qu'est-ce qu'un runner GitHub Actions ? C'est une machine sur laquelle on peut exécuter du code pendant une durée limitée.
+
+Et si le programme que l'on exécutait était tout simplement un hyperviseur ?
+
+C'est le genre de question que j'adore me poser. Pas forcément parce que la solution serait plus pratique qu'un VPS, mais parce que j'aime comprendre jusqu'où on peut pousser une technologie. C'est comme ça qu'est né [AuroFlow](https://github.com/fox3000foxy/auroflow).
+
+## Une machine virtuelle dans un workflow
+
+L'idée est de démarrer une véritable machine virtuelle Windows 10 IoT Enterprise LTSC 2021 dans un runner Linux, avec QEMU et l'accélération matérielle KVM. Ce n'est pas une simulation de bureau dans le navigateur : Windows tourne réellement dans une machine virtuelle.
+
+Le moteur du projet, [auroflow-engine](https://github.com/fox3000foxy/auroflow-engine), s'occupe de préparer l'environnement, de récupérer l'image disque et de démarrer QEMU. Les pilotes VirtIO sont déjà installés dans l'image de référence. Elle pèse 4,82 Gio une fois compressée.
+
+L'intérêt de KVM, c'est de ne pas avoir à émuler chaque instruction du processeur en logiciel. Le système invité bénéficie de la virtualisation matérielle lorsque le runner la met à disposition. C'est une différence assez importante lorsqu'on veut autre chose qu'un écran de démarrage Windows.
+
+## Mais comment accéder au bureau ?
+
+Une machine virtuelle qui tourne sur un runner distant, c'est bien. Pouvoir interagir avec elle, c'est mieux.
+
+J'utilise RDP pour accéder au bureau Windows et ngrok pour établir la connexion réseau. Le tableau de bord récupère l'état de la session et permet de générer un fichier de connexion RDP. L'adresse de connexion est chiffrée avec une clé publique Curve25519 ; la clé privée reste dans le navigateur.
+
+Ce chiffrement ne remplace évidemment pas l'authentification Windows. Il faut protéger le compte invité avec un mot de passe solide et limiter l'accès réseau. Un tunnel n'est pas une garantie de sécurité.
+
+## Le problème des machines éphémères
+
+Le runner disparaît à la fin du workflow. Si je modifie un fichier dans Windows, installe un logiciel ou change un paramètre, je ne peux donc pas compter sur le disque du runner pour retrouver ces modifications.
+
+J'aurais pu sauvegarder une image complète à chaque arrêt. Mais transférer plusieurs gigaoctets pour quelques fichiers modifiés, ça m'embêtait un peu.
+
+QCOW2 permet de créer un disque différentiel qui référence une image de base immuable. Les écritures de Windows vont dans cette couche plutôt que dans l'image d'origine. Lors de l'arrêt propre, le moteur compresse la nouvelle couche avec Zstandard et la sauvegarde dans un dataset privé Hugging Face, avec les états UEFI et TPM.
+
+Au prochain démarrage, il restaure la chaîne de couches avant de lancer Windows. Il existe aussi une opération de consolidation : dans un test documenté, trois couches totalisant 1090,3 Mio ont été ramenées à 998,1 Mio, soit 8,5 % de réduction, avec vérification de la restauration et du démarrage.
+
+## Un tableau de bord sans serveur applicatif
+
+Je ne voulais pas ajouter un serveur permanent uniquement pour démarrer un workflow. Le tableau de bord Astro communique donc directement avec les API GitHub et Hugging Face. Un petit Cloudflare Worker sert de relais pour le Device Flow GitHub, dont les endpoints OAuth ne permettent pas les requêtes CORS du navigateur.
+
+L'état affiché ne dépend pas seulement du statut du workflow : il tient compte de l'étape réellement exécutée. Une VM qui télécharge son disque n'est pas encore prête, même si GitHub indique que le job est en cours.
+
+Le tableau de bord distingue ainsi le démarrage, la disponibilité, l'arrêt et la sauvegarde. Il vérifie également que les informations de connexion correspondent bien au workflow actif.
+
+## Les limites de l'expérience
+
+AuroFlow reste une expérience de virtualisation dans un environnement CI. Les quotas, les durées maximales, la disponibilité de KVM et les conditions d'utilisation des services s'appliquent. GitHub Actions n'est pas un service de VPS gratuit et illimité. Il faut réserver ce type d'expérimentation aux usages autorisés, respecter les licences Windows et utiliser une infrastructure adaptée pour un bureau distant permanent.
+
+Une interruption brutale peut également empêcher la sauvegarde de la dernière couche. La persistance n'est pas une garantie contre toute perte de données.
+
+## Pourquoi partager tout ça ?
+
+J'aurais pu garder ce projet pour moi. Mais ce que j'aime dans l'open source, c'est que quelqu'un puisse lire le moteur, comprendre les choix techniques et éventuellement trouver une meilleure solution que la mienne.
+
+Ce qui m'intéresse ici, ce n'est pas de vendre une machine virtuelle. C'est de montrer qu'un workflow peut aussi devenir un laboratoire de virtualisation, et de partager ce que j'ai appris en construisant ce système.
+
+- [AuroFlow, le tableau de bord](https://github.com/fox3000foxy/auroflow)
+- [AuroFlow Engine](https://github.com/fox3000foxy/auroflow-engine)
