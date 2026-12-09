@@ -17,6 +17,18 @@ Et si le programme que l'on exécutait était tout simplement un hyperviseur ?
 
 C'est le genre de question que j'adore me poser. Pas forcément parce que la solution serait plus pratique qu'un VPS, mais parce que j'aime comprendre jusqu'où on peut pousser une technologie. C'est comme ça qu'est né [AuroFlow](https://github.com/fox3000foxy/auroflow).
 
+## Au départ, il n'y avait même pas d'AuroFlow
+
+En remontant l'historique Git, je retrouve 85 commits entre le 26 et le 27 novembre : 32 pour le moteur et 53 pour l'interface. Le premier commit du moteur date du 26 novembre à 10h22 (heure française). Le projet s'appelait encore Windows Golden, et il n'y avait pas de tableau de bord.
+
+À 10h31, le premier workflow autonome apparaît. Quelques minutes plus tard, je travaille déjà sur la persistance et l'arrêt propre. Puis viennent les caches, le tunnel RDP et les corrections des processus qui ne se terminent pas correctement.
+
+Tout n'a pas marché du premier coup. J'ai notamment essayé de mettre en cache les paquets APT, remplacé une première implémentation défectueuse, puis finalement supprimé cette optimisation. C'est parfois plus intéressant de retirer du code que d'en ajouter.
+
+À 14h06, le premier Windows Golden Panel apparaît dans un dépôt séparé. Le lendemain matin, le projet devient AuroFlow. L'interface évolue ensuite vers un tableau de bord capable de découvrir les workspaces et d'afficher les ressources de la VM.
+
+Quelques traces de cette évolution dans le moteur : [premier workflow](https://github.com/fox3000foxy/auroflow-engine/commit/b138c0c), [persistance QCOW2](https://github.com/fox3000foxy/auroflow-engine/commit/e53ec3f), [suppression du cache APT](https://github.com/fox3000foxy/auroflow-engine/commit/e235c0e).
+
 ## Une machine virtuelle dans un workflow
 
 L'idée est de démarrer une véritable machine virtuelle Windows 10 IoT Enterprise LTSC 2021 dans un runner Linux, avec QEMU et l'accélération matérielle KVM. Ce n'est pas une simulation de bureau dans le navigateur : Windows tourne réellement dans une machine virtuelle.

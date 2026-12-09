@@ -26,6 +26,14 @@ Le catalogue et le stockage peuvent donc être complètement séparés. Le serve
 
 Dans mon projet, un script Python génère le RSS à partir d'un manifeste JSON, `tracks.json`. Le manifeste représente la bibliothèque et permet de retrouver les informations nécessaires à la génération du flux. Le format audio utilisé est M4A, annoncé avec le type MIME `audio/mp4`.
 
+## Je n'avais pas commencé avec des shards
+
+Le 10 novembre, la première version reposait sur un dépôt source et un flux RSS. J'ai ensuite expérimenté Cloudflare R2 pour séparer le stockage audio du catalogue. Le manifeste JSON est apparu pendant cette phase, notamment pour éviter de reconstruire aveuglément tout l'état à chaque mise à jour.
+
+Puis je me suis retrouvé à travailler sur VLC. J'ai essayé une playlist XSPF, un flux spécifique avec le nom de l'artiste dans le titre, et différentes manières de présenter les métadonnées. Le comportement du lecteur ne correspondait pas toujours à ce que j'attendais : certaines colonnes dépendaient de l'analyse du fichier audio plutôt que des informations du flux.
+
+J'ai finalement retiré les variantes et conservé le RSS seul. Quelques heures après les premiers commits, l'architecture de stockage avait elle aussi changé.
+
 ## Pourquoi découper le stockage ?
 
 Un site statique qui contient quelques fichiers audio, ce n'est pas bien compliqué. Une bibliothèque qui grossit pose d'autres questions : la taille du déploiement, le temps nécessaire pour récupérer les fichiers et le coût de republier tout le catalogue pour une modification minuscule.
@@ -49,6 +57,18 @@ GitHub Actions permet de comparer deux versions du manifeste et d'identifier les
 Les workflows utilisent également le sparse checkout pour ne récupérer que les fichiers nécessaires à une construction. Le résultat est assemblé sous forme d'artefact statique, sans avoir à recopier tous les fichiers binaires dans l'historique de chaque dépôt de publication.
 
 Cette architecture m'a surtout appris à distinguer le stockage source, le catalogue et les artefacts distribués. Ce sont trois responsabilités différentes, même si elles peuvent sembler identiques au départ.
+
+## Les détails qui prennent plus de temps que prévu
+
+Le premier déploiement d'une partition a révélé un problème assez banal : les noms de fichiers. Espaces, Unicode et crochets n'ont pas tous la même signification pour Git et pour les expressions glob.
+
+L'historique montre plusieurs tentatives de récupération des fichiers, dont git archive et git cat-file. Certaines étaient trop lentes sur un clone partiel. Le code est finalement revenu au sparse checkout, avec un traitement explicite des caractères spéciaux.
+
+Les jours suivants, j'ai continué à corriger la synchronisation : un manifeste qui ne correspondait pas encore au commit déployé, des doublons après renumérotation, et des mises à jour qui devaient être déclenchées en comparant l'état voulu à l'état réellement publié.
+
+Le 29 novembre, j'ai aussi retravaillé les pochettes en passant de vignettes de 120 pixels à des images de 1080 pixels. Le commit de migration indique que les données audio sont restées identiques bit à bit.
+
+Le dépôt source contient 80 commits au 3 décembre. Les dépôts de publication ont leur propre historique. Ce n'est donc pas un système que j'ai conçu parfaitement du premier coup, mais une succession de petites corrections qui ont fini par donner une architecture cohérente.
 
 ## Ce que je ferais pour une bibliothèque durable
 
