@@ -64,11 +64,15 @@ Le premier déploiement d'une partition a révélé un problème assez banal : l
 
 L'historique montre plusieurs tentatives de récupération des fichiers, dont git archive et git cat-file. Certaines étaient trop lentes sur un clone partiel. Le code est finalement revenu au sparse checkout, avec un traitement explicite des caractères spéciaux.
 
+En regardant les historiques des dix dépôts de publication, je retrouve trois premiers prototypes qui ont reçu presque simultanément les mêmes corrections. Les sept autres apparaissent seulement après cette phase. Le premier dépôt de publication contient dix commits, les deux suivants neuf chacun, et les sept derniers seulement deux chacun.
+
+C'est assez révélateur de la façon dont le projet a évolué : tester une architecture sur quelques partitions, corriger les problèmes de construction, puis réutiliser le même modèle pour les autres. Le template commun évite de maintenir dix implémentations différentes.
+
 Les jours suivants, j'ai continué à corriger la synchronisation : un manifeste qui ne correspondait pas encore au commit déployé, des doublons après renumérotation, et des mises à jour qui devaient être déclenchées en comparant l'état voulu à l'état réellement publié.
 
 Le 29 novembre, j'ai aussi retravaillé les pochettes en passant de vignettes de 120 pixels à des images de 1080 pixels. Le commit de migration indique que les données audio sont restées identiques bit à bit.
 
-Le dépôt source contient 80 commits au 3 décembre. Les dépôts de publication ont leur propre historique. Ce n'est donc pas un système que j'ai conçu parfaitement du premier coup, mais une succession de petites corrections qui ont fini par donner une architecture cohérente.
+Le dépôt source contient 80 commits au 3 décembre. Avec les 9 commits du catalogue public et les 42 commits des dix dépôts de publication, cela représente 131 commits sur douze dépôts. Ce n'est donc pas un système que j'ai conçu parfaitement du premier coup, mais une succession de petites corrections qui ont fini par donner une architecture cohérente.
 
 ## Ce que je ferais pour une bibliothèque durable
 

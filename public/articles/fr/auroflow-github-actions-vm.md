@@ -55,9 +55,23 @@ QCOW2 permet de créer un disque différentiel qui référence une image de base
 
 Au prochain démarrage, il restaure la chaîne de couches avant de lancer Windows. Il existe aussi une opération de consolidation : dans un test documenté, trois couches totalisant 1090,3 Mio ont été ramenées à 998,1 Mio, soit 8,5 % de réduction, avec vérification de la restauration et du démarrage.
 
+## Est-ce que le cache vaut vraiment le coup ?
+
+Les premiers benchmarks du moteur donnent 52,79 secondes pour préparer l'image sans cache. Avec le cache, la préparation elle-même tombe à 3,46 secondes. Ça paraît incroyable, sauf qu'il faut aussi compter environ 39 secondes pour restaurer le cache.
+
+Au total, on passe donc de 52,79 à environ 42,46 secondes, soit une réduction proche de 20 %. Ce ne sont pas des mesures du démarrage complet de Windows. J'aime bien cette distinction, parce qu'un benchmark qui ignore le coût du travail déplacé ailleurs peut donner une impression assez trompeuse.
+
+La première sauvegarde différentielle documentée prend environ 17 secondes. Le workflow réserve une fenêtre pour cette opération : sur une durée maximale configurée à 300 minutes, il demande un arrêt ACPI après 287 minutes. Si l'arrêt propre échoue, il préfère ne pas publier un disque potentiellement incohérent.
+
+Le cache APT, lui, a fini par disparaître : 42 lignes supprimées, deux ajoutées. Comme quoi optimiser, ce n'est pas forcément accumuler des mécanismes de cache.
+
+Les mesures d'origine sont documentées dans le [README du moteur](https://github.com/fox3000foxy/auroflow-engine#caching-and-performance).
+
 ## Un tableau de bord sans serveur applicatif
 
 Je ne voulais pas ajouter un serveur permanent uniquement pour démarrer un workflow. Le tableau de bord Astro communique donc directement avec les API GitHub et Hugging Face. Un petit Cloudflare Worker sert de relais pour le Device Flow GitHub, dont les endpoints OAuth ne permettent pas les requêtes CORS du navigateur.
+
+La correction du relais CORS, le premier jour, a nécessité des changements dans sept fichiers et l'ajout de tests. Le lendemain, le chiffrement des sessions a été intégré des deux côtés, moteur et interface, avant de rendre les sessions chiffrées obligatoires.
 
 L'état affiché ne dépend pas seulement du statut du workflow : il tient compte de l'étape réellement exécutée. Une VM qui télécharge son disque n'est pas encore prête, même si GitHub indique que le job est en cours.
 
