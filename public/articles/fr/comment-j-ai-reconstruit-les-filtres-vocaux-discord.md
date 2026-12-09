@@ -7,6 +7,10 @@ tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "
 
 Il y a quelques jours, je suis reparti sur une idée que j'avais en tête depuis un moment : **retrouver les anciens filtres vocaux de Discord**. Pas simplement refaire une interface qui leur ressemble. Je voulais comprendre comment ils fonctionnaient et, si possible, les faire tourner à nouveau.
 
+![Interface historique des filtres vocaux de Discord, illustration de référence issue de la documentation Discord](assets/flamingo/discord-historical-interface.png)
+
+*Interface historique de Discord, conservée comme référence visuelle. Ce n'est pas une capture du plugin Flamingo actuel. Source : [Discord Support](https://support.discord.com/hc/en-us/articles/30152512891543-How-to-Use-Voice-Filters-on-Discord).*
+
 Pour situer, Discord avait expérimenté des filtres qui transformaient la voix en direct. Certains étaient des effets audio classiques, d'autres utilisaient des modèles neuronaux. L'expérience avait disparu, mais je me souvenais des voix, des aperçus et surtout des fichiers qui avaient circulé à l'époque.
 
 Je pensais que le plus compliqué serait de retrouver les modèles. En fait, c'était seulement le début.
@@ -145,6 +149,10 @@ Le journal note notamment **54 états récurrents** pour le vocoder et des fenê
 Les sept voix ont été explorées avec leurs embeddings. Les premiers rendus avaient une valeur de recherche, mais pas de validation générale de fidélité. Pour les versions destinées à l'usage, on a ensuite expérimenté un autre backend, basé sur **MeanVC2**. C'est lui qui a finalement été retenu pour les voix neuronales du plugin publié.
 
 Côté performance, on a testé différentes configurations : ONNX préchargé, nombre de threads, WebAssembly, WebGPU et serveur natif. Certains essais avaient un débit inférieur au temps réel, d'autres non. Dans nos expérimentations, WebGPU a pu descendre autour de 0,6 RTF sur une configuration Windows, tandis que WASM dépassait parfois 2 RTF. Ces chiffres dépendent des machines, des modèles et du protocole de mesure ; ce ne sont pas des benchmarks universels.
+
+![Comparaison expérimentale de spectrogrammes réalisée pendant les recherches audio](assets/flamingo/spectrogram-experiment.png)
+
+*Comparaison spectrale issue des expériences de recherche. Elle illustre la méthode d'analyse, pas une preuve de fidélité de tous les filtres.*
 
 Le plus frustrant, c'est qu'un bon RTF moyen n'empêche pas les coupures au début d'un enregistrement. On a eu des fichiers qui ne perdaient pas d'échantillons mais dont les premières secondes saccadaient, et des versions rapides dont le rendu était plus monotone que la prévisualisation précédente. Ça nous a poussés à regarder les buffers, les crossfades, les états persistants et le préchargement plutôt que de simplement chercher à faire tourner les modèles plus vite.
 
