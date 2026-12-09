@@ -15,6 +15,10 @@ Vous connaissez probablement GitHub Actions pour compiler un projet, lancer des 
 
 Et si le programme que l'on exécutait était tout simplement un hyperviseur ?
 
+Imaginez pouvoir expérimenter avec un véritable système Windows sans acheter une deuxième machine, sans louer un serveur à l'année et sans avoir à maintenir un hyperviseur chez soi. Et surtout, pouvoir étudier le code qui rend tout ça possible.
+
+Ce qui me fascine, c'est que les briques existaient déjà. GitHub Actions pour l'exécution, QEMU pour la virtualisation, RDP pour l'interaction et QCOW2 pour la persistance. Individuellement, rien de révolutionnaire. Ensemble, elles permettent de repenser ce qu'un environnement d'intégration continue peut faire dans le cadre d'une expérimentation autorisée.
+
 C'est le genre de question que j'adore me poser. Pas forcément parce que la solution serait plus pratique qu'un VPS, mais parce que j'aime comprendre jusqu'où on peut pousser une technologie. C'est comme ça qu'est né [AuroFlow](https://github.com/fox3000foxy/auroflow).
 
 ## Au départ, il n'y avait même pas d'AuroFlow
@@ -82,6 +86,14 @@ Le tableau de bord distingue ainsi le démarrage, la disponibilité, l'arrêt et
 AuroFlow reste une expérience de virtualisation dans un environnement CI. Les quotas, les durées maximales, la disponibilité de KVM et les conditions d'utilisation des services s'appliquent. GitHub Actions n'est pas un service de VPS gratuit et illimité. Il faut réserver ce type d'expérimentation aux usages autorisés, respecter les licences Windows et utiliser une infrastructure adaptée pour un bureau distant permanent.
 
 Une interruption brutale peut également empêcher la sauvegarde de la dernière couche. La persistance n'est pas une garantie contre toute perte de données.
+
+## Ce qui me plaît vraiment dans cette idée
+
+On associe souvent l'accès à une infrastructure informatique à un abonnement. Pourtant, pour apprendre, tester un hyperviseur ou comprendre la persistance d'un système, on n'a pas nécessairement besoin de posséder toute cette infrastructure.
+
+AuroFlow illustre cette idée : utiliser des ressources déjà disponibles pour construire un environnement expérimental, avec un logiciel open source que chacun peut étudier. Les offres gratuites peuvent rendre ces expériences accessibles sans dépense supplémentaire, tant que l'usage reste dans leurs limites et leurs conditions. Le logiciel, lui, n'a pas besoin de devenir un abonnement.
+
+Ce n'est pas une nouvelle invention de la virtualisation. C'est une autre façon d'assembler les outils, et c'est justement ce que je trouve génial.
 
 ## Pourquoi partager tout ça ?
 

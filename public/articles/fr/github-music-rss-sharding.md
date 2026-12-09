@@ -16,6 +16,10 @@ J'adore coder en écoutant de la musique. Et j'adore aussi trouver des solutions
 
 Cette fois, je voulais expérimenter une bibliothèque musicale accessible depuis un lecteur compatible RSS, sans avoir à maintenir un serveur applicatif uniquement pour servir des fichiers audio.
 
+Ce que je trouve génial, c'est qu'un lecteur de musique, un catalogue et un serveur de fichiers n'ont pas besoin de former un seul produit. On peut les dissocier et utiliser des formats ouverts pour les faire communiquer.
+
+Imaginez une collection d'enregistrements que vous avez le droit de diffuser, accessible depuis différents lecteurs, sans compte sur une plateforme musicale propriétaire et sans abonnement à un logiciel de gestion de bibliothèque. Le catalogue est portable, les fichiers restent dans un format standard et le lecteur peut être remplacé.
+
 Pourquoi RSS ? Parce qu'un lecteur de podcasts sait déjà récupérer un catalogue, afficher les métadonnées et télécharger les fichiers associés. Je n'avais pas besoin de réinventer tout ça.
 
 ## Un catalogue qui n'est qu'un fichier XML
@@ -79,6 +83,14 @@ Le dépôt source contient 80 commits au 3 décembre. Avec les 9 commits du cata
 GitHub Pages a des limites de taille, de trafic et d'usage. Répartir des fichiers entre plusieurs sites ne donne pas un droit à dépasser les quotas ou à contourner les conditions du service. Pour une bibliothèque importante ou un service de streaming permanent, un stockage objet ou un hébergement personnel adapté est préférable.
 
 Il y a également une distinction essentielle entre posséder un fichier musical et avoir le droit de le redistribuer. Un dépôt source privé ne rend pas privé un fichier publié sur un site public. Une architecture de ce type doit être réservée aux enregistrements personnels, aux œuvres sous licence compatible ou aux fichiers dont on a obtenu les droits de diffusion.
+
+## La gratuité comme choix de conception
+
+Ce qui m'intéresse dans cette expérience, c'est de réduire le nombre de composants qu'il faut maintenir et financer. Un flux RSS ne nécessite pas de serveur de calcul permanent. Un fichier audio statique n'a pas besoin d'une API personnalisée pour être lu.
+
+Pour une petite collection autorisée, des offres gratuites adaptées peuvent suffire. Pour une bibliothèque plus importante, la même architecture peut être déplacée vers un hébergement personnel ou un stockage objet. Le principe reste le même, même si les coûts de stockage et de bande passante changent.
+
+C'est aussi une forme d'indépendance : le catalogue n'est pas enfermé dans une application particulière. On peut changer de lecteur ou d'hébergeur sans réinventer tout le système.
 
 ## Ce que je retiens
 
