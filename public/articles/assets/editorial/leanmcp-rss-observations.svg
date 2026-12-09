@@ -3,9 +3,9 @@
   <desc id="desc">Two historical, uncontrolled observations are shown on a common zero-to-100 MiB scale: Python and uv together approached 97 MiB RSS, while the native C++ implementation was observed at 9.3 MiB RSS. This was not a controlled benchmark; environments and measurement conditions may differ.</desc>
   <style>
     text{font:600 16px system-ui,sans-serif;fill:#172033}.note{font:14px system-ui,sans-serif;fill:#334155}.axis{stroke:#64748b;stroke-width:2}.grid{stroke:#cbd5e1;stroke-width:1}.python{fill:#2563eb}.native{fill:#7c3aed}
-    @media(prefers-color-scheme:dark){text{fill:#f8fafc}.note{fill:#e2e8f0}.axis{stroke:#cbd5e1}.grid{stroke:#475569}.python{fill:#60a5fa}.native{fill:#a78bfa}}
+    @media(prefers-color-scheme:dark){.chart-bg{fill:#111827}text{fill:#f8fafc}.note{fill:#e2e8f0}.axis{stroke:#cbd5e1}.grid{stroke:#475569}.python{fill:#60a5fa}.native{fill:#a78bfa}}
   </style>
-  <rect x="8" y="8" width="804" height="354" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="8" y="8" width="804" height="354" rx="20" class="chart-bg" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
   <text x="30" y="42" font-size="21">Historical RSS observations (MiB)</text>
   <line x1="225" y1="77" x2="225" y2="250" class="axis"/><line x1="225" y1="250" x2="750" y2="250" class="axis"/>
   <g class="note"><text x="220" y="275">0</text><text x="320" y="275">20</text><text x="420" y="275">40</text><text x="520" y="275">60</text><text x="620" y="275">80</text><text x="720" y="275">100</text></g>

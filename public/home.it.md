@@ -61,16 +61,7 @@ Puoi scoprire i miei progetti sulla [pagina Progetti](/projects) e sul mio [prof
 ## Progetti presentati nel blog
 
 - [AuroFlow](/blog/auroflow-github-actions-vm)
-- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
-- [LeanMCP](/blog/leanmcp-capacites-agentiques)
-- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
-- [Voracle](/blog/voracle-conversion-vocale-locale)
-- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
-
-## Progetti in evidenza
-
-- [AuroFlow](/blog/auroflow-github-actions-vm)
-- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [RSS / GitHub Pages](/blog/github-music-rss-sharding)
 - [LeanMCP](/blog/leanmcp-capacites-agentiques)
 - [PiperBot](/blog/piperbot-synthese-vocale-serverless)
 - [Voracle](/blog/voracle-conversion-vocale-locale)

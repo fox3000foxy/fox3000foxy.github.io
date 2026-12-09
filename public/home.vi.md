@@ -2,6 +2,15 @@
 
 <!-- [![Số lượng người xem](https://views.igorkowalczyk.dev/api/badge/fox3000foxy?label=Số+lượng+người+xem&color=blueviolet&labelColor=555)](https://github.com/fox3000foxy) [![Số lượng người theo dõi trên GitHub](https://img.shields.io/github/followers/fox3000foxy?label=Số+lượng+người+theo+dõi&style=for-the-badge&logo=github&color=181717)](https://github.com/fox3000foxy?tab=followers) [![Số lượng sao trên GitHub](https://img.shields.io/github/stars/fox3000foxy?label=Tổng+số+sao&style=for-the-badge&logo=github&color=f5c842)](https://github.com/fox3000foxy) -->
 
+## Dự án được giới thiệu trên blog
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [RSS / GitHub Pages](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## Về tôi
 
 Vậy tên tôi là Fox, và tôi là một kỹ sư phần mềm yêu thích làm việc với TypeScript, Node.js và React, và khám phá các công nghệ mới. Hầu hết các dự án của tôi đều là mã nguồn mở và sống trên GitHub dưới tài khoản fox3000foxy.
@@ -59,15 +68,6 @@ Tôi đã viết một bài viết toàn tập về các sở thích của tôi 
 ~~Bạn có thể khám phá các dự án trên trang Dự án và trên tài khoản GitHub của tôi.~~
 
 NB 2: Honestly I'm starting to have a lot of public and private repos. On the weekend of 11/07 I did a huge cleanup and quite a few of my repos were made public and archived. I have 194 repos -- can you believe it? That's a lot. I have 132 public repos and therefore 62 private repos. I'll probably write a blog post to show you my projects. But I already wrote about the ones I enjoyed the most and found the most interesting.
-
-## Dự án được giới thiệu trên blog
-
-- [AuroFlow](/blog/auroflow-github-actions-vm)
-- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
-- [LeanMCP](/blog/leanmcp-capacites-agentiques)
-- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
-- [Voracle](/blog/voracle-conversion-vocale-locale)
-- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
 
 ## Tôi làm việc cho
 

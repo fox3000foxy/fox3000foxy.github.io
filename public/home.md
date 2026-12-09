@@ -63,7 +63,7 @@ You can discover projects on [Project page](/projects) and on my [GitHub profile
 ## Projects featured in the blog
 
 - [AuroFlow](/blog/auroflow-github-actions-vm)
-- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [RSS / GitHub Pages](/blog/github-music-rss-sharding)
 - [LeanMCP](/blog/leanmcp-capacites-agentiques)
 - [PiperBot](/blog/piperbot-synthese-vocale-serverless)
 - [Voracle](/blog/voracle-conversion-vocale-locale)

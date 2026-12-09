@@ -61,7 +61,7 @@ Tu peux découvrir mes projets sur la [page Projets](/projects) et sur mon [prof
 ## Projets présentés sur le blog
 
 - [AuroFlow](/blog/auroflow-github-actions-vm)
-- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [RSS / GitHub Pages](/blog/github-music-rss-sharding)
 - [LeanMCP](/blog/leanmcp-capacites-agentiques)
 - [PiperBot](/blog/piperbot-synthese-vocale-serverless)
 - [Voracle](/blog/voracle-conversion-vocale-locale)

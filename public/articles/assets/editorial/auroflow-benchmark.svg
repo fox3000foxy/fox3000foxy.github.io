@@ -3,9 +3,9 @@
   <desc id="desc">Historical measurements: preparation without cache took 52.79 seconds. With cache, restore took about 39 seconds and preparation took 3.46 seconds, for 42.46 seconds total. These are preparation timings, not full Windows startup measurements.</desc>
   <style>
     text{font:600 16px system-ui,sans-serif;fill:#172033}.note{font:14px system-ui,sans-serif;fill:#334155}.axis{stroke:#64748b;stroke-width:2}.grid{stroke:#cbd5e1;stroke-width:1}.bar1{fill:#2563eb}.bar2{fill:#7c3aed}.bar3{fill:#10b981}.bar4{fill:#f59e0b}
-    @media(prefers-color-scheme:dark){text{fill:#f8fafc}.note{fill:#e2e8f0}.axis{stroke:#cbd5e1}.grid{stroke:#475569}.bar1{fill:#60a5fa}.bar2{fill:#a78bfa}.bar3{fill:#34d399}.bar4{fill:#fbbf24}}
+    @media(prefers-color-scheme:dark){.chart-bg{fill:#111827}text{fill:#f8fafc}.note{fill:#e2e8f0}.axis{stroke:#cbd5e1}.grid{stroke:#475569}.bar1{fill:#60a5fa}.bar2{fill:#a78bfa}.bar3{fill:#34d399}.bar4{fill:#fbbf24}}
   </style>
-  <rect x="8" y="8" width="804" height="374" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="8" y="8" width="804" height="374" rx="20" class="chart-bg" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
   <text x="32" y="42" font-size="21">Image preparation time (seconds)</text>
   <line x1="235" y1="75" x2="235" y2="278" class="axis"/><line x1="235" y1="278" x2="760" y2="278" class="axis"/>
   <g class="note"><text x="228" y="302">0</text><text x="325" y="302">10</text><text x="425" y="302">20</text><text x="525" y="302">30</text><text x="625" y="302">40</text><text x="725" y="302">50</text></g>
