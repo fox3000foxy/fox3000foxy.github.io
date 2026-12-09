@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-labelledby="title desc">
+  <title id="title">PiperBot persistent and serverless paths</title>
+  <desc id="desc">The persistent path runs from a Discord command through a FIFO queue to a Piper engine with a cached voice and ONNX session, returning a WAV. In the serverless path, Discord sends a signed interaction to a Cloudflare Worker, which acknowledges the request and coordinates with a Vercel API using a WASM phonemizer and ONNX Runtime Web before returning the WAV to Discord.</desc>
+  <style>
+    text{font:600 16px system-ui,sans-serif;fill:#172033}.small{font:13px system-ui,sans-serif;fill:#334155}.panel{fill:#f8fafc;stroke:#64748b;stroke-width:2}.blue{fill:#dbeafe;stroke:#2563eb}.violet{fill:#ede9fe;stroke:#6d28d9}.green{fill:#dcfce7;stroke:#15803d}.amber{fill:#fef3c7;stroke:#b45309}.line{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    @media(prefers-color-scheme:dark){text{fill:#f8fafc}.small{fill:#e2e8f0}.panel{fill:#111827;stroke:#cbd5e1}.blue{fill:#172554;stroke:#60a5fa}.violet{fill:#2e1065;stroke:#a78bfa}.green{fill:#052e16;stroke:#4ade80}.amber{fill:#451a03;stroke:#fbbf24}.line{stroke:#cbd5e1}}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#64748b"/></marker></defs>
+  <rect x="10" y="10" width="940" height="350" rx="22" class="panel"/>
+  <text x="30" y="42">Persistent native process</text>
+  <rect x="30" y="65" width="150" height="70" rx="12" class="blue"/><text x="105" y="94" text-anchor="middle">Discord</text><text x="105" y="117" text-anchor="middle" class="small">command</text>
+  <rect x="230" y="65" width="150" height="70" rx="12" class="amber"/><text x="305" y="94" text-anchor="middle">FIFO queue</text><text x="305" y="117" text-anchor="middle" class="small">one at a time</text>
+  <rect x="430" y="65" width="220" height="70" rx="12" class="violet"/><text x="540" y="94" text-anchor="middle">Piper + ONNX</text><text x="540" y="117" text-anchor="middle" class="small">voice cached in RAM</text>
+  <rect x="710" y="65" width="180" height="70" rx="12" class="green"/><text x="800" y="105" text-anchor="middle">WAV response</text>
+  <path d="M180 100h50M380 100h50M650 100h60" class="line"/>
+  <path d="M30 170h880" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 7"/>
+  <text x="30" y="205">Serverless interaction path (separate deployment)</text>
+  <rect x="30" y="228" width="150" height="78" rx="12" class="blue"/><text x="105" y="260" text-anchor="middle">Discord</text><text x="105" y="284" text-anchor="middle" class="small">signed interaction</text>
+  <rect x="245" y="228" width="190" height="78" rx="12" class="amber"/><text x="340" y="260" text-anchor="middle">Cloudflare Worker</text><text x="340" y="284" text-anchor="middle" class="small">verify · acknowledge</text>
+  <rect x="500" y="228" width="225" height="78" rx="12" class="violet"/><text x="612" y="260" text-anchor="middle">Vercel synthesis API</text><text x="612" y="284" text-anchor="middle" class="small">eSpeak WASM + ONNX Web</text>
+  <rect x="790" y="228" width="125" height="78" rx="12" class="green"/><text x="852" y="260" text-anchor="middle">WAV</text><text x="852" y="284" text-anchor="middle" class="small">to Discord</text>
+  <path d="M180 267h65M435 267h65M725 267h65" class="line"/>
+  <text x="30" y="340" class="small">Two explored architectures with different runtime and caching trade-offs.</text>
+</svg>

@@ -58,6 +58,24 @@ NB 2: Honestly I'm starting to have a lot of public and private repos. On the we
 
 Puedes descubrir mis proyectos en la [página Proyectos](/projects) y en mi [perfil de GitHub](https://github.com/fox3000foxy)
 
+## Proyectos presentados en el blog
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
+## Proyectos destacados
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## Trabajo para
 
 ¡He trabajado para bastante gente! Soy amigo de empleados de Discord, y conozco a algunos creadores de contenido, como NTTS, Squiduu, HatsuOtaku, Sciences Trash, Sushi Nihiliste, o incluso el narrador francés Ego. Me bloqueó What a Fail porque me bloqueó por un simple "Hello". Conozco a Belle Delphine, y a ggu.bbu2 a quien saludo, ¡y más!

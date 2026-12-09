@@ -105,6 +105,11 @@ Idenya menarik, tetapi perlu dijelaskan dengan tepat. Ini bukan basis data persi
 
 ## Kaitannya dengan eksperimen serverless lainnya
 
+![Jalur PiperBot: inferensi Piper native berantrean atau interaksi Discord melalui Worker dan API WASM.](assets/editorial/piperbot-architecture.svg)
+
+*Keduanya memiliki kompromi runtime, deployment, dan cache yang berbeda.*
+
+
 Arsitektur ini mengingatkan saya pada [Konosuba RPG](/blog/konosuba-rpg), yang saya ceritakan di artikel lain. Dalam kedua kasus, Discord dapat mengirim interaksi HTTP bertanda tangan ke sebuah endpoint, dan aplikasi tidak bergantung pada proses yang terus-menerus mempertahankan koneksi Gateway. Kedua proyek ini menunjukkan cara membangun interaksi tanpa status aplikasi persisten untuk setiap klik.
 
 Perbandingannya berhenti ketika kebutuhan keduanya berbeda. Konosuba RPG menghitung ulang status pertarungan dan membuat gambar; PiperBot meminta inferensi audio dari layanan lain lalu mengirimkan berkas. Saya tidak mengklaim Konosuba RPG menggunakan PiperBot atau pipeline TTS ini. Ini analogi arsitektur seputar interaksi HTTP, bukan ketergantungan teknis antara kedua proyek.

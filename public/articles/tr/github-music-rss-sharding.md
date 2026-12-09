@@ -24,6 +24,11 @@ Neden RSS? Çünkü bir podcast oynatıcısı kataloğu almayı, üst verileri g
 
 ## Yalnızca bir XML dosyasından ibaret katalog
 
+![Müzik RSS parçalama: manifest, statik ses parçalarına başvuran katalog akışları üretir.](assets/editorial/music-rss-sharding.svg)
+
+*Katalog oynatmadan önce oluşturulur; akışlar ve ses dosyaları statiktir.*
+
+
 Bir podcast RSS akışı, başlık ve üst veriler içeren girdilerin yanı sıra bir ses dosyasına işaret eden `enclosure` öğesi barındırır. Oynatıcı XML'i alır ve ardından belirtilen adresten dosyayı ister.
 
 Dolayısıyla katalog ile depolama tamamen birbirinden ayrılabilir. Akışı sunan sunucunun ses dosyalarına sahip olması bile gerekmez.

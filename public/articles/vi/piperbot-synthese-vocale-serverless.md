@@ -105,6 +105,11 @@ Phản hồi của `/models` và `/dataset` có thể được phân trang bằn
 
 ## Mối liên hệ với một thử nghiệm serverless khác
 
+![Các luồng PiperBot: suy luận Piper native có hàng đợi hoặc Discord interaction qua Worker và API WASM.](assets/editorial/piperbot-architecture.svg)
+
+*Các luồng có đánh đổi khác nhau về runtime, triển khai và cache.*
+
+
 Kiến trúc này khiến tôi nhớ đến [Konosuba RPG](/blog/konosuba-rpg), dự án tôi đã mô tả trong một bài viết khác. Trong cả hai trường hợp, Discord có thể gửi tương tác HTTP đã ký đến một endpoint, và ứng dụng không cần phụ thuộc vào một tiến trình luôn giữ kết nối Gateway. Cả hai dự án cho thấy cách xây dựng tương tác mà không cần trạng thái ứng dụng bền vững cho từng lần nhấp.
 
 Sự tương đồng dừng lại ở những chỗ nhu cầu khác nhau. Konosuba RPG tính lại trạng thái chiến đấu và dựng hình ảnh; PiperBot yêu cầu một dịch vụ khác suy luận âm thanh rồi trả về một tệp. Tôi không khẳng định Konosuba RPG dùng PiperBot hay pipeline TTS này. Đây là phép so sánh về kiến trúc tương tác HTTP, không phải mối phụ thuộc kỹ thuật giữa hai dự án.

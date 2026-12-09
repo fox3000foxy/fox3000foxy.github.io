@@ -35,6 +35,11 @@ authors:
 
 ## 在 workflow 中运行虚拟机
 
+![AuroFlow 架构：临时 runner 启动 Windows 虚拟机并提供 RDP，随后保存 QCOW2 更改和状态以便恢复。](assets/editorial/auroflow-architecture.svg)
+
+*工作流、远程访问和持久化共同构成虚拟机生命周期。*
+
+
 这个想法是在 Linux runner 中，借助 QEMU 和 KVM 硬件加速启动一台真正的 Windows 10 IoT Enterprise LTSC 2021 虚拟机。这不是在浏览器里模拟桌面，Windows 确实运行在虚拟机中。
 
 项目引擎 [auroflow-engine](https://github.com/fox3000foxy/auroflow-engine) 负责准备环境、获取磁盘镜像并启动 QEMU。参考镜像中已经安装了 VirtIO 驱动。压缩后镜像大小为 4.82 GiB。
@@ -60,6 +65,11 @@ QCOW2 可以创建一个引用不可变基础镜像的差分磁盘。Windows 的
 下次启动时，它会先恢复整个层级链，再启动 Windows。此外还可以合并这些层：在一项有记录的测试中，三个总计 1090.3 MiB 的层被压缩合并到 998.1 MiB，减少了 8.5%，并验证了恢复和启动过程。
 
 ## 缓存真的值得吗？
+
+![AuroFlow 镜像准备历史用时：无缓存 52.79 秒；含缓存恢复的总耗时为 42.46 秒。](assets/editorial/auroflow-benchmark.svg)
+
+*缓存总耗时含约 39 秒恢复和 3.46 秒准备，不是 Windows 完整启动时间。*
+
 
 引擎最初的基准测试显示，不使用缓存时准备镜像需要 52.79 秒。使用缓存后，准备过程本身缩短到 3.46 秒。看起来非常惊人，不过还得加上约 39 秒的缓存恢复时间。
 

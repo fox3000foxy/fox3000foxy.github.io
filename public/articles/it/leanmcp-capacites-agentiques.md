@@ -20,6 +20,11 @@ Il progetto è ancora sperimentale. Preferisco dirlo subito, perché la differen
 
 ## Quali strumenti offrire?
 
+![Architettura LeanMCP: richieste MCP autenticate scelgono azioni diagnostiche esplicite eseguite con comandi fissi e worker limitati.](assets/editorial/leanmcp-architecture.svg)
+
+*I limiti dei worker contengono le risorse ma non creano una sandbox.*
+
+
 La parola «agentico» può far pensare che un'IA ottenga all'improvviso accesso completo al computer. Non è necessariamente così. Un server MCP può annunciare un elenco esplicito di funzioni, ciascuna con parametri e ambito definiti. Il client può quindi chiederne l'esecuzione.
 
 Per LeanMCP, il punto di partenza è la diagnostica di una macchina Linux. Si possono esporre informazioni come spazio su disco, memoria, kernel, processi, alcuni servizi e persino lo stato delle macchine virtuali, quando sono disponibili i comandi necessari. L'elenco integrato di comandi converte il nome di un'azione nota in un programma e in argomenti determinati. È un modello molto diverso dal passare una stringa arbitraria a `/bin/sh`.
@@ -39,6 +44,11 @@ LeanMCP
 Il server, quindi, non deve indovinare cosa significhi «controllare la macchina». Espone operazioni con un nome, la cui implementazione può essere esaminata. È un confine utile: l'assistente sceglie tra le capacità offerte, ma il server mantiene la responsabilità di decidere cosa accettare e come eseguirlo.
 
 ## Il primo prototipo era in Python
+
+![Osservazioni RSS storiche LeanMCP: Python con uv si avvicinava a 97 MiB e il C++ nativo è stato osservato a 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Non era una misurazione controllata né un confronto a parità di condizioni.*
+
 
 La storia comincia con una versione in Python basata su FastMCP e Uvicorn. Mi ha permesso di assemblare rapidamente il trasporto HTTP, la gestione MCP e strumenti di diagnostica concreti. Il repository di riferimento è rimasto un prototipo separato, senza una cronologia Git pubblica consultabile; i dettagli di questa prima fase provengono quindi dal suo codice e dal README, non dalla sequenza dei commit.
 

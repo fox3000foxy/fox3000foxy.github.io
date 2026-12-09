@@ -24,6 +24,11 @@ Mengapa RSS? Karena pemutar podcast sudah bisa mengambil katalog, menampilkan me
 
 ## Katalog yang hanya berupa file XML
 
+![Sharding RSS musik: manifest menghasilkan feed katalog yang merujuk shard audio statis.](assets/editorial/music-rss-sharding.svg)
+
+*Katalog dibuat sebelum pemutaran; feed dan audio berupa berkas statis.*
+
+
 RSS feed podcast berisi entri dengan judul, metadata, dan elemen `enclosure` yang merujuk ke file audio. Pemutar mengambil XML, lalu meminta file dari alamat yang tercantum.
 
 Dengan begitu, katalog dan penyimpanan bisa sepenuhnya terpisah. Server yang menyediakan feed bahkan tidak perlu menyimpan file audio.

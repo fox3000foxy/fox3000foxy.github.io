@@ -20,6 +20,11 @@ Das Projekt ist noch experimentell. Das sage ich lieber gleich zu Beginn, denn z
 
 ## Werkzeuge bereitstellen, aber welche?
 
+![LeanMCP-Architektur: Authentifizierte MCP-Anfragen wählen explizite Diagnoseaktionen mit festen Befehlen und begrenzten Workern.](assets/editorial/leanmcp-architecture.svg)
+
+*Worker-Limits begrenzen Ressourcen, sind aber keine Sandbox.*
+
+
 Das Wort „agentisch“ kann den Eindruck erwecken, eine KI erhalte plötzlich allgemeinen Zugriff auf den Computer. Das muss nicht so sein. Ein MCP-Server kann eine explizite Liste von Funktionen mit jeweils genau festgelegten Parametern und Zuständigkeiten bereitstellen. Der Client kann anschließend die Ausführung einer dieser Funktionen anfordern.
 
 Bei LeanMCP steht zunächst die Diagnose eines Linux-Rechners im Mittelpunkt. Angezeigt werden können Informationen wie Festplattenspeicher, Arbeitsspeicher, Kernel, Prozesse, bestimmte Dienste oder auch der Zustand virtueller Maschinen, sofern die entsprechenden Befehle verfügbar sind. Die integrierte Befehlsliste ordnet einem bekannten Aktionsnamen ein bestimmtes Programm mit festgelegten Argumenten zu. Das unterscheidet sich grundlegend von einer beliebigen Zeichenkette, die an `/bin/sh` übergeben wird.
@@ -39,6 +44,11 @@ LeanMCP
 Der Server muss also nicht erraten, was „den Rechner überprüfen“ bedeutet. Er stellt benannte Operationen bereit, deren Implementierung sich überprüfen lässt. Das schafft eine nützliche Grenze: Der Assistent wählt aus den angebotenen Fähigkeiten aus, aber der Server behält die Verantwortung dafür, was er zulässt und wie er es ausführt.
 
 ## Der erste Prototyp war in Python geschrieben
+
+![Historische LeanMCP-RSS-Beobachtungen: Python plus uv erreichte fast 97 MiB, natives C++ wurde mit 9,3 MiB beobachtet.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Die Messungen waren weder kontrolliert noch ein Vergleich unter gleichen Bedingungen.*
+
 
 Die Geschichte beginnt mit einer Python-Version auf Basis von FastMCP und Uvicorn. Damit konnte ich HTTP-Transport, MCP-Verwaltung und konkrete Diagnosewerkzeuge schnell zusammenbringen. Das Referenz-Repository blieb ein eigenständiger Prototyp ohne öffentlich nachvollziehbare Git-Historie. Die Einzelheiten dieser ersten Phase stammen daher aus seinem Code und README, nicht aus einer Abfolge von Commits.
 

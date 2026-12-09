@@ -60,6 +60,15 @@ NB 2: Honestly I'm starting to have a lot of public and private repos. On the we
 
 You can discover projects on [Project page](/projects) and on my [GitHub profile](https://github.com/fox3000foxy)
 
+## Projects featured in the blog
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## I work for
 
 Basically I worked for plenty of people! I'm friend with some Discord employees, and I know some content creators, like NTTS, Squiduu, HatsuOtaku, Sciences Trash, Sushi Nihiliste, or even the french storyteller Ego. I blocked What a Fail because he blocked me for a simple "Hello". Istg, those mfs dick heads. I know Belle Delphine, and ggu.bbu2 that I salute, and more!

@@ -20,6 +20,11 @@ O projeto ainda é experimental. Prefiro deixar isso claro desde o começo, porq
 
 ## Dar ferramentas, mas quais?
 
+![Arquitetura LeanMCP: solicitações MCP autenticadas selecionam ações explícitas com comandos fixos e workers limitados.](assets/editorial/leanmcp-architecture.svg)
+
+*Limites de worker contêm recursos, mas não criam um sandbox.*
+
+
 A palavra «agêntico» pode dar a impressão de que uma IA recebe de repente acesso geral ao computador. Não precisa ser assim. Um servidor MCP pode anunciar uma lista explícita de funções, cada uma com parâmetros e escopo definidos. Em seguida, o cliente pode solicitar que uma delas seja executada.
 
 No LeanMCP, o ponto de partida é o diagnóstico de uma máquina Linux. É possível expor informações como espaço em disco, memória, kernel, processos, alguns serviços ou até o estado de máquinas virtuais, quando os comandos correspondentes estão disponíveis. A lista integrada de comandos transforma um nome de ação conhecido em um programa e argumentos determinados. Esse modelo é bem diferente de passar uma string arbitrária para `/bin/sh`.
@@ -39,6 +44,11 @@ LeanMCP
 Portanto, o servidor não tenta adivinhar o que significa «verificar a máquina». Ele expõe operações nomeadas, cuja implementação pode ser revisada. Essa é uma fronteira útil: o assistente escolhe entre as capacidades oferecidas, mas o servidor continua responsável por decidir o que aceita e como executa a operação.
 
 ## O primeiro protótipo era em Python
+
+![Observações históricas de RSS do LeanMCP: Python com uv chegou perto de 97 MiB e C++ nativo foi observado em 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Não foi uma medição controlada nem uma comparação em condições iguais.*
+
 
 A história começa com uma versão em Python baseada em FastMCP e Uvicorn. Ela me permitiu montar rapidamente o transporte HTTP, o gerenciamento do MCP e ferramentas de diagnóstico concretas. O repositório de referência continuou sendo um protótipo separado, sem um histórico Git público que pudesse ser consultado; por isso, os detalhes dessa primeira etapa vêm do código e do README, não de uma cronologia de commits.
 

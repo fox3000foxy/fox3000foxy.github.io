@@ -24,6 +24,11 @@ Why RSS? Because a podcast player already knows how to retrieve a catalog, displ
 
 ## A catalog that's just an XML file
 
+![Music RSS sharding: a manifest generates catalog feeds that reference static audio shards fetched by a podcast player.](assets/editorial/music-rss-sharding.svg)
+
+*Catalog generation happens ahead of playback; the feeds and audio are static files.*
+
+
 A podcast RSS feed contains entries with a title, metadata, and an `enclosure` element that points to an audio file. The player retrieves the XML, then requests the file at the specified address.
 
 So the catalog and the storage can be completely separate. The server providing the feed doesn't even need to host the audio files.

@@ -21,6 +21,11 @@ Perbedaan ini penting. Menggunakan kembali gagasan, metode pengujian, atau penga
 
 ## Tujuannya: proses tetap di perangkat
 
+![Pipeline audio lokal Voracle: blok mikrofon melalui prapemrosesan, MeanVC2, Vocos, lalu buffer keluaran.](assets/editorial/voracle-architecture.svg)
+
+*Android dan Chromium berbagi tahap umum, tetapi memakai jalur audio khusus platform.*
+
+
 Janji utama Voracle adalah inferensi audio dilakukan secara lokal. Mikrofon memasok audio ke mesin yang terpasang di perangkat, lalu sampel yang telah diubah dikirim kembali ke monitoring atau ke masukan audio yang disediakan oleh platform.
 
 Dengan demikian, setiap potongan suara tidak perlu dikirim ke server jarak jauh untuk dikonversi. Ini menarik dari segi latensi, eksperimen offline di Android, dan pengurangan transfer audio. Namun, bukan berarti tidak ada unduhan sama sekali: ekstensi Chromium mengunduh model saat pertama kali digunakan dan menyimpannya dalam cache browser yang tervalidasi.

@@ -21,6 +21,11 @@ Sự khác biệt này rất quan trọng. Việc dùng lại ý tưởng, phư�
 
 ## Mục tiêu: giữ quá trình xử lý trên thiết bị
 
+![Pipeline Voracle cục bộ: khối microphone qua tiền xử lý, MeanVC2, Vocos và bộ đệm đầu ra.](assets/editorial/voracle-architecture.svg)
+
+*Android và Chromium chia sẻ các bước chung nhưng có đường âm thanh riêng.*
+
+
 Cam kết cốt lõi của Voracle là quá trình suy luận âm thanh diễn ra cục bộ. Micro cấp âm thanh cho engine được cài trên thiết bị; các mẫu âm thanh đã biến đổi được gửi đến chức năng theo dõi âm thanh hoặc đầu vào âm thanh mà nền tảng hỗ trợ.
 
 Điều này tránh phải gửi từng khối giọng nói đến máy chủ từ xa để chuyển đổi. Cách làm này hữu ích cho độ trễ, thử nghiệm ngoại tuyến trên Android và hạn chế việc truyền âm thanh. Tuy nhiên, điều đó không có nghĩa là không cần tải gì: trong tiện ích mở rộng Chromium, mô hình được tải ở lần sử dụng đầu tiên và lưu trong bộ nhớ đệm đã xác minh của trình duyệt.

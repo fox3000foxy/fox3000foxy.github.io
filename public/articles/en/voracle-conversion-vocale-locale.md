@@ -21,6 +21,11 @@ That distinction matters. Reusing ideas, testing methods, or experience gained o
 
 ## The goal: keep processing on the device
 
+![Voracle local voice pipeline: microphone blocks pass through preprocessing, MeanVC2 conversion, Vocos reconstruction, and output buffering.](assets/editorial/voracle-architecture.svg)
+
+*Android and Chromium share the broad stages but use platform-specific audio paths.*
+
+
 Voracle's central promise is that audio inference happens locally. The microphone feeds the engine installed on the device; transformed samples are sent back to monitoring or to the platform's intended audio input.
 
 This avoids sending every block of voice to a remote server for conversion. That's useful for latency, offline experimentation on Android, and limiting audio transfers. It does not mean there are no downloads: in the Chromium extension, models are downloaded on first use and kept in the browser's verified cache.

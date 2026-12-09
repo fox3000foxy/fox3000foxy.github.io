@@ -60,6 +60,15 @@ Tôi đã viết một bài viết toàn tập về các sở thích của tôi 
 
 NB 2: Honestly I'm starting to have a lot of public and private repos. On the weekend of 11/07 I did a huge cleanup and quite a few of my repos were made public and archived. I have 194 repos -- can you believe it? That's a lot. I have 132 public repos and therefore 62 private repos. I'll probably write a blog post to show you my projects. But I already wrote about the ones I enjoyed the most and found the most interesting.
 
+## Dự án được giới thiệu trên blog
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## Tôi làm việc cho
 
 Vậy tôi đã làm việc cho nhiều người! Tôi là bạn của một số nhân viên Discord, và tôi biết một số nhà sáng tạo nội dung, như NTTS, Squiduu, HatsuOtaku, Sciences Trash, Sushi Nihiliste, hoặc thậm chí là nhà kể chuyện người Pháp Ego. Tôi đã chặn What a Fail vì anh ta đã chặn tôi cho một cái Hello đơn giản. Tôi biết Belle Delphine, và ggu.bbu2 mà tôi chào hỏi, và nhiều hơn nữa!

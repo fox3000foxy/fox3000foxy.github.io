@@ -24,6 +24,11 @@ Warum RSS? Weil ein Podcast-Player bereits einen Katalog abrufen, Metadaten anze
 
 ## Ein Katalog, der nur aus einer XML-Datei besteht
 
+![Musik-RSS-Sharding: Ein Manifest erzeugt Katalog-Feeds mit Verweisen auf statische Audio-Shards.](assets/editorial/music-rss-sharding.svg)
+
+*Der Katalog entsteht vor der Wiedergabe; Feeds und Audiodateien sind statisch.*
+
+
 Ein Podcast-RSS-Feed enthält Einträge mit einem Titel, Metadaten und einem `enclosure`-Element, das auf eine Audiodatei verweist. Der Player ruft das XML ab und lädt anschließend die Datei von der angegebenen Adresse herunter.
 
 Katalog und Speicher können also vollständig voneinander getrennt sein. Der Server, der den Feed bereitstellt, muss die Audiodateien nicht einmal selbst enthalten.

@@ -58,6 +58,15 @@ JavaScript 원리는 꽤 잘 알고 있어. 8살 때부터 JavaScript로 코딩�
 
 NB 2: Honestly I'm starting to have a lot of public and private repos. On the weekend of 11/07 I did a huge cleanup and quite a few of my repos were made public and archived. I have 194 repos -- can you believe it? That's a lot. I have 132 public repos and therefore 62 private repos. I'll probably write a blog post to show you my projects. But I already wrote about the ones I enjoyed the most and found the most interesting.
 
+## 블로그에서 소개한 프로젝트
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## 내가 일하는 곳
 
 많은 사람들을 위해 일했어! Discord 직원들과 친구고, NTTS, Squiduu, HatsuOtaku, Sciences Trash, Sushi Nihiliste, 그리고 프랑스 이야기꾼 Ego 같은 크리에이터들을 알고 있어. What a Fail한테는 그냥 "Hello"라고 말했다가 차단당했어. Belle Delphine이랑 ggu.bbu2(안녕!)도 알고 있고, 더 많이 알아!

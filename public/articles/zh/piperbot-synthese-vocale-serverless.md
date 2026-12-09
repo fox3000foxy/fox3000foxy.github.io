@@ -105,6 +105,11 @@ Cloudflare Worker
 
 ## 与另一个无服务器项目的联系
 
+![PiperBot 路径：排队的原生 Piper 推理，或通过 Worker 与 WASM 合成 API 处理 Discord 交互。](assets/editorial/piperbot-architecture.svg)
+
+*两条路径在运行时、部署和缓存方面各有取舍。*
+
+
 这个架构让我想起了 [Konosuba RPG](/blog/konosuba-rpg)，我曾在另一篇文章中介绍过它。这两个项目都能让 Discord 将经过签名的 HTTP 交互请求发送到 endpoint，应用也都不依赖持续维持 Gateway 连接的进程。两者展示了如何在每次点击时都不保存持久应用状态的情况下构建交互功能。
 
 但两者的需求不同，因此对比也到此为止。Konosuba RPG 会重新计算战斗状态并生成图片；PiperBot 则向另一个服务请求音频推理并返回文件。我并不是说 Konosuba RPG 使用了 PiperBot 或这条 TTS 流程。这只是围绕 HTTP 交互的架构类比，不代表两个项目之间存在技术依赖。

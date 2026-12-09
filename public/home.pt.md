@@ -60,6 +60,15 @@ Eu escrevi um post inteiro sobre minhas paixões -- codificar, desenhar, automat
 
 NB 2: Honestly I'm starting to have a lot of public and private repos. On the weekend of 11/07 I did a huge cleanup and quite a few of my repos were made public and archived. I have 194 repos -- can you believe it? That's a lot. I have 132 public repos and therefore 62 private repos. I'll probably write a blog post to show you my projects. But I already wrote about the ones I enjoyed the most and found the most interesting.
 
+## Projetos apresentados no blog
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## Eu trabalho para
 
 Basicamente eu trabalhei para muitas pessoas! Eu sou amigo de alguns funcionários do Discord, e eu sei alguns criadores de conteúdo, como NTTS, Squiduu, HatsuOtaku, Sciences Trash, Sushi Nihiliste, ou até mesmo o contista francês Ego. Eu bloquei What a Fail porque ele bloqueou mim por um simples "Olá". Istg, aqueles mfs são cabeças-duras. Eu sei Belle Delphine, e ggu.bbu2 que eu saúdo, e mais!

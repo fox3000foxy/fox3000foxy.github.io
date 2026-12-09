@@ -60,6 +60,24 @@ Kadang-kadang saya menulis paket npm, seperti fetch-tor-proxy atau bahkan fake-d
 
 NB 2: Honestly I'm starting to have a lot of public and private repos. On the weekend of 11/07 I did a huge cleanup and quite a few of my repos were made public and archived. I have 194 repos -- can you believe it? That's a lot. I have 132 public repos and therefore 62 private repos. I'll probably write a blog post to show you my projects. But I already wrote about the ones I enjoyed the most and found the most interesting.
 
+## Proyek yang dibahas di blog
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
+## Proyek Pilihan
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## Saya bekerja untuk
 
 Jadi, saya telah bekerja untuk banyak orang! Saya adalah teman dengan beberapa karyawan Discord, dan saya tahu beberapa kreator konten, seperti NTTS, Squiduu, HatsuOtaku, Sciences Trash, Sushi Nihiliste, atau bahkan penutur cerita Perancis Ego. Saya telah diblokir oleh What a Fail karena dia telah memblokir saya dengan sederhana Hello. Saya tahu Belle Delphine, dan ggu.bbu2 yang saya hormati, dan lain-lain!
@@ -77,3 +95,14 @@ Artinya sekarang saya menulis blog, dan saya menambahkan kembali tautan portfoli
 ## Sosial:
 Berikut adalah tautan media sosial saya:<br><br>
 <a href="https://fox3000foxy.com"><img src="https://cdn.simpleicons.org/googlechrome/7c3aed" width="40" alt="Website" /></a> &nbsp;&nbsp;&nbsp; <a href="https://github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/github/ffffff" width="40" alt="GitHub" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.youtube.com/channel/UCUM9i9jQSJiQh6NWY8Kbujg"><img src="https://cdn.simpleicons.org/youtube/ff0000" width="40" alt="YouTube" /></a> &nbsp;&nbsp;&nbsp; <a href="https://discord.com/users/724847846897221642"><img src="https://cdn.simpleicons.org/discord/5865F2" width="40" alt="Discord" /></a> &nbsp;&nbsp;&nbsp; <a href="https://gist.github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/git/ffffff" width="40" alt="Gists" /></a> &nbsp;&nbsp;&nbsp; <a href="https://instagram.com/fox3000foxy"><img src="https://cdn.simpleicons.org/instagram/E4405F" width="40" alt="Instagram" /></a> &nbsp;&nbsp;&nbsp; <a href="https://twitch.tv/fox3000foxy"><img src="https://cdn.simpleicons.org/twitch/9146ff" width="40" alt="Twitch" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.npmjs.com/~fox3000foxy"><img src="https://cdn.simpleicons.org/npm/CB3837" width="40" alt="npm" /></a> &nbsp;&nbsp;&nbsp; <a href="https://reddit.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/reddit/FF4500" width="40" alt="Reddit" /></a> &nbsp;&nbsp;&nbsp; <a href="https://modrinth.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/modrinth/1BD96A" width="40" alt="Modrinth" /></a> &nbsp;&nbsp;&nbsp; <a href="https://huggingface.co/fox3000foxy"><img src="https://cdn.simpleicons.org/huggingface/FFD21E" width="40" alt="Hugging Face" /></a>
+
+## Proyek pilihan
+
+Beberapa proyek terbaru beserta tautan ke kode publik dan artikel terkait.
+
+- **AuroFlow** — [proyek](https://github.com/fox3000foxy/auroflow) · [artikel](/blog/auroflow-github-actions-vm)
+- **LeanMCP** — [proyek](https://github.com/fox3000foxy/LeanMCP) · [artikel](/blog/leanmcp-capacites-agentiques)
+- **PiperBot** — [proyek](https://github.com/fox3000foxy/piperbot) · [artikel](/blog/piperbot-synthese-vocale-serverless)
+- **Voracle** — [proyek](https://github.com/fox3000foxy/Voracle) · [artikel](/blog/voracle-conversion-vocale-locale)
+- **Flamingo** — [proyek](https://github.com/fox3000foxy/Flamingo) · [artikel](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+- **Sharding RSS musik** — [artikel](/blog/github-music-rss-sharding)

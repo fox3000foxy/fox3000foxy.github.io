@@ -58,6 +58,15 @@ NB 2: Honestly I'm starting to have a lot of public and private repos. On the we
 
 你可以在[项目页面](/projects)和我的 [GitHub 主页](https://github.com/fox3000foxy)上发现我的项目。
 
+## 博客介绍的项目
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## 我为谁工作
 
 我为不少人工作过！我和 Discord 的员工是朋友，认识一些内容创作者，比如 NTTS、Squiduu、HatsuOtaku、Sciences Trash、Sushi Nihiliste，甚至法国故事讲述者 Ego。我被 What a Fail 拉黑了，因为他仅仅因为一句"你好"就拉黑了我。我认识 Belle Delphine 和 ggu.bbu2，向他问好！还有更多人！

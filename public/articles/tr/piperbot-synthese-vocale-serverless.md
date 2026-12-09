@@ -105,6 +105,11 @@ Bu eğlenceli bir fikir, ancak doğru anlatılması gerekiyor. Kalıcı bir veri
 
 ## Başka bir sunucusuz deneyimle bağlantısı
 
+![PiperBot yolları: kuyruklu yerel Piper çıkarımı veya Worker ve WASM API üzerinden Discord etkileşimleri.](assets/editorial/piperbot-architecture.svg)
+
+*Yolların çalışma zamanı, dağıtım ve önbellek ödünleşimleri farklıdır.*
+
+
 Bu mimari bana başka bir yazıda anlattığım [Konosuba RPG](/blog/konosuba-rpg) projesini hatırlatıyor. Her iki durumda da Discord, imzalı HTTP etkileşimlerini bir endpoint'e gönderebiliyor ve uygulama sürekli Gateway bağlantısı tutan bir sürece bağlı kalmıyor. İki proje de her tıklama için kalıcı uygulama durumu olmadan etkileşim kurmanın yollarını gösteriyor.
 
 İhtiyaçların farklılaştığı noktada benzerlik sona eriyor. Konosuba RPG savaş durumunu yeniden hesaplayıp bir görsel oluşturuyor; PiperBot ise başka bir hizmetten ses çıkarımı istiyor ve bir dosya gönderiyor. Konosuba RPG'nin PiperBot'u veya bu TTS hattını kullandığını iddia etmiyorum. Bu, iki proje arasında teknik bağımlılık değil, HTTP etkileşimleri üzerine kurulu bir mimari benzetme.

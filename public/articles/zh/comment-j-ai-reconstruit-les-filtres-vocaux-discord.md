@@ -17,6 +17,11 @@ tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "
 
 ## 差点错过的目录
 
+![Flamingo 语音滤镜：Vencord 将麦克风音频块交给原生引擎，使用 DSP 效果或独立的 MeanVC2 后端。](assets/editorial/flamingo-architecture.svg)
+
+*MeanVC2 路径并非 Discord 历史神经管线的复原。*
+
+
 一开始,我们在找一些已知存在的 ONNX 文件,但既没有正确的 URL,也没有一份可用的清单。后来我们翻出了一条旧消息,里面有 2025 年 3 月一份目录的信息。正是这个东西真正打开了局面。
 
 里面有声音和模型之间的对应关系,还有指向 Discord 分发文件的引用。然后惊喜来了:**有些 URL 居然还能用**。

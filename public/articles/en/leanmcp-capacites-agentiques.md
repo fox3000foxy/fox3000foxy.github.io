@@ -20,6 +20,11 @@ The project is still experimental. I prefer to say that upfront, because there i
 
 ## What tools should you provide?
 
+![LeanMCP architecture: authenticated MCP requests select explicit diagnostic actions, run with fixed commands and bounded workers.](assets/editorial/leanmcp-architecture.svg)
+
+*Worker limits help bound resources but do not create a sandbox.*
+
+
 The word "agentic" can make it sound as if an AI suddenly gets general access to a computer. That doesn't have to be the case. An MCP server can advertise an explicit list of functions, each with defined parameters and scope. The client can then ask one of them to run.
 
 For LeanMCP, the starting point is diagnosing a Linux machine. It can expose information such as disk space, memory, the kernel, processes, certain services, and even the state of virtual machines when the corresponding commands are available. The built-in command list maps a known action name to a specific program and arguments. That is very different from passing an arbitrary string to `/bin/sh`.
@@ -39,6 +44,11 @@ LeanMCP
 The server therefore doesn't have to guess what "check the machine" means. It exposes named operations whose implementations can be reviewed. That's a useful boundary: the assistant chooses from the available capabilities, but the server remains responsible for deciding what it accepts and how it runs it.
 
 ## The first prototype was in Python
+
+![LeanMCP historical RSS observations: Python plus uv approached 97 MiB and native C++ was observed at 9.3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*These readings were not controlled or collected as a like-for-like benchmark.*
+
 
 The story began with a Python version built on FastMCP and Uvicorn. It let me quickly put together HTTP transport, MCP handling, and practical diagnostic tools. The reference repository remained a separate prototype, with no useful public Git history, so the details of this first stage come from its code and README, not a commit timeline.
 

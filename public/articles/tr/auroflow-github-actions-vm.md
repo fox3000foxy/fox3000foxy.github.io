@@ -35,6 +35,11 @@ Motorun gelişiminden birkaç iz: [ilk workflow](https://github.com/fox3000foxy/
 
 ## Bir workflow içinde sanal makine
 
+![AuroFlow mimarisi: geçici runner Windows VM başlatır, RDP erişimi sunar ve QCOW2 değişikliklerini geri yüklemek üzere kaydeder.](assets/editorial/auroflow-architecture.svg)
+
+*Workflow, uzaktan erişim ve kalıcılık VM yaşam döngüsünü oluşturur.*
+
+
 Fikir, QEMU ve KVM donanım hızlandırmasını kullanarak gerçek bir Windows 10 IoT Enterprise LTSC 2021 sanal makinesini Linux runner üzerinde başlatmak. Bu, tarayıcıda çalışan bir masaüstü simülasyonu değil: Windows gerçekten bir sanal makinede çalışıyor.
 
 Projenin motoru olan [auroflow-engine](https://github.com/fox3000foxy/auroflow-engine), ortamı hazırlıyor, disk imajını alıyor ve QEMU'yu başlatıyor. Referans imajında VirtIO sürücüleri önceden kurulu. Sıkıştırılmış hâliyle 4,82 GiB yer kaplıyor.
@@ -60,6 +65,11 @@ QCOW2, değiştirilemez bir temel imaja başvuran fark diski oluşturmayı sağl
 Bir sonraki başlatmada Windows açılmadan önce katman zinciri geri yükleniyor. Ayrıca katmanları birleştirme işlemi de var: belgelenmiş bir testte toplam 1090,3 MiB olan üç katman 998,1 MiB'ye düşürüldü. Bu, %8,5'lik bir azalma demek. Geri yükleme ve başlatma da doğrulandı.
 
 ## Önbellek gerçekten işe yarıyor mu?
+
+![AuroFlow imaj hazırlama geçmiş ölçümleri: önbelleksiz 52,79 sn; geri yükleme dahil 42,46 sn.](assets/editorial/auroflow-benchmark.svg)
+
+*Toplam yaklaşık 39 sn geri yükleme ve 3,46 sn hazırlık içerir; Windows’un tam açılış süresi değildir.*
+
 
 Motorun ilk kıyaslama sonuçlarında, önbellek olmadan imajı hazırlamak 52,79 saniye sürüyor. Önbellekle hazırlık süresi 3,46 saniyeye düşüyor. Kulağa inanılmaz geliyor, ancak önbelleği geri yüklemenin de yaklaşık 39 saniye sürdüğünü hesaba katmak gerekiyor.
 

@@ -24,6 +24,11 @@ Pourquoi RSS ? Parce qu'un lecteur de podcasts sait déjà récupérer un catalo
 
 ## Un catalogue qui n'est qu'un fichier XML
 
+![Sharding RSS musical : un manifeste génère des flux de catalogue qui référencent des partitions audio statiques récupérées par le lecteur.](assets/editorial/music-rss-sharding.svg)
+
+*Le catalogue est généré avant la lecture ; flux et fichiers audio sont statiques.*
+
+
 Un flux RSS de podcast contient des entrées avec un titre, des métadonnées et un élément `enclosure` qui référence un fichier audio. Le lecteur récupère le XML, puis demande le fichier à l'adresse indiquée.
 
 Le catalogue et le stockage peuvent donc être complètement séparés. Le serveur qui fournit le flux n'a même pas besoin de posséder les fichiers audio.

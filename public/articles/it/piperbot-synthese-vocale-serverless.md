@@ -105,6 +105,11 @@ Le risposte di `/models` e `/dataset` possono essere paginate con pulsanti. Lo s
 
 ## Il collegamento con un altro esperimento serverless
 
+![Percorsi PiperBot: inferenza Piper nativa in coda oppure interazioni Discord tramite Worker e API WASM.](assets/editorial/piperbot-architecture.svg)
+
+*I percorsi hanno compromessi diversi per runtime, distribuzione e cache.*
+
+
 Questa architettura mi ricorda [Konosuba RPG](/blog/konosuba-rpg), di cui ho parlato in un altro articolo. In entrambi i casi, Discord può inviare interazioni HTTP firmate a un endpoint e l'applicazione evita di dipendere da un processo che mantenga una connessione Gateway permanente. I due progetti mostrano come gestire le interazioni senza uno stato applicativo durevole per ogni clic.
 
 Il confronto si ferma dove cambiano le esigenze. Konosuba RPG ricalcola lo stato di un combattimento e genera un'immagine; PiperBot richiede un'inferenza audio a un altro servizio e restituisce un file. Non sostengo che Konosuba RPG usi PiperBot o questa pipeline TTS. È un'analogia architetturale sulle interazioni HTTP, non una dipendenza tecnica tra i due progetti.

@@ -17,6 +17,11 @@ Tôi cứ nghĩ phần khó nhất sẽ là tìm lại các mô hình. Hoá ra �
 
 ## Cuốn catalogue mà ta suýt bỏ lỡ
 
+![Bộ lọc Flamingo: Vencord gửi khối microphone tới engine native để xử lý DSP hoặc backend MeanVC2 riêng.](assets/editorial/flamingo-architecture.svg)
+
+*Đường MeanVC2 không khôi phục pipeline neural lịch sử của Discord.*
+
+
 Ban đầu, chúng tôi đi tìm những tập tin ONNX mà mình biết là tồn tại, nhưng không có đúng URL cũng như một bản kê khai dùng được. Rồi chúng tôi tìm thấy một tin nhắn cũ chứa thông tin của một catalogue tháng 3 năm 2025. Chính cái đó đã mở khoá cả cuộc tìm kiếm.
 
 Trong đó có các liên kết giữa giọng nói và mô hình, cùng những tham chiếu tới các tập tin Discord từng phân phối. Và bất ngờ: **vài URL vẫn còn hoạt động**.

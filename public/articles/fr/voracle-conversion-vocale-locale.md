@@ -21,6 +21,11 @@ Cette différence compte. Réutiliser des idées, des méthodes de test ou une e
 
 ## L'objectif : garder le traitement sur l'appareil
 
+![Pipeline vocal local de Voracle : les blocs du microphone passent par le prétraitement, MeanVC2, Vocos et le tampon de sortie.](assets/editorial/voracle-architecture.svg)
+
+*Android et Chromium partagent les grandes étapes, mais ont des chemins audio propres.*
+
+
 La promesse centrale de Voracle est que l'inférence audio se déroule localement. Le microphone alimente le moteur installé sur l'appareil ; les échantillons transformés repartent vers le monitoring ou vers le point d'entrée audio prévu par la plateforme.
 
 Cela évite d'envoyer chaque bloc de voix à un serveur distant pour effectuer la conversion. C'est intéressant pour la latence, pour l'expérimentation hors ligne sur Android et pour limiter le transfert de l'audio. Cela ne signifie pas qu'aucun téléchargement n'a lieu : dans l'extension Chromium, les modèles sont téléchargés au premier usage et conservés dans le cache vérifié du navigateur.

@@ -1237,4 +1237,3 @@ Ho provato a collegare ogni affermazione a una fonte primaria: avvisi CVE, doc u
 - **Architettura OpenRISC 1000**: [opencores.org/or1k](https://opencores.org/or1k/)
 - **"Running Python code in a Pyodide sandbox via Deno"**: Simon Willison TIL, contrasto utile con l'approccio Wasm: [til.simonwillison.net](https://til.simonwillison.net/deno/pyodide-sandbox)
 - **"Running self-hosted QuickJS in a browser"**: Simon Willison TIL sulla taglia del bundle quickjs-emscripten: [til.simonwillison.net/npm/self-hosted-quickjs](https://til.simonwillison.net/npm/self-hosted-quickjs)
-

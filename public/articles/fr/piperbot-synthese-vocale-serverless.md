@@ -105,6 +105,11 @@ C'est une idée amusante, mais il faut la présenter avec précision. Ce n'est p
 
 ## Le lien avec une autre expérience serverless
 
+![PiperBot, chemins persistant et serverless : inférence Piper native en file d’attente ou interactions Discord via Worker et API WASM.](assets/editorial/piperbot-architecture.svg)
+
+*Ces chemins ont des compromis différents pour l’exécution, le déploiement et le cache.*
+
+
 Cette architecture me rappelle [Konosuba RPG](/blog/konosuba-rpg), que j'ai décrit dans un autre article. Dans les deux cas, Discord peut envoyer des interactions HTTP signées à un endpoint, et l'application évite de dépendre d'un processus qui maintient une connexion Gateway en permanence. Les deux projets illustrent comment construire des interactions sans état applicatif durable pour chaque clic.
 
 La comparaison s'arrête là où les besoins diffèrent. Konosuba RPG recalcule un état de combat et rend une image ; PiperBot demande une inférence audio à un autre service et renvoie un fichier. Je ne prétends pas que Konosuba RPG utilise PiperBot ou ce pipeline TTS. C'est une analogie d'architecture autour des interactions HTTP, pas une dépendance technique entre les deux projets.

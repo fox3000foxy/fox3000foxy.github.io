@@ -105,6 +105,11 @@ Cloudflare Worker
 
 ## 또 다른 서버리스 실험과의 연결점
 
+![PiperBot 경로: 대기열이 있는 네이티브 Piper 추론 또는 Worker와 WASM 합성 API를 통한 Discord 상호작용.](assets/editorial/piperbot-architecture.svg)
+
+*런타임, 배포, 캐시 측면에서 서로 다른 절충점이 있습니다.*
+
+
 이 아키텍처는 다른 글에서 소개한 [Konosuba RPG](/blog/konosuba-rpg)를 떠올리게 합니다. 두 프로젝트 모두 Discord가 서명된 HTTP 상호작용을 엔드포인트로 보내며, 애플리케이션은 Gateway 연결을 계속 유지하는 프로세스에 의존하지 않습니다. 두 사례는 클릭마다 영속적인 애플리케이션 상태를 유지하지 않고 상호작용을 구현하는 방법을 보여 줍니다.
 
 다만 필요한 기능이 달라지는 지점부터 비교는 끝납니다. Konosuba RPG는 전투 상태를 다시 계산하고 이미지를 렌더링합니다. PiperBot은 다른 서비스에 오디오 추론을 요청하고 파일을 돌려받습니다. Konosuba RPG가 PiperBot이나 이 TTS 파이프라인을 사용한다고 말하는 것은 아닙니다. 두 프로젝트 사이에 기술적 의존성이 있는 것이 아니라 HTTP 상호작용 아키텍처를 비유한 것입니다.

@@ -17,6 +17,11 @@ tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "
 
 ## वो कैटलॉग जिसे हम लगभग चूक ही गए थे
 
+![Flamingo फ़िल्टर: Vencord माइक्रोफ़ोन ब्लॉक को DSP या अलग MeanVC2 backend के लिए native engine में भेजता है।](assets/editorial/flamingo-architecture.svg)
+
+*MeanVC2 मार्ग Discord की ऐतिहासिक neural pipeline की बहाली नहीं है।*
+
+
 शुरुआत में हम उन ONNX files को ढूँढ रहे थे जिनके होने का हमें पता था, पर न सही URLs थे और न कोई काम आने वाला inventory। फिर हमें एक पुराना message मिला जिसमें मार्च 2025 के कैटलॉग की जानकारी थी। असल में यही वो चीज़ थी जिसने पूरी खोज को खोल दिया।
 
 वहाँ आवाज़ों और मॉडल्स के associations थे, Discord द्वारा distribute की गई files के references के साथ। और सरप्राइज़: **कुछ URLs आज भी काम कर रहे थे**।

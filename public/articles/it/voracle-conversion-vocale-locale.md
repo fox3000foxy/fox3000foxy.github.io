@@ -21,6 +21,11 @@ Questa differenza è importante. Riutilizzare idee, metodi di test o l'esperienz
 
 ## L'obiettivo: mantenere l'elaborazione sul dispositivo
 
+![Pipeline audio locale Voracle: i blocchi del microfono passano per pre-elaborazione, MeanVC2, Vocos e buffer di uscita.](assets/editorial/voracle-architecture.svg)
+
+*Android e Chromium condividono le fasi generali ma usano percorsi audio specifici.*
+
+
 La promessa centrale di Voracle è che l'inferenza audio avviene in locale. Il microfono alimenta il motore installato sul dispositivo; i campioni trasformati vengono poi inviati al monitoraggio o al punto di ingresso audio previsto dalla piattaforma.
 
 In questo modo, non è necessario inviare ogni blocco audio a un server remoto per convertirlo. È interessante per la latenza, per sperimentare offline su Android e per limitare il trasferimento dell'audio. Non significa che non avvenga alcun download: nell'estensione Chromium, i modelli vengono scaricati al primo utilizzo e conservati nella cache verificata del browser.

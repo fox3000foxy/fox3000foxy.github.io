@@ -20,6 +20,11 @@ Proyek ini masih eksperimental. Saya lebih suka mengatakannya sejak awal, karena
 
 ## Memberi alat, tetapi alat apa?
 
+![Arsitektur LeanMCP: permintaan MCP terautentikasi memilih tindakan eksplisit dengan perintah tetap dan worker terbatas.](assets/editorial/leanmcp-architecture.svg)
+
+*Batas worker membatasi sumber daya, tetapi bukan sandbox.*
+
+
 Kata "agentik" bisa memberi kesan bahwa AI tiba-tiba mendapat akses umum ke komputer. Padahal belum tentu demikian. Server MCP dapat mengumumkan daftar fungsi yang eksplisit, masing-masing dengan parameter dan cakupan yang sudah ditentukan. Klien kemudian dapat meminta salah satunya untuk dijalankan.
 
 Untuk LeanMCP, titik awalnya adalah diagnostik mesin Linux. Informasi yang dapat ditampilkan antara lain ruang disk, memori, kernel, proses, layanan tertentu, serta keadaan mesin virtual jika perintah terkait tersedia. Daftar perintah bawaan mengubah nama aksi yang dikenal menjadi program dan argumen tertentu. Model ini sangat berbeda dari meneruskan string sembarang ke `/bin/sh`.
@@ -39,6 +44,11 @@ LeanMCP
 Jadi, server tidak menebak arti "periksa mesin". Server menyediakan operasi bernama yang implementasinya dapat ditinjau. Ini batas yang berguna: asisten memilih dari kemampuan yang tersedia, tetapi server tetap bertanggung jawab menentukan apa yang diterima dan bagaimana menjalankannya.
 
 ## Prototipe pertamanya dibuat dengan Python
+
+![Pengamatan RSS historis LeanMCP: Python dengan uv mendekati 97 MiB dan C++ native diamati pada 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Ini bukan pengukuran terkontrol atau perbandingan setara.*
+
 
 Kisahnya dimulai dari versi Python yang menggunakan FastMCP dan Uvicorn. Versi ini memungkinkan saya merangkai transport HTTP, pengelolaan MCP, dan alat diagnostik nyata dengan cepat. Repositori acuan tetap menjadi prototipe terpisah tanpa riwayat Git publik yang bisa digunakan, jadi rincian tahap pertama ini berasal dari kode dan README-nya, bukan kronologi commit.
 

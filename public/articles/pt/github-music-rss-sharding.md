@@ -24,6 +24,11 @@ Por que RSS? Porque um player de podcasts já sabe buscar um catálogo, exibir m
 
 ## Um catálogo que é apenas um arquivo XML
 
+![Fragmentação RSS de música: um manifesto gera feeds de catálogo que referenciam fragmentos de áudio estáticos.](assets/editorial/music-rss-sharding.svg)
+
+*O catálogo é gerado antes da reprodução; feeds e áudio são arquivos estáticos.*
+
+
 Um feed RSS de podcast contém itens com título, metadados e um elemento `enclosure` que aponta para um arquivo de áudio. O player busca o XML e, em seguida, solicita o arquivo no endereço indicado.
 
 Assim, o catálogo e o armazenamento podem ser completamente separados. O servidor que fornece o feed nem sequer precisa ter os arquivos de áudio.

@@ -17,6 +17,11 @@ Saya mengira bagian tersulit adalah menemukan modelnya. Ternyata, itu baru saja 
 
 ## Katalog yang hampir terlewat
 
+![Filter Flamingo: Vencord mengirim blok mikrofon ke mesin native untuk DSP atau backend MeanVC2 terpisah.](assets/editorial/flamingo-architecture.svg)
+
+*Jalur MeanVC2 bukan pemulihan pipeline neural historis Discord.*
+
+
 Awalnya, kami mencari berkas ONNX yang keberadaannya sudah kami ketahui, tetapi kami tidak punya URL yang benar maupun inventaris yang bisa dipakai. Lalu kami menemukan kembali pesan lama yang berisi informasi katalog bulan Maret 2025. Barang itu benar-benar yang membuka jalannya pencarian.
 
 Di dalamnya ada pemetaan antara suara-suara dan model-model, dengan referensi ke berkas yang didistribusikan Discord. Dan kejutannya: **beberapa URL masih berfungsi**.

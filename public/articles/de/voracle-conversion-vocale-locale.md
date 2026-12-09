@@ -21,6 +21,11 @@ Dieser Unterschied ist wichtig. Ideen, Testmethoden oder Erfahrungen aus einem P
 
 ## Das Ziel: Die Verarbeitung auf dem Gerät belassen
 
+![Lokale Voracle-Audio-Pipeline: Mikrofonblöcke laufen durch Vorverarbeitung, MeanVC2, Vocos und den Ausgabepuffer.](assets/editorial/voracle-architecture.svg)
+
+*Android und Chromium teilen die groben Schritte, verwenden aber plattformspezifische Audiopfade.*
+
+
 Das zentrale Versprechen von Voracle ist die lokale Verarbeitung der Audioinferenz. Das Mikrofon speist die auf dem Gerät installierte Engine. Die umgewandelten Samples werden anschließend an die lokale Wiedergabe oder an den von der Plattform vorgesehenen Audioausgang weitergegeben.
 
 Dadurch muss nicht jeder Sprachabschnitt zur Umwandlung an einen entfernten Server gesendet werden. Das ist interessant für die Latenz, für Offline-Experimente auf Android und zur Begrenzung der Audioübertragung. Es bedeutet nicht, dass überhaupt nichts heruntergeladen wird: Bei der Chromium-Erweiterung werden die Modelle bei der ersten Verwendung heruntergeladen und im verifizierten Cache des Browsers gespeichert.

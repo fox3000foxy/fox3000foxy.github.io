@@ -17,6 +17,11 @@ En zor işin modelleri bulmak olacağını sanıyordum. Aslında o daha sadece b
 
 ## Neredeyse gözden kaçırdığımız katalog
 
+![Flamingo filtreleri: Vencord mikrofon bloklarını DSP veya ayrı MeanVC2 için yerel motora iletir.](assets/editorial/flamingo-architecture.svg)
+
+*MeanVC2 yolu Discord’un tarihsel sinir ağı hattının geri yüklemesi değildir.*
+
+
 Başlangıçta var olduklarını bildiğimiz ONNX dosyalarını arıyorduk ama doğru URL'ler de kullanılabilir bir envanter de elimizde yoktu. Sonra Mart 2025 tarihli bir kataloğun bilgilerini içeren eski bir mesaja rastladık. Aramayı gerçekten açan şey buydu.
 
 Elimizde sesler ile modeller arasındaki eşleşmeler ve Discord'un dağıttığı dosyalara referanslar vardı. Ve sürpriz: **bazı URL'ler hâlâ çalışıyordu**.

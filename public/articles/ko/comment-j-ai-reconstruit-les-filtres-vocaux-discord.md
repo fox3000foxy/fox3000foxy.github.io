@@ -17,6 +17,11 @@ tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "
 
 ## 거의 놓칠 뻔했던 카탈로그
 
+![Flamingo 음성 필터: Vencord가 마이크 블록을 네이티브 엔진으로 보내 DSP 또는 별도 MeanVC2로 처리합니다.](assets/editorial/flamingo-architecture.svg)
+
+*MeanVC2 경로는 Discord의 과거 신경망 파이프라인 복원이 아닙니다.*
+
+
 처음에는 존재를 알고 있던 ONNX 파일을 찾고 있었지만, 정확한 URL도, 쓸 만한 목록도 없었어요. 그러다 2025년 3월 카탈로그 정보를 담은 오래된 메시지를 다시 찾았어요. 검색의 흐름을 바꿔 준 건 바로 그거였어요.
 
 거기에는 음성과 모델 사이의 연결 관계가 있었고, Discord가 배포하던 파일을 가리키는 참조도 있었어요. 그리고 깜짝 놀랄 일이 생겼어요: **몇몇 URL이 아직도 살아 있었어요**.

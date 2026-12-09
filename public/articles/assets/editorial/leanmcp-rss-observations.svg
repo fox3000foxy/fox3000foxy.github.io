@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="title desc">
+  <title id="title">Historical LeanMCP RSS observations</title>
+  <desc id="desc">Two historical, uncontrolled observations are shown on a common zero-to-100 MiB scale: Python and uv together approached 97 MiB RSS, while the native C++ implementation was observed at 9.3 MiB RSS. This was not a controlled benchmark; environments and measurement conditions may differ.</desc>
+  <style>
+    text{font:600 16px system-ui,sans-serif;fill:#172033}.note{font:14px system-ui,sans-serif;fill:#334155}.axis{stroke:#64748b;stroke-width:2}.grid{stroke:#cbd5e1;stroke-width:1}.python{fill:#2563eb}.native{fill:#7c3aed}
+    @media(prefers-color-scheme:dark){text{fill:#f8fafc}.note{fill:#e2e8f0}.axis{stroke:#cbd5e1}.grid{stroke:#475569}.python{fill:#60a5fa}.native{fill:#a78bfa}}
+  </style>
+  <rect x="8" y="8" width="804" height="354" rx="20" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="30" y="42" font-size="21">Historical RSS observations (MiB)</text>
+  <line x1="225" y1="77" x2="225" y2="250" class="axis"/><line x1="225" y1="250" x2="750" y2="250" class="axis"/>
+  <g class="note"><text x="220" y="275">0</text><text x="320" y="275">20</text><text x="420" y="275">40</text><text x="520" y="275">60</text><text x="620" y="275">80</text><text x="720" y="275">100</text></g>
+  <g class="grid"><path d="M325 77v173M425 77v173M525 77v173M625 77v173M725 77v173"/></g>
+  <text x="28" y="132">Python + uv</text><rect x="225" y="103" width="485" height="42" rx="8" class="python"/><text x="720" y="132">≈97</text>
+  <text x="28" y="207">Native C++</text><rect x="225" y="178" width="47" height="42" rx="8" class="native"/><text x="282" y="207">9.3</text>
+  <text x="30" y="315" class="note">Historical readings only — not a controlled or like-for-like benchmark.</text>
+  <text x="30" y="338" class="note">Different processes, versions, sessions, and measurement timing may affect RSS.</text>
+</svg>

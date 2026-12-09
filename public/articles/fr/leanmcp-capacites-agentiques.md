@@ -20,6 +20,11 @@ Le projet est encore expérimental. Je préfère le dire d'entrée de jeu, parce
 
 ## Donner des outils, mais lesquels ?
 
+![Architecture LeanMCP : les requêtes MCP authentifiées choisissent des actions de diagnostic explicites, exécutées avec des commandes fixes et des workers limités.](assets/editorial/leanmcp-architecture.svg)
+
+*Les limites des workers bornent les ressources, sans créer de bac à sable.*
+
+
 Le mot « agentique » peut donner l'impression qu'une IA reçoit soudainement un accès général à l'ordinateur. Ce n'est pas nécessairement le cas. Un serveur MCP peut annoncer une liste explicite de fonctions, chacune avec des paramètres et une portée définis. Le client peut ensuite demander à l'une d'elles de s'exécuter.
 
 Pour LeanMCP, le point de départ est le diagnostic d'une machine Linux. On peut exposer des informations telles que l'espace disque, la mémoire, le noyau, les processus, certains services, ou encore l'état de machines virtuelles quand les commandes correspondantes sont disponibles. La liste de commandes intégrée transforme un nom d'action connu en un programme et des arguments déterminés. Ce modèle est très différent d'une chaîne arbitraire passée à `/bin/sh`.
@@ -39,6 +44,11 @@ LeanMCP
 Le serveur ne devine donc pas ce que « vérifier la machine » veut dire. Il expose des opérations nommées, dont l'implémentation peut être relue. C'est une frontière utile : l'assistant choisit parmi les capacités proposées, mais le serveur garde la responsabilité de décider ce qu'il accepte et comment il l'exécute.
 
 ## Le premier prototype était en Python
+
+![Observations historiques du RSS LeanMCP : Python avec uv approchait 97 Mio et le C++ natif a été observé à 9,3 Mio.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Ces mesures ne sont pas contrôlées ni comparables à conditions égales.*
+
 
 L'histoire commence avec une version Python fondée sur FastMCP et Uvicorn. Elle m'a permis d'assembler rapidement le transport HTTP, la gestion MCP et des outils de diagnostic concrets. Le dépôt de référence est resté un prototype distinct, sans historique Git public exploitable ; les détails de cette première étape viennent donc de son code et de son README, pas d'une chronologie de commits.
 

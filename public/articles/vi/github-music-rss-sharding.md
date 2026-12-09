@@ -24,6 +24,11 @@ Vì sao lại dùng RSS? Vì trình phát podcast vốn đã biết cách lấy 
 
 ## Danh mục chỉ là một tệp XML
 
+![Chia shard RSS nhạc: manifest tạo feed danh mục tham chiếu tới các shard âm thanh tĩnh.](assets/editorial/music-rss-sharding.svg)
+
+*Danh mục tạo trước khi phát; feed và âm thanh là tệp tĩnh.*
+
+
 Một nguồn cấp RSS podcast chứa các mục gồm tiêu đề, siêu dữ liệu và phần tử `enclosure` trỏ đến một tệp âm thanh. Trình phát lấy XML, rồi yêu cầu tệp từ địa chỉ được chỉ định.
 
 Do đó, danh mục và nơi lưu trữ có thể hoàn toàn tách biệt. Máy chủ cung cấp nguồn cấp thậm chí không cần chứa các tệp âm thanh.

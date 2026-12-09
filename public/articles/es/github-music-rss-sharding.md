@@ -24,6 +24,11 @@ Imagina una colección de grabaciones que tienes derecho a distribuir, accesible
 
 ## Un catálogo que no es más que un archivo XML
 
+![Fragmentación RSS musical: un manifiesto genera feeds de catálogo que hacen referencia a fragmentos de audio estáticos.](assets/editorial/music-rss-sharding.svg)
+
+*El catálogo se genera antes de la reproducción; feeds y audio son archivos estáticos.*
+
+
 Un feed RSS de podcast contiene entradas con un título, metadatos y un elemento `enclosure` que apunta a un archivo de audio. El reproductor obtiene el XML y luego solicita el archivo en la dirección indicada.
 
 Por tanto, el catálogo y el almacenamiento pueden estar completamente separados. El servidor que ofrece el feed ni siquiera necesita tener los archivos de audio.

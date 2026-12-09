@@ -35,6 +35,11 @@ Beberapa jejak perkembangan engine: [workflow pertama](https://github.com/fox300
 
 ## Mesin virtual di dalam workflow
 
+![Arsitektur AuroFlow: runner sementara menjalankan VM Windows, menyediakan RDP, lalu menyimpan perubahan QCOW2 dan status untuk dipulihkan.](assets/editorial/auroflow-architecture.svg)
+
+*Workflow, akses jarak jauh, dan persistensi membentuk siklus hidup VM.*
+
+
 Idenya adalah menjalankan mesin virtual Windows 10 IoT Enterprise LTSC 2021 sungguhan di runner Linux menggunakan QEMU dan akselerasi perangkat keras KVM. Ini bukan simulasi desktop di browser. Windows benar-benar berjalan di dalam mesin virtual.
 
 Engine proyek, [auroflow-engine](https://github.com/fox3000foxy/auroflow-engine), menyiapkan lingkungan, mengambil image disk, lalu menjalankan QEMU. Driver VirtIO sudah terpasang di image acuan. Ukurannya 4,82 GiB setelah dikompresi.
@@ -60,6 +65,11 @@ QCOW2 memungkinkan pembuatan disk diferensial yang merujuk ke image dasar yang t
 Saat dinyalakan kembali, engine memulihkan rangkaian lapisan sebelum menjalankan Windows. Ada juga operasi konsolidasi: dalam sebuah pengujian yang terdokumentasi, tiga lapisan dengan total 1090,3 MiB diperkecil menjadi 998,1 MiB, atau berkurang 8,5 persen, dengan pemulihan dan proses boot yang turut diverifikasi.
 
 ## Apakah cache benar-benar sepadan?
+
+![Pengukuran historis persiapan image AuroFlow: 52,79 dtk tanpa cache, 42,46 dtk termasuk pemulihan cache.](assets/editorial/auroflow-benchmark.svg)
+
+*Total mencakup sekitar 39 dtk pemulihan dan 3,46 dtk persiapan; bukan waktu boot Windows penuh.*
+
 
 Benchmark awal engine mencatat waktu 52,79 detik untuk menyiapkan image tanpa cache. Dengan cache, proses persiapannya sendiri turun menjadi 3,46 detik. Angkanya tampak luar biasa, tetapi kita juga perlu menghitung sekitar 39 detik untuk memulihkan cache.
 

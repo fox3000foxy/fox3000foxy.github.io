@@ -788,4 +788,3 @@ Ciò che Laupok ha fatto, è prendere un algoritmo accademico (NEAT, 2002), risc
 È un esempio magnifico della potenza degli algoritmi genetici. La ricetta sta in tre ingredienti: la selezione naturale, un po' di Lua, e tanta pazienza. Niente deep learning, niente GPU, niente dati di allenamento enormi.
 
 Il codice è commentato, condiviso, e Laupok ha fatto due video esplicativi: uno per i grandi concetti, uno per il codice. Se il tema ti interessa, tuffati dentro. È più accessibile di quanto sembri.
-

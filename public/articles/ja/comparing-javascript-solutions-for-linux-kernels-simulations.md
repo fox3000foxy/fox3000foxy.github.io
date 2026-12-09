@@ -1218,4 +1218,3 @@ Fortuneは設計でかなり考えた。狙った用途、ハニーポット、�
 - **OpenRISC 1000建築**。[opencores.org/or1k](https://opencores.org/or1k/)
 - **"Running Python code in a Pyodide sandbox via Deno"**。Simon Willison TIL、Wasm手法との有用対比：[til.simonwillison.net](https://til.simonwillison.net/deno/pyodide-sandbox)
 - **"Running self-hosted QuickJS in a browser"**。Simon Willison TIL、quickjs-emscripten bundle サイズについて：[til.simonwillison.net/npm/self-hosted-quickjs](https://til.simonwillison.net/npm/self-hosted-quickjs)
-

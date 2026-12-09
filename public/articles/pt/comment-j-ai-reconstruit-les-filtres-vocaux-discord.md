@@ -17,6 +17,11 @@ Eu achava que a parte mais difícil seria encontrar os modelos. Na verdade, isso
 
 ## O catálogo que quase deixamos escapar
 
+![Filtros Flamingo: Vencord encaminha blocos do microfone para DSP nativo ou para o backend MeanVC2 separado.](assets/editorial/flamingo-architecture.svg)
+
+*O caminho MeanVC2 não restaura o pipeline neural histórico do Discord.*
+
+
 No início, procurávamos arquivos ONNX cuja existência a gente já conhecia, mas sem ter as URLs certas nem um inventário aproveitável. Aí encontramos uma mensagem antiga com as informações de um catálogo de março de 2025. Foi realmente isso que destravou a pesquisa.
 
 Estavam lá as associações entre as vozes e os modelos, com referências aos arquivos distribuídos pelo Discord. E a surpresa: **algumas URLs ainda funcionavam**.

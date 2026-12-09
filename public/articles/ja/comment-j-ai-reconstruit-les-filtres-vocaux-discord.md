@@ -17,6 +17,11 @@ tags: ["discord", "flamingo", "reverse-engineering", "cpp", "onnx", "vencord", "
 
 ## あと少しで見逃すところだったカタログ
 
+![Flamingoの音声処理：Vencordがマイク音声をネイティブエンジンへ渡し、DSP効果または独立したMeanVC2で処理します。](assets/editorial/flamingo-architecture.svg)
+
+*MeanVC2経路はDiscordの過去のニューラル処理系を復元したものではありません。*
+
+
 最初は、存在は知っていたONNXファイルを探していましたが、正しいURLも使える在庫一覧もありませんでした。そこで、2025年3月のカタログの情報が書かれた古いメッセージを見つけました。これこそが調査の糸口になったのは間違いありません。
 
 そこには声とモデルの対応関係、そしてDiscordが配布していたファイルへの参照が記録されていました。そして驚いたことに、**まだ生きているURLがありました**。

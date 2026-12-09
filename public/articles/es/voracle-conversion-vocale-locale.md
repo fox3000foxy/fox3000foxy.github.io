@@ -21,6 +21,11 @@ Esta diferencia importa. Reutilizar ideas, métodos de prueba o experiencia adqu
 
 ## El objetivo: mantener el procesamiento en el dispositivo
 
+![Canalización local de Voracle: los bloques del micrófono pasan por preprocesamiento, conversión MeanVC2, reconstrucción Vocos y búfer.](assets/editorial/voracle-architecture.svg)
+
+*Android y Chromium comparten las etapas generales, pero tienen rutas de audio propias.*
+
+
 La promesa central de Voracle es que la inferencia de audio se ejecuta localmente. El micrófono alimenta el motor instalado en el dispositivo; las muestras transformadas se envían después al monitorizado o al punto de entrada de audio previsto por la plataforma.
 
 Esto evita enviar cada bloque de voz a un servidor remoto para convertirlo. Es interesante por la latencia, para experimentar sin conexión en Android y para limitar la transferencia de audio. No significa que nunca haya descargas: en la extensión de Chromium, los modelos se descargan la primera vez que se usan y se conservan en la caché verificada del navegador.

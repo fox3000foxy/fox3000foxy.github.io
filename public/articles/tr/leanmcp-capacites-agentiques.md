@@ -20,6 +20,11 @@ Proje hâlâ deneysel. Bunu en başta belirtmeyi tercih ediyorum; çünkü ilgi 
 
 ## Araç verelim, peki hangilerini?
 
+![LeanMCP mimarisi: kimliği doğrulanmış MCP istekleri açık tanılama işlemlerini sabit komutlarla ve sınırlı worker’larla çalıştırır.](assets/editorial/leanmcp-architecture.svg)
+
+*Worker sınırları kaynakları kısıtlar ancak sandbox oluşturmaz.*
+
+
 « Ajanik » sözcüğü, bir yapay zekânın bilgisayara birdenbire genel erişim kazandığı izlenimini verebilir. Bunun böyle olması şart değil. Bir MCP sunucusu, her birinin tanımlı parametreleri ve kapsamı bulunan açık bir işlev listesi sunabilir. İstemci de bu işlevlerden birinin çalıştırılmasını isteyebilir.
 
 LeanMCP'nin başlangıç noktası bir Linux makinesinin tanılanması. Disk alanı, bellek, çekirdek, süreçler, belirli servisler veya ilgili komutlar mevcut olduğunda sanal makinelerin durumu gibi bilgileri sunabiliyor. Yerleşik komut listesi, bilinen bir eylem adını belirli bir programa ve argümanlara dönüştürüyor. Bu model, rastgele bir metin dizisini `/bin/sh`'e iletmekten çok farklı.
@@ -39,6 +44,11 @@ LeanMCP
 Dolayısıyla sunucu, « makineyi kontrol et » ifadesinin ne anlama geldiğini tahmin etmiyor. Uygulaması incelenebilecek, adlandırılmış işlemler sunuyor. Bu yararlı bir sınır: asistan, sunulan yetenekler arasından seçim yapıyor; ancak neyi kabul edip nasıl çalıştıracağına sunucu karar veriyor.
 
 ## İlk prototip Python ile yazılmıştı
+
+![LeanMCP geçmiş RSS gözlemleri: Python ve uv yaklaşık 97 MiB, yerel C++ 9,3 MiB idi.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Bunlar kontrollü ölçüm veya eşit koşullarda karşılaştırma değildir.*
+
 
 Hikâye, FastMCP ve Uvicorn tabanlı bir Python sürümüyle başlıyor. Bu sürüm HTTP aktarımını, MCP yönetimini ve somut tanılama araçlarını hızla bir araya getirmemi sağladı. Referans deposu, kullanılabilir bir herkese açık Git geçmişi olmayan ayrı bir prototip olarak kaldı. Bu nedenle ilk aşamanın ayrıntıları commit zaman çizelgesinden değil, kodundan ve README dosyasından geliyor.
 

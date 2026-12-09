@@ -105,6 +105,11 @@ Cloudflare Worker
 
 ## もう一つのサーバーレス体験とのつながり
 
+![PiperBotの経路：キュー付きネイティブPiper推論、またはWorkerとWASM合成APIを介したDiscord interaction。](assets/editorial/piperbot-architecture.svg)
+
+*実行環境、デプロイ、キャッシュに異なるトレードオフがあります。*
+
+
 このアーキテクチャは、別の記事で紹介した[Konosuba RPG](/blog/konosuba-rpg)を思い出させます。どちらも、Discordが署名済みHTTPインタラクションをエンドポイントに送信でき、Gateway接続を常時維持するプロセスに依存せずに済みます。両プロジェクトは、クリックごとに永続的なアプリケーション状態を持たないインタラクションの作り方を示しています。
 
 要件が異なるところで、比較は終わります。Konosuba RPGは戦闘状態を再計算して画像を描画します。PiperBotは別サービスに音声推論を依頼し、ファイルを返します。Konosuba RPGがPiperBotやこのTTSパイプラインを使っていると主張しているわけではありません。これはHTTPインタラクションをめぐるアーキテクチャ上の類似であり、二つのプロジェクトに技術的な依存関係があるという話ではありません。

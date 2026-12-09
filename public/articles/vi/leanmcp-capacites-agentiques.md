@@ -20,6 +20,11 @@ Dự án vẫn đang ở giai đoạn thử nghiệm. Tôi muốn nói rõ đi�
 
 ## Cung cấp công cụ, nhưng là những công cụ nào?
 
+![Kiến trúc LeanMCP: yêu cầu MCP đã xác thực chọn thao tác rõ ràng, worker giới hạn chạy lệnh cố định.](assets/editorial/leanmcp-architecture.svg)
+
+*Giới hạn worker kiểm soát tài nguyên nhưng không tạo sandbox.*
+
+
 Từ “tác tử” có thể khiến người ta nghĩ rằng AI đột nhiên được cấp quyền truy cập chung vào máy tính. Không nhất thiết phải như vậy. Một máy chủ MCP có thể công bố một danh sách hàm cụ thể, mỗi hàm có tham số và phạm vi xác định. Sau đó, ứng dụng khách có thể yêu cầu chạy một trong các hàm đó.
 
 Với LeanMCP, điểm khởi đầu là chẩn đoán máy Linux. Ta có thể cung cấp thông tin như dung lượng đĩa, bộ nhớ, kernel, tiến trình, một số dịch vụ, hoặc trạng thái máy ảo khi có sẵn các lệnh tương ứng. Danh sách lệnh tích hợp sẽ ánh xạ một tên hành động đã biết sang một chương trình và các đối số được xác định trước. Mô hình này rất khác với việc chuyển một chuỗi tùy ý cho `/bin/sh`.
@@ -39,6 +44,11 @@ LeanMCP
 Vì vậy, máy chủ không tự đoán “kiểm tra máy” nghĩa là gì. Nó cung cấp các thao tác có tên và có thể xem lại cách triển khai. Đây là một ranh giới hữu ích: trợ lý chọn trong số các năng lực được cung cấp, còn máy chủ chịu trách nhiệm quyết định chấp nhận điều gì và thực thi ra sao.
 
 ## Bản mẫu đầu tiên viết bằng Python
+
+![Quan sát RSS lịch sử LeanMCP: Python cùng uv gần 97 MiB, C++ native được ghi nhận 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*Đây không phải phép đo có kiểm soát hay so sánh cùng điều kiện.*
+
 
 Câu chuyện bắt đầu với một phiên bản Python dựa trên FastMCP và Uvicorn. Phiên bản này giúp tôi nhanh chóng ghép nối giao thức HTTP, khả năng quản lý MCP và các công cụ chẩn đoán thực tế. Kho tham chiếu vẫn là một bản mẫu riêng biệt, không có lịch sử Git công khai để khai thác; vì vậy, thông tin về giai đoạn đầu đến từ mã nguồn và README, chứ không phải dòng thời gian commit.
 

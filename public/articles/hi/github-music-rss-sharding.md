@@ -24,6 +24,11 @@ RSS ही क्यों? क्योंकि podcast player catalog प्�
 
 ## ऐसा catalog जो सिर्फ एक XML फ़ाइल है
 
+![संगीत RSS शार्डिंग: मेनिफेस्ट कैटलॉग फ़ीड बनाता है जो स्थिर ऑडियो शार्ड का संदर्भ देते हैं।](assets/editorial/music-rss-sharding.svg)
+
+*कैटलॉग पहले बनता है; फ़ीड और ऑडियो स्थिर फ़ाइलें हैं।*
+
+
 Podcast का RSS feed ऐसी entries रखता है जिनमें title, metadata और audio फ़ाइल का संदर्भ देने वाला `enclosure` element होता है। Player XML प्राप्त करता है, फिर दिए गए पते से फ़ाइल माँगता है।
 
 इसलिए catalog और storage पूरी तरह अलग रखे जा सकते हैं। Feed देने वाले server के पास audio फ़ाइलें होना भी जरूरी नहीं।

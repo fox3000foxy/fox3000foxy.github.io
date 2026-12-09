@@ -35,6 +35,11 @@ Một vài dấu mốc trong quá trình phát triển bộ máy: [workflow đ�
 
 ## Máy ảo bên trong một workflow
 
+![Kiến trúc AuroFlow: runner tạm thời chạy VM Windows, cung cấp RDP và lưu thay đổi QCOW2 để khôi phục.](assets/editorial/auroflow-architecture.svg)
+
+*Workflow, truy cập từ xa và lưu trạng thái tạo thành vòng đời VM.*
+
+
 Ý tưởng là khởi chạy một máy ảo Windows 10 IoT Enterprise LTSC 2021 thực thụ trên runner Linux bằng QEMU và tăng tốc phần cứng KVM. Đây không phải là mô phỏng desktop trong trình duyệt: Windows thực sự chạy bên trong một máy ảo.
 
 Bộ máy của dự án, [auroflow-engine](https://github.com/fox3000foxy/auroflow-engine), chuẩn bị môi trường, tải ảnh đĩa và khởi chạy QEMU. Các trình điều khiển VirtIO đã được cài sẵn trong ảnh tham chiếu. Sau khi nén, ảnh có dung lượng 4,82 GiB.
@@ -60,6 +65,11 @@ QCOW2 cho phép tạo một đĩa chênh lệch tham chiếu đến ảnh nền 
 Ở lần khởi động tiếp theo, hệ thống khôi phục chuỗi lớp trước khi chạy Windows. Ngoài ra còn có thao tác hợp nhất các lớp: trong một bài kiểm thử được ghi lại, ba lớp có tổng dung lượng 1090,3 MiB được thu gọn còn 998,1 MiB, giảm 8,5%, đồng thời quá trình khôi phục và khởi động cũng được xác minh.
 
 ## Bộ nhớ đệm có thực sự đáng dùng không?
+
+![Số đo lịch sử chuẩn bị image AuroFlow: không cache 52,79 giây; tổng có phục hồi cache 42,46 giây.](assets/editorial/auroflow-benchmark.svg)
+
+*Tổng gồm khoảng 39 giây phục hồi và 3,46 giây chuẩn bị; không phải thời gian khởi động Windows đầy đủ.*
+
 
 Các phép đo benchmark ban đầu của bộ máy cho thấy cần 52,79 giây để chuẩn bị ảnh khi không dùng bộ nhớ đệm. Khi có bộ nhớ đệm, riêng bước chuẩn bị chỉ còn 3,46 giây. Nghe thật ấn tượng, nhưng cũng cần tính thêm khoảng 39 giây để khôi phục bộ nhớ đệm.
 

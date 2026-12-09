@@ -21,6 +21,11 @@ Bu fark önemli. Bir projede edinilen fikirleri, test yöntemlerini veya deneyim
 
 ## Amaç: İşlemeyi aygıtta tutmak
 
+![Voracle yerel ses hattı: mikrofon blokları ön işleme, MeanVC2, Vocos ve çıkış tamponundan geçer.](assets/editorial/voracle-architecture.svg)
+
+*Android ve Chromium genel aşamaları paylaşır ancak platforma özgü ses yolları kullanır.*
+
+
 Voracle'ın temel vaadi, ses çıkarımının yerel olarak gerçekleşmesi. Mikrofon, aygıta yüklenmiş motoru besliyor; dönüştürülen örnekler izleme için veya platformun desteklediği ses giriş noktasına gönderiliyor.
 
 Böylece dönüşüm için her ses bloğunu uzak bir sunucuya göndermek gerekmiyor. Bu, gecikme, Android'de çevrimdışı denemeler ve ses aktarımını sınırlamak açısından ilgi çekici. Ancak hiç indirme olmadığı anlamına gelmiyor: Chromium eklentisinde modeller ilk kullanımda indiriliyor ve tarayıcının doğrulanan önbelleğinde saklanıyor.

@@ -58,6 +58,15 @@ JavaScript の原理はかなり理解してる。だって8歳の頃から Java
 
 NB 2: Honestly I'm starting to have a lot of public and private repos. On the weekend of 11/07 I did a huge cleanup and quite a few of my repos were made public and archived. I have 194 repos -- can you believe it? That's a lot. I have 132 public repos and therefore 62 private repos. I'll probably write a blog post to show you my projects. But I already wrote about the ones I enjoyed the most and found the most interesting.
 
+## ブログで紹介したプロジェクト
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## 仕事の関係
 
 いろんな人のために仕事をしてきたよ！ Discord の社員と友達だし、NTTS、Squiduu、HatsuOtaku、Sciences Trash、Sushi Nihiliste、それにフランスの語り手 Ego とかのクリエイターと知り合い。What a Fail には「こんにちは」って言っただけでブロックされたよ。Belle Delphine や ggu.bbu2（よろしく！）とかも知ってる！
@@ -76,3 +85,14 @@ NB 2: Honestly I'm starting to have a lot of public and private repos. On the we
 ## ソーシャルメディア
 SNS のリンクはこちら：<br><br>
 <a href="https://fox3000foxy.com"><img src="https://cdn.simpleicons.org/googlechrome/7c3aed" width="40" alt="ウェブサイト" /></a> &nbsp;&nbsp;&nbsp; <a href="https://github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/github/ffffff" width="40" alt="GitHub" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.youtube.com/channel/UCUM9i9jQSJiQh6NWY8Kbujg"><img src="https://cdn.simpleicons.org/youtube/ff0000" width="40" alt="YouTube" /></a> &nbsp;&nbsp;&nbsp; <a href="https://discord.com/users/724847846897221642"><img src="https://cdn.simpleicons.org/discord/5865F2" width="40" alt="Discord" /></a> &nbsp;&nbsp;&nbsp; <a href="https://gist.github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/git/ffffff" width="40" alt="Gists" /></a> &nbsp;&nbsp;&nbsp; <a href="https://instagram.com/fox3000foxy"><img src="https://cdn.simpleicons.org/instagram/E4405F" width="40" alt="Instagram" /></a> &nbsp;&nbsp;&nbsp; <a href="https://twitch.tv/fox3000foxy"><img src="https://cdn.simpleicons.org/twitch/9146ff" width="40" alt="Twitch" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.npmjs.com/~fox3000foxy"><img src="https://cdn.simpleicons.org/npm/CB3837" width="40" alt="npm" /></a> &nbsp;&nbsp;&nbsp; <a href="https://reddit.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/reddit/FF4500" width="40" alt="Reddit" /></a> &nbsp;&nbsp;&nbsp; <a href="https://modrinth.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/modrinth/1BD96A" width="40" alt="Modrinth" /></a> &nbsp;&nbsp;&nbsp; <a href="https://huggingface.co/fox3000foxy"><img src="https://cdn.simpleicons.org/huggingface/FFD21E" width="40" alt="Hugging Face" /></a>
+
+## 注目プロジェクト
+
+最近紹介したプロジェクトと、公開コードおよび関連記事へのリンクです。
+
+- **AuroFlow** — [プロジェクト](https://github.com/fox3000foxy/auroflow) · [記事](/blog/auroflow-github-actions-vm)
+- **LeanMCP** — [プロジェクト](https://github.com/fox3000foxy/LeanMCP) · [記事](/blog/leanmcp-capacites-agentiques)
+- **PiperBot** — [プロジェクト](https://github.com/fox3000foxy/piperbot) · [記事](/blog/piperbot-synthese-vocale-serverless)
+- **Voracle** — [プロジェクト](https://github.com/fox3000foxy/Voracle) · [記事](/blog/voracle-conversion-vocale-locale)
+- **Flamingo** — [プロジェクト](https://github.com/fox3000foxy/Flamingo) · [記事](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+- **音楽RSSのシャーディング** — [記事](/blog/github-music-rss-sharding)

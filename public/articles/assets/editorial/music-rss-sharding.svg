@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-labelledby="title desc">
+  <title id="title">Static music catalog and RSS shard architecture</title>
+  <desc id="desc">A tracks.json manifest is used at build time to generate a main RSS feed and partitioned RSS feeds. Each feed points to static audio files in numbered shards. A podcast player reads the catalog and fetches the referenced audio directly.</desc>
+  <style>
+    text{font:600 17px system-ui,sans-serif;fill:#172033}.small{font:14px system-ui,sans-serif;fill:#334155}.box{stroke-width:2}.panel{fill:#f8fafc;stroke:#64748b;stroke-width:2}.blue{fill:#dbeafe;stroke:#2563eb}.violet{fill:#ede9fe;stroke:#6d28d9}.green{fill:#dcfce7;stroke:#15803d}.amber{fill:#fef3c7;stroke:#b45309}.line{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    @media(prefers-color-scheme:dark){text{fill:#f8fafc}.small{fill:#e2e8f0}.panel{fill:#111827;stroke:#cbd5e1}.blue{fill:#172554;stroke:#60a5fa}.violet{fill:#2e1065;stroke:#a78bfa}.green{fill:#052e16;stroke:#4ade80}.amber{fill:#451a03;stroke:#fbbf24}.line{stroke:#cbd5e1}}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#64748b"/></marker></defs>
+  <rect x="10" y="10" width="940" height="330" rx="22" class="panel"/>
+  <rect x="35" y="126" width="175" height="84" rx="14" class="amber box"/><text x="122" y="162" text-anchor="middle">tracks.json</text><text x="122" y="188" text-anchor="middle" class="small">library manifest</text>
+  <rect x="275" y="126" width="190" height="84" rx="14" class="blue box"/><text x="370" y="162" text-anchor="middle">Build workflow</text><text x="370" y="188" text-anchor="middle" class="small">generate feeds</text>
+  <rect x="535" y="45" width="185" height="75" rx="14" class="violet box"/><text x="627" y="78" text-anchor="middle">Main RSS feed</text><text x="627" y="101" text-anchor="middle" class="small">catalog / shard refs</text>
+  <rect x="535" y="225" width="185" height="75" rx="14" class="violet box"/><text x="627" y="258" text-anchor="middle">Shard RSS feeds</text><text x="627" y="281" text-anchor="middle" class="small">groups of 100 tracks*</text>
+  <rect x="785" y="126" width="140" height="84" rx="14" class="green box"/><text x="855" y="162" text-anchor="middle">Static audio</text><text x="855" y="188" text-anchor="middle" class="small">numbered shards</text>
+  <path d="M210 168h65M465 150 535 83M465 186l70 76M720 83l65 62M720 262l65-58" class="line"/>
+  <text x="36" y="322" class="small">*Current partitioning rule; estimated size is about 250 MB per shard and varies with files.</text>
+</svg>

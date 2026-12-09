@@ -20,6 +20,11 @@ El proyecto todavía es experimental. Prefiero decirlo desde el principio, porqu
 
 ## Darle herramientas, pero ¿cuáles?
 
+![Arquitectura de LeanMCP: solicitudes MCP autenticadas eligen acciones de diagnóstico explícitas ejecutadas con comandos fijos y workers limitados.](assets/editorial/leanmcp-architecture.svg)
+
+*Los límites de los workers acotan recursos, pero no crean un sandbox.*
+
+
 La palabra «agéntico» puede dar la impresión de que una IA obtiene de pronto acceso general al ordenador. No tiene por qué ser así. Un servidor MCP puede anunciar una lista explícita de funciones, cada una con parámetros y un alcance definidos. A continuación, el cliente puede pedir que se ejecute una de ellas.
 
 En LeanMCP, el punto de partida es el diagnóstico de una máquina Linux. Se pueden exponer datos como el espacio en disco, la memoria, el kernel, los procesos, ciertos servicios o incluso el estado de máquinas virtuales cuando están disponibles los comandos correspondientes. La lista integrada de comandos transforma un nombre de acción conocido en un programa y unos argumentos determinados. Este modelo es muy distinto de pasar una cadena arbitraria a `/bin/sh`.
@@ -39,6 +44,11 @@ LeanMCP
 Así pues, el servidor no tiene que adivinar qué significa «revisar la máquina». Expone operaciones con nombre cuya implementación se puede revisar. Es un límite útil: el asistente elige entre las capacidades disponibles, pero el servidor conserva la responsabilidad de decidir qué acepta y cómo lo ejecuta.
 
 ## El primer prototipo estaba escrito en Python
+
+![Observaciones históricas de RSS de LeanMCP: Python con uv rondaba 97 MiB y C++ nativo registró 9,3 MiB.](assets/editorial/leanmcp-rss-observations.svg)
+
+*No fue una medición controlada ni una comparación en igualdad de condiciones.*
+
 
 La historia comienza con una versión en Python basada en FastMCP y Uvicorn. Me permitió montar rápidamente el transporte HTTP, la gestión de MCP y herramientas de diagnóstico concretas. El repositorio de referencia siguió siendo un prototipo independiente, sin un historial Git público aprovechable; por tanto, los detalles de esa primera etapa proceden de su código y su README, no de una cronología de commits.
 

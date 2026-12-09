@@ -35,6 +35,11 @@ Quelques traces de cette évolution dans le moteur : [premier workflow](https://
 
 ## Une machine virtuelle dans un workflow
 
+![Architecture AuroFlow : un runner GitHub Actions temporaire lance une VM Windows, fournit l’accès RDP et sauvegarde les changements QCOW2 pour les restaurer.](assets/editorial/auroflow-architecture.svg)
+
+*Workflow, accès distant et persistance composent le cycle de vie de la VM.*
+
+
 L'idée est de démarrer une véritable machine virtuelle Windows 10 IoT Enterprise LTSC 2021 dans un runner Linux, avec QEMU et l'accélération matérielle KVM. Ce n'est pas une simulation de bureau dans le navigateur : Windows tourne réellement dans une machine virtuelle.
 
 Le moteur du projet, [auroflow-engine](https://github.com/fox3000foxy/auroflow-engine), s'occupe de préparer l'environnement, de récupérer l'image disque et de démarrer QEMU. Les pilotes VirtIO sont déjà installés dans l'image de référence. Elle pèse 4,82 Gio une fois compressée.
@@ -60,6 +65,11 @@ QCOW2 permet de créer un disque différentiel qui référence une image de base
 Au prochain démarrage, il restaure la chaîne de couches avant de lancer Windows. Il existe aussi une opération de consolidation : dans un test documenté, trois couches totalisant 1090,3 Mio ont été ramenées à 998,1 Mio, soit 8,5 % de réduction, avec vérification de la restauration et du démarrage.
 
 ## Est-ce que le cache vaut vraiment le coup ?
+
+![Mesures historiques de préparation AuroFlow : 52,79 s sans cache contre 42,46 s avec la restauration du cache incluse.](assets/editorial/auroflow-benchmark.svg)
+
+*Le total avec cache comprend environ 39 s de restauration et 3,46 s de préparation ; ce n’est pas le démarrage complet de Windows.*
+
 
 Les premiers benchmarks du moteur donnent 52,79 secondes pour préparer l'image sans cache. Avec le cache, la préparation elle-même tombe à 3,46 secondes. Ça paraît incroyable, sauf qu'il faut aussi compter environ 39 secondes pour restaurer le cache.
 

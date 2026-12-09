@@ -58,6 +58,15 @@ NB 2: Honestly I'm starting to have a lot of public and private repos. On the we
 
 आप परियोजनाओं को प्रोजेक्ट पेज और मेरे गिटहब प्रोफाइल पर पा सकते हैं।
 
+## ब्लॉग में दिखाए गए प्रोजेक्ट
+
+- [AuroFlow](/blog/auroflow-github-actions-vm)
+- [GitHub Music RSS Sharding](/blog/github-music-rss-sharding)
+- [LeanMCP](/blog/leanmcp-capacites-agentiques)
+- [PiperBot](/blog/piperbot-synthese-vocale-serverless)
+- [Voracle](/blog/voracle-conversion-vocale-locale)
+- [Flamingo](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+
 ## मैं काम करता हूं
 
 तो मैंने बहुत सारे लोगों के लिए काम किया है! मैं डिस्कॉर्ड कर्मचारियों के साथ दोस्त हूं, और मैं कुछ कंटेंट क्रिएटर्स को जानता हूं, जैसे कि NTTS, स्क्विडू, हाटूओटाकू, साइंसेज़ ट्रैश, सुशी निहिलिस्ट, या फ्रांसीसी कथाकार ईगो। मैं व्हाट ए फेल को block कर दिया क्योंकि उसने मुझे एक साधारण हैलो के लिए block कर दिया था। मैं बेले डेल्फिन और ggu.bbu2 को जानता हूं जिन्हें मैं सलाम करता हूं, और अधिक!
@@ -76,3 +85,14 @@ NB 2: Honestly I'm starting to have a lot of public and private repos. On the we
 
 यहाँ मेरे सोशल मीडिया लिंक हैं:<br><br>
 <a href="https://fox3000foxy.com"><img src="https://cdn.simpleicons.org/googlechrome/7c3aed" width="40" alt="Website" /></a> &nbsp;&nbsp;&nbsp; <a href="https://github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/github/ffffff" width="40" alt="GitHub" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.youtube.com/channel/UCUM9i9jQSJiQh6NWY8Kbujg"><img src="https://cdn.simpleicons.org/youtube/ff0000" width="40" alt="YouTube" /></a> &nbsp;&nbsp;&nbsp; <a href="https://discord.com/users/724847846897221642"><img src="https://cdn.simpleicons.org/discord/5865F2" width="40" alt="Discord" /></a> &nbsp;&nbsp;&nbsp; <a href="https://gist.github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/git/ffffff" width="40" alt="Gists" /></a> &nbsp;&nbsp;&nbsp; <a href="https://instagram.com/fox3000foxy"><img src="https://cdn.simpleicons.org/instagram/E4405F" width="40" alt="Instagram" /></a> &nbsp;&nbsp;&nbsp; <a href="https://twitch.tv/fox3000foxy"><img src="https://cdn.simpleicons.org/twitch/9146ff" width="40" alt="Twitch" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.npmjs.com/~fox3000foxy"><img src="https://cdn.simpleicons.org/npm/CB3837" width="40" alt="npm" /></a> &nbsp;&nbsp;&nbsp; <a href="https://reddit.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/reddit/FF4500" width="40" alt="Reddit" /></a> &nbsp;&nbsp;&nbsp; <a href="https://modrinth.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/modrinth/1BD96A" width="40" alt="Modrinth" /></a> &nbsp;&nbsp;&nbsp; <a href="https://huggingface.co/fox3000foxy"><img src="https://cdn.simpleicons.org/huggingface/FFD21E" width="40" alt="Hugging Face" /></a>
+
+## चुनिंदा प्रोजेक्ट
+
+हाल के कुछ प्रोजेक्ट, उनके सार्वजनिक कोड और संबंधित लेखों के लिंक के साथ।
+
+- **AuroFlow** — [प्रोजेक्ट](https://github.com/fox3000foxy/auroflow) · [लेख](/blog/auroflow-github-actions-vm)
+- **LeanMCP** — [प्रोजेक्ट](https://github.com/fox3000foxy/LeanMCP) · [लेख](/blog/leanmcp-capacites-agentiques)
+- **PiperBot** — [प्रोजेक्ट](https://github.com/fox3000foxy/piperbot) · [लेख](/blog/piperbot-synthese-vocale-serverless)
+- **Voracle** — [प्रोजेक्ट](https://github.com/fox3000foxy/Voracle) · [लेख](/blog/voracle-conversion-vocale-locale)
+- **Flamingo** — [प्रोजेक्ट](https://github.com/fox3000foxy/Flamingo) · [लेख](/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord)
+- **संगीत RSS शार्डिंग** — [लेख](/blog/github-music-rss-sharding)
