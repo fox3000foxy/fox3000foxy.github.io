@@ -12,9 +12,17 @@ Je suis quelqu'un qui aaaaaaaaadore le concept de l'open source, parce que j'aim
 
 Je suis débrouillard -- je trouve toujours des solutions niches gratuites que j'invente moi-même, plutôt que d'opter pour les alternatives évidentes mais coûteuses. Par exemple [Nibi](https://github.com/Let-s-Learn-Japanese-Together/Nibi) était l'une de mes dernières créations où j'ai trouvé des workarounds gratuits pour la gestion des commandes, la gestion de base de données, et les démons. Et oh mon Dieu, jouer avec GitHub Actions et les workflows est l'un des meilleurs sentiments que j'aie jamais eus. J'ai aussi commencé à signer mes commits avec une clé SSH, et vous pouvez trouver le script que j'ai fait sur [ce gist](https://gist.github.com/fox3000foxy/95500d129cd4bf5c173c323d2492569a).
 
+Je code avant tout par amour de l'open source. Mes valeurs me poussent à partager gratuitement mes projets, mon contenu et mes connaissances. J'ai déjà envisagé de monétiser certains projets, mais je n'ai jamais réussi à m'y résoudre. Ce qui me plaît, c'est de rendre des choses accessibles et de permettre à d'autres d'apprendre de mon travail.
+
 ## Langages & Technologies
 
-Je code principalement en TypeScript et React maintenant, mais à l'époque je codais des lanceurs en HTML, CSS et JavaScript pur. Je connais aussi Python, C# (que je déteste), Java (rare, je l'utilise pour coder des plugins Minecraft pour [Eminium Games](https://github.com/Eminium-Games/)). Je connais un peu le C++ mais je ne sais plus coder avec actuellement. Et j'apprends le C avec le projet [bareiron](https://github.com/p2r3/bareiron). Et ainsi de suite, je ne connais ni Rust ni Go pour le moment, mais j'aimerais apprendre.
+Ces derniers mois, j'ai élargi mes domaines de travail bien au-delà du web. Voici quelques exemples concrets :
+
+- **Audio et rétro-ingénierie** : [Flamingo](https://github.com/fox3000foxy/Flamingo), [Voracle](https://github.com/fox3000foxy/Voracle), DSP, ONNX Runtime, Ghidra, WebAssembly, WebGPU.
+- **Systèmes natifs et optimisation** : [LeanMCP](https://github.com/fox3000foxy/LeanMCP), C++, CMake, Linux, systemd, MCP, profiling.
+- **Virtualisation et infrastructure** : [AuroFlow](https://github.com/fox3000foxy/auroflow), QEMU/KVM, QCOW2, RDP, Docker, GitHub Actions, Cloudflare Workers.
+- **Web et automatisation** : TypeScript, JavaScript, Python, React, Astro, Node.js, Bun, REST, SQLite, PostgreSQL, CI/CD.
+- **Applications et distribution** : Android, Kotlin, Java, C#, Minecraft, RSS, GitHub Pages, [SB'Music](https://github.com/SB-Music).
 
 La programmation bas niveau me fascine -- j'adore les micro-optimisations de performance et perfectionner chaque détail de ce que je construis. Je suis du genre à passer des heures à gratter quelques millisecondes juste parce que c'est possible.
 

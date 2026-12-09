@@ -12,9 +12,17 @@ Soy alguien que amaaaaa el concepto del open source, porque me encanta compartir
 
 Soy ingenioso -- siempre encuentro soluciones nicho gratuitas que invento yo mismo, en lugar de optar por las alternativas obvias pero caras. También me encanta encontrar soluciones para no pagar por cosas que son de pago, o que tendrías que pagar si no piensas fuera de la caja. Por ejemplo [Nibi](https://github.com/Let-s-Learn-Japanese-Together/Nibi) fue una de mis últimas creaciones donde encontré workarounds gratuitos para la gestión de comandos, gestión de bases de datos, y demonios. Y oh Dios, jugar con GitHub Actions y los workflows es una de las mejores sensaciones que he tenido. También empecé a firmar mis commits con una clave SSH, y puedes encontrar el script que hice en [este gist](https://gist.github.com/fox3000foxy/95500d129cd4bf5c173c323d2492569a).
 
+Programo ante todo por amor al código abierto. Mis valores me llevan a compartir gratuitamente mis proyectos, contenidos y conocimientos. He pensado en monetizar algunos proyectos, pero nunca he conseguido decidirme a hacerlo. Lo que me gusta es hacer las cosas accesibles y permitir que otros aprendan de mi trabajo.
+
 ## Lenguajes y Tecnologías
 
-Ahora programo principalmente en TypeScript y React, pero antes programaba launchers en HTML, CSS y JavaScript puro. También sé Python, C# (que odio), Java (raro, lo uso para programar plugins de Minecraft para [Eminium Games](https://github.com/Eminium-Games/)). Sé un poco de C++ pero ya no recuerdo cómo programar con él. Y estoy aprendiendo C con el proyecto [bareiron](https://github.com/p2r3/bareiron). Y así sucesivamente, no sé Rust ni Go por ahora, pero me gustaría aprender.
+En los últimos meses he ido mucho más allá del desarrollo web. Algunos ejemplos concretos:
+
+- **Audio e ingeniería inversa** : [Flamingo](https://github.com/fox3000foxy/Flamingo), [Voracle](https://github.com/fox3000foxy/Voracle), DSP, ONNX Runtime, Ghidra, WebAssembly, WebGPU.
+- **Sistemas nativos y optimización** : [LeanMCP](https://github.com/fox3000foxy/LeanMCP), C++, CMake, Linux, systemd, MCP, profiling.
+- **Virtualización e infraestructura** : [AuroFlow](https://github.com/fox3000foxy/auroflow), QEMU/KVM, QCOW2, RDP, Docker, GitHub Actions, Cloudflare Workers.
+- **Web y automatización** : TypeScript, JavaScript, Python, React, Astro, Node.js, Bun, REST, SQLite, PostgreSQL, CI/CD.
+- **Aplicaciones y distribución** : Android, Kotlin, Java, C#, Minecraft, RSS, GitHub Pages, [SB'Music](https://github.com/SB-Music).
 
 La programación de bajo nivel me fascina -- me encantan las micro-optimizaciones de rendimiento y perfeccionar cada detalle de lo que construyo. Soy del tipo de persona que pasa horas recortando milisegundos solo porque se puede hacer.
 

@@ -12,9 +12,17 @@
 
 私は工夫深いんです -- 高価な既存の解決策ではなく、自分で考えたニッチで無料の方法をいつも見つけ出します。例えば [Nibi](https://github.com/Let-s-Learn-Japanese-Together/Nibi) は、コマンド管理、データベース管理、デーモンに対して無料の回避策を見つけた最新の作品のひとつ。それに GitHub Actions とワークフローで遊ぶのは最高の気分だよ。SSH キーでコミットに署名し始めて、そのスクリプトは [この gist](https://gist.github.com/fox3000foxy/95500d129cd4bf5c173c323d2492569a) で公開してる。
 
+僕がコードを書くのは、何よりオープンソースが好きだからです。自分の価値観から、プロジェクトやコンテンツ、知識を無料で共有しています。収益化を考えたこともありますが、結局どうしても踏み切れませんでした。誰かが僕の作ったものを使ったり、そこから学んだりできることが好きなんです。
+
 ## 言語とテクノロジー
 
-今は主に TypeScript と React でコードを書いてるけど、昔は生の HTML、CSS、JavaScript でランチャーを書いてた。Python、C#（大嫌い）、Java（たまに [Eminium Games](https://github.com/Eminium-Games/) の Minecraft プラグインを書くのに使う）もできる。C++ も少しできるけど、今はもう書き方を忘れちゃった。そして [bareiron](https://github.com/p2r3/bareiron) プロジェクトで C を勉強中。そんな感じで、今は Rust も Go もできないけど、いつか覚えたい。
+ここ数か月で、Web開発以外にもいろいろな分野に手を出しました。例えばこんな感じです。
+
+- **音声処理とリバースエンジニアリング** : [Flamingo](https://github.com/fox3000foxy/Flamingo), [Voracle](https://github.com/fox3000foxy/Voracle), DSP, ONNX Runtime, Ghidra, WebAssembly, WebGPU.
+- **ネイティブ開発と最適化** : [LeanMCP](https://github.com/fox3000foxy/LeanMCP), C++, CMake, Linux, systemd, MCP, profiling.
+- **仮想化とインフラ** : [AuroFlow](https://github.com/fox3000foxy/auroflow), QEMU/KVM, QCOW2, RDP, Docker, GitHub Actions, Cloudflare Workers.
+- **Webと自動化** : TypeScript, JavaScript, Python, React, Astro, Node.js, Bun, REST, SQLite, PostgreSQL, CI/CD.
+- **アプリと配信** : Android, Kotlin, Java, C#, Minecraft, RSS, GitHub Pages, [SB'Music](https://github.com/SB-Music).
 
 低レベルのプログラミングに魅了されています -- マイクロパフォーマンスの最適化と、作るものの細部を完璧にすることが大好きです。数ミリ秒を削るためだけに何時間も費やすタイプの人間で、それができるからやるんです。
 

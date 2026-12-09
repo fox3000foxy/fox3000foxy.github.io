@@ -12,9 +12,17 @@ Saya adalah seseorang yang mencintai konsep open source karena saya mencintai be
 
 Saya banyak akal -- saya selalu menemukan solusi niche gratis yang saya ciptakan sendiri, daripada alternatif yang jelas tapi mahal. Contohnya, Nibi adalah salah satu karya terakhir saya yang saya temukan cara bebas untuk mengelola perintah, manajemen database, dan daemon. Dan oh Tuhan, bermain dengan GitHub Actions dan alur kerja adalah salah satu perasaan terbaik yang saya miliki. Saya juga mulai menandatangani komit saya dengan SSH Key, dan Anda dapat menemukan skrip yang saya buat di gist ini.
 
+Saya membuat kode terutama karena cinta pada open source. Nilai-nilai saya mendorong saya untuk membagikan proyek, konten, dan pengetahuan secara gratis. Saya pernah mempertimbangkan monetisasi beberapa proyek, tetapi tidak pernah benar-benar tega melakukannya. Saya senang membuat teknologi lebih mudah diakses dan membantu orang lain belajar dari karya saya.
+
 ## Bahasa dan Teknologi
 
-Jadi, saya sebagian besar menulis kode dalam TypeScript dan React sekarang, tapi di masa lalu saya menulis launcher dalam HTML, CSS, dan JavaScript murni. Crazy? Saya pernah gila! Mereka memasukkanku ke dalam ruangan. Nahhh saya tidak benar. Saya juga tahu Python, C#, tapi saya benci, Java, tapi jarang, sekarang saya menggunakan untuk kode Minecraft plugin untuk Eminium Games. Saya tahu C++ dari waktu lalu tapi tidak bisa menulis kode dalam bahasa itu. Saya juga sedang belajar C dengan proyek bareiron. Dan seterusnya, saya tidak tahu Rust atau Go pada saat ini, tapi saya ingin belajar.
+Dalam beberapa bulan terakhir, saya banyak bereksperimen di luar pengembangan web. Berikut beberapa contohnya:
+
+- **Audio dan rekayasa balik** : [Flamingo](https://github.com/fox3000foxy/Flamingo), [Voracle](https://github.com/fox3000foxy/Voracle), DSP, ONNX Runtime, Ghidra, WebAssembly, WebGPU.
+- **Sistem native dan optimasi** : [LeanMCP](https://github.com/fox3000foxy/LeanMCP), C++, CMake, Linux, systemd, MCP, profiling.
+- **Virtualisasi dan infrastruktur** : [AuroFlow](https://github.com/fox3000foxy/auroflow), QEMU/KVM, QCOW2, RDP, Docker, GitHub Actions, Cloudflare Workers.
+- **Web dan otomatisasi** : TypeScript, JavaScript, Python, React, Astro, Node.js, Bun, REST, SQLite, PostgreSQL, CI/CD.
+- **Aplikasi dan distribusi** : Android, Kotlin, Java, C#, Minecraft, RSS, GitHub Pages, [SB'Music](https://github.com/SB-Music).
 
 Pemrograman tingkat rendah memukau saya -- saya suka optimasi mikro-kinerja dan menyempurnakan setiap detail dari apa yang saya bangun. Saya tipe orang yang menghabiskan berjam-jam untuk memangkas beberapa milidetik hanya karena itu bisa dilakukan.
 

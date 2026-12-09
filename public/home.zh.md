@@ -12,9 +12,17 @@
 
 我足智多谋 -- 我总是能找到自己发明的免费小众解决方案，而不是选择那些明显但昂贵的替代品。例如，[Nibi](https://github.com/Let-s-Learn-Japanese-Together/Nibi) 是我最新的作品之一，我为命令管理、数据库管理和守护进程找到了免费的变通方案。哦天哪，玩弄 GitHub Actions 和工作流是我有过的最好的感觉之一。我也开始用 SSH 密钥签名我的提交了，你可以在我写的这个 [gist](https://gist.github.com/fox3000foxy/95500d129cd4bf5c173c323d2492569a) 中找到相关脚本。
 
+我写代码首先是因为热爱开源。我的价值观让我愿意免费分享自己的项目、内容和知识。我也曾考虑过将一些项目商业化，但始终没能下定决心。我喜欢让更多人能够使用这些技术，并从我的工作中学到东西。
+
 ## 语言和技术
 
-我现在主要用 TypeScript 和 React 编码，但以前我用纯 HTML、CSS 和 JavaScript 编写启动器。我也懂 Python、C#（我讨厌它）、Java（很少用，用来为 [Eminium Games](https://github.com/Eminium-Games/) 编写 Minecraft 插件）。我懂一点 C++ 但现在已经不记得怎么用它编程了。我正在学习 C，跟着 [bareiron](https://github.com/p2r3/bareiron) 项目。就这样，我现在还不会 Rust 或 Go，但我想学。
+最近几个月，我的工作已经远远超出了 Web 开发的范围。举几个具体例子：
+
+- **音频与逆向工程** : [Flamingo](https://github.com/fox3000foxy/Flamingo), [Voracle](https://github.com/fox3000foxy/Voracle), DSP, ONNX Runtime, Ghidra, WebAssembly, WebGPU.
+- **原生系统与性能优化** : [LeanMCP](https://github.com/fox3000foxy/LeanMCP), C++, CMake, Linux, systemd, MCP, profiling.
+- **虚拟化与基础设施** : [AuroFlow](https://github.com/fox3000foxy/auroflow), QEMU/KVM, QCOW2, RDP, Docker, GitHub Actions, Cloudflare Workers.
+- **Web 与自动化** : TypeScript, JavaScript, Python, React, Astro, Node.js, Bun, REST, SQLite, PostgreSQL, CI/CD.
+- **应用与分发** : Android, Kotlin, Java, C#, Minecraft, RSS, GitHub Pages, [SB'Music](https://github.com/SB-Music).
 
 底层编程让我着迷 -- 我热爱微性能优化和完善我所构建的每一个细节。我是那种为了减少几毫秒愿意花上几个小时的人，只因为这是能做到的。
 

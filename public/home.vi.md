@@ -12,9 +12,17 @@ Tôi là người yêu thích khái niệm mã nguồn mở, vì tôi yêu thíc
 
 Tôi là người tháo vát -- tôi luôn tìm ra các giải pháp niche miễn phí do chính mình nghĩ ra, thay vì các lựa chọn hiển nhiên nhưng đắt đỏ. Tôi cũng yêu thích tìm ra các cách giải quyết để không phải trả tiền cho các thứ mà phải trả tiền, hoặc bạn sẽ phải trả tiền nếu bạn không nghĩ ra ngoài hộp. Là một ví dụ, Nibi là một trong những dự án cuối cùng của tôi mà tôi tìm được một cách giải quyết miễn phí cho việc xử lý lệnh, quản lý dữ liệu và các daemon. Và thánh chúa, việc chơi với GitHub Actions và các quy trình làm việc là một trong những cảm giác tốt nhất mà tôi đã có. Tôi cũng bắt đầu ký tên các commit của mình bằng một khóa SSH, và bạn có thể tìm thấy script mà tôi tạo ra trên gist này.
 
+Tôi viết code trước hết vì yêu mã nguồn mở. Những giá trị của mình thôi thúc tôi chia sẻ miễn phí các dự án, nội dung và kiến thức. Tôi từng nghĩ đến việc kiếm tiền từ một số dự án nhưng chưa bao giờ thực sự quyết tâm làm vậy. Điều tôi thích là giúp công nghệ dễ tiếp cận hơn và để người khác học hỏi từ công việc của mình.
+
 ## Ngôn ngữ và Công nghệ
 
-Vậy tôi chủ yếu lập trình bằng TypeScript và React bây giờ, nhưng vào thời gian trước, tôi lập trình các launcher bằng HTML, CSS và JavaScript thuần túy. Crazy? Tôi từng điên một lần! Họ cho tôi vào một phòng. Nahhh tôi đang nói đùa. Tôi cũng biết Python, C# nhưng tôi ghét nó, Java, nhưng nó hiếm khi được sử dụng, bây giờ tôi sử dụng nó để lập trình các plugin Minecraft cho Eminium Games. Tôi biết C++ từ trước nhưng không thể lập trình bằng nó thực sự. Tôi cũng đang học C với dự án bareiron. Và vân vân, tôi không biết Rust hoặc Go vào lúc này, nhưng tôi sẽ thích học.
+Trong vài tháng qua, tôi đã thử sức ở nhiều lĩnh vực ngoài phát triển web. Đây là vài ví dụ cụ thể:
+
+- **Âm thanh và kỹ thuật đảo ngược** : [Flamingo](https://github.com/fox3000foxy/Flamingo), [Voracle](https://github.com/fox3000foxy/Voracle), DSP, ONNX Runtime, Ghidra, WebAssembly, WebGPU.
+- **Hệ thống native và tối ưu hóa** : [LeanMCP](https://github.com/fox3000foxy/LeanMCP), C++, CMake, Linux, systemd, MCP, profiling.
+- **Ảo hóa và hạ tầng** : [AuroFlow](https://github.com/fox3000foxy/auroflow), QEMU/KVM, QCOW2, RDP, Docker, GitHub Actions, Cloudflare Workers.
+- **Web và tự động hóa** : TypeScript, JavaScript, Python, React, Astro, Node.js, Bun, REST, SQLite, PostgreSQL, CI/CD.
+- **Ứng dụng và phân phối** : Android, Kotlin, Java, C#, Minecraft, RSS, GitHub Pages, [SB'Music](https://github.com/SB-Music).
 
 Lập trình cấp thấp làm tôi say mê -- tôi yêu thích việc tối ưu hiệu năng vi mô và hoàn thiện từng chi tiết của những gì tôi xây dựng. Tôi là mẫu người dành hàng giờ để cắt giảm vài mili giây chỉ vì điều đó có thể làm được.
 

@@ -12,9 +12,17 @@
 
 나는 수완이 좋아요 -- 비싼 뻔한 대안 대신, 내가 직접 발명한 틈새 무료 해결책을 항상 찾아냅니다. 예를 들어 [Nibi](https://github.com/Let-s-Learn-Japanese-Together/Nibi)는 명령 관리, 데이터베이스 관리, 데몬에 대한 무료 우회 방법을 찾아낸 내 최근 작품 중 하나야. 그리고 세상에, GitHub Actions랑 workflow로 노는 건 내가 경험한 최고의 기분 중 하나야. SSH 키로 커밋에 서명하기 시작했고, 만든 스크립트는 [이 gist](https://gist.github.com/fox3000foxy/95500d129cd4bf5c173c323d2492569a)에서 찾을 수 있어.
 
+제가 코딩하는 가장 큰 이유는 오픈 소스를 좋아하기 때문입니다. 제 가치관에 따라 프로젝트와 콘텐츠, 지식을 무료로 공유합니다. 몇몇 프로젝트의 수익화를 고민한 적도 있지만 결국 실행에 옮기지는 못했습니다. 누구나 기술을 이용하고 제 작업에서 배울 수 있게 하는 것이 좋습니다.
+
 ## 언어 및 기술
 
-요즘은 주로 TypeScript와 React로 코딩하지만, 예전에는 순수 HTML, CSS, JavaScript로 런처를 만들었어. Python, C# (싫어함), Java (드물게 [Eminium Games](https://github.com/Eminium-Games/)용 Minecraft 플러그인을 만드는 데 사용)도 할 줄 알아. C++도 조금 알지만 지금은 어떻게 코딩하는지 기억 안 나. 그리고 [bareiron](https://github.com/p2r3/bareiron) 프로젝트로 C를 배우고 있어. 뭐 그런 식이야. 아직 Rust나 Go는 모르지만 배우고 싶어.
+최근 몇 달 동안 웹 개발을 넘어 다양한 분야에 도전했습니다. 몇 가지 예를 들면 다음과 같습니다.
+
+- **오디오와 리버스 엔지니어링** : [Flamingo](https://github.com/fox3000foxy/Flamingo), [Voracle](https://github.com/fox3000foxy/Voracle), DSP, ONNX Runtime, Ghidra, WebAssembly, WebGPU.
+- **네이티브 시스템과 최적화** : [LeanMCP](https://github.com/fox3000foxy/LeanMCP), C++, CMake, Linux, systemd, MCP, profiling.
+- **가상화와 인프라** : [AuroFlow](https://github.com/fox3000foxy/auroflow), QEMU/KVM, QCOW2, RDP, Docker, GitHub Actions, Cloudflare Workers.
+- **웹과 자동화** : TypeScript, JavaScript, Python, React, Astro, Node.js, Bun, REST, SQLite, PostgreSQL, CI/CD.
+- **애플리케이션과 배포** : Android, Kotlin, Java, C#, Minecraft, RSS, GitHub Pages, [SB'Music](https://github.com/SB-Music).
 
 로우레벨 프로그래밍은 나를 매료시켜요 -- 마이크로 성능 최적화와 내가 만드는 모든 것의 세부 사항을 완벽하게 만드는 것을 사랑합니다. 가능하기 때문에 단지 몇 밀리초를 줄이기 위해 몇 시간을 보내는 타입의 사람입니다.
 

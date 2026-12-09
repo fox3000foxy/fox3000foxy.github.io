@@ -12,9 +12,17 @@
 
 أنا واسع الحيلة -- دائمًا أجد حلولًا مجانية مبتكرة أخترعها بنفسي، بدلًا من البدائل الواضحة لكن باهظة الثمن. مثل Nibi، كان واحد من أخر مشاريعي، كان لي حل مفتوح المصدر للتعامل مع الأوامر، وإدارة القواعد، وإدارة الدايمونز. وأنا كمان أحب لعب مع GitHub Actions و Workflows، لأنها أحسن شعور لي. وأنا بدأت أوقع إشعاراتي على SSH Key، وأنتي يمكن تلاقي السكريبت اللي عملته على [هذا جيسث](https://gist.github.com/fox3000foxy/95500d129cd4bf5c173c323d2492569a).
 
+أبرمج قبل كل شيء حبًا للمصادر المفتوحة. تدفعني قيمي إلى مشاركة مشاريعي ومحتواي ومعرفتي مجانًا. فكرت من قبل في تحقيق دخل من بعض مشاريعي، لكنني لم أستطع اتخاذ هذه الخطوة. ما أحبه هو إتاحة الأشياء للآخرين وتمكينهم من التعلم من عملي.
+
 ## اللغات والتكنولوجيا
 
-فأنا بأساسياتي برمج بالTypeScript و React، لكن في الماضي كنت برمج في HTML، CSS و JavaScript. متوفر؟! كانوا قالوا لي: "أنا سأضعك في غرفة". وانا قلت: "أنا مفيش في غرفة".
+خلال الأشهر الماضية توسعت أعمالي إلى ما هو أبعد من تطوير الويب. إليكم بعض الأمثلة:
+
+- **الصوت والهندسة العكسية** : [Flamingo](https://github.com/fox3000foxy/Flamingo), [Voracle](https://github.com/fox3000foxy/Voracle), DSP, ONNX Runtime, Ghidra, WebAssembly, WebGPU.
+- **الأنظمة الأصلية والتحسين** : [LeanMCP](https://github.com/fox3000foxy/LeanMCP), C++, CMake, Linux, systemd, MCP, profiling.
+- **المحاكاة الافتراضية والبنية التحتية** : [AuroFlow](https://github.com/fox3000foxy/auroflow), QEMU/KVM, QCOW2, RDP, Docker, GitHub Actions, Cloudflare Workers.
+- **الويب والأتمتة** : TypeScript, JavaScript, Python, React, Astro, Node.js, Bun, REST, SQLite, PostgreSQL, CI/CD.
+- **التطبيقات والتوزيع** : Android, Kotlin, Java, C#, Minecraft, RSS, GitHub Pages, [SB'Music](https://github.com/SB-Music).
 
 أنا عرف Python، C# لكني ما أحبشها، Java لكني ما أستخدمها، C++ لكني ما أستطيع برمج فيها. وأنا بدأت أتعلم C مع bareiron project. وأنا عرف مفيش Rust و Go، لكني أحب أتعلمها.
 
