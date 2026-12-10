@@ -2,6 +2,7 @@ import type { Lang } from "../i18n/types";
 
 export interface MoreProjectsUi {
 	title: string;
+	repositories: string;
 	intro: string;
 	search: string;
 	all: string;
@@ -18,7 +19,8 @@ export interface MoreProjectsUi {
 
 export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	en: {
-		title: "More projects",
+		title: "Projects",
+		repositories: "GitHub",
 		intro:
 			"A selection of side projects, experiments, hosted services, and older work, separate from my GitHub repository list.",
 		search: "Search projects…",
@@ -34,7 +36,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "No projects match your search.",
 	},
 	fr: {
-		title: "Autres projets",
+		title: "Projets",
+		repositories: "GitHub",
 		intro:
 			"Une sélection de projets personnels, d’expérimentations, de services hébergés et d’anciens travaux, en complément de la liste de mes dépôts GitHub.",
 		search: "Rechercher des projets…",
@@ -50,7 +53,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "Aucun projet ne correspond à votre recherche.",
 	},
 	zh: {
-		title: "更多项目",
+		title: "项目",
+		repositories: "GitHub",
 		intro:
 			"这里精选了一些个人项目、实验、托管服务和旧作品，与 GitHub 仓库列表分开。",
 		search: "搜索项目…",
@@ -66,7 +70,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "没有符合搜索条件的项目。",
 	},
 	ja: {
-		title: "その他のプロジェクト",
+		title: "プロジェクト",
+		repositories: "GitHub",
 		intro:
 			"GitHubリポジトリ一覧とは別に、個人制作、実験、ホスト中のサービス、過去の作品を紹介します。",
 		search: "プロジェクトを検索…",
@@ -82,7 +87,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "検索に一致するプロジェクトはありません。",
 	},
 	ko: {
-		title: "더 많은 프로젝트",
+		title: "프로젝트",
+		repositories: "GitHub",
 		intro:
 			"GitHub 저장소 목록과 별도로 개인 프로젝트, 실험, 호스팅 서비스와 이전 작업을 소개합니다.",
 		search: "프로젝트 검색…",
@@ -98,7 +104,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "검색과 일치하는 프로젝트가 없습니다.",
 	},
 	tr: {
-		title: "Daha fazla proje",
+		title: "Projeler",
+		repositories: "GitHub",
 		intro:
 			"GitHub depo listemden ayrı olarak kişisel projeler, deneyler, barındırılan hizmetler ve eski çalışmalar.",
 		search: "Projelerde ara…",
@@ -114,7 +121,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "Aramanızla eşleşen proje yok.",
 	},
 	it: {
-		title: "Altri progetti",
+		title: "Progetti",
+		repositories: "GitHub",
 		intro:
 			"Una selezione di progetti personali, esperimenti, servizi ospitati e lavori passati, separata dall’elenco dei repository GitHub.",
 		search: "Cerca progetti…",
@@ -130,7 +138,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "Nessun progetto corrisponde alla ricerca.",
 	},
 	de: {
-		title: "Weitere Projekte",
+		title: "Projekte",
+		repositories: "GitHub",
 		intro:
 			"Eine Auswahl persönlicher Projekte, Experimente, gehosteter Dienste und älterer Arbeiten, getrennt von meiner GitHub-Repository-Liste.",
 		search: "Projekte suchen…",
@@ -146,7 +155,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "Keine passenden Projekte gefunden.",
 	},
 	ru: {
-		title: "Другие проекты",
+		title: "Проекты",
+		repositories: "GitHub",
 		intro:
 			"Подборка личных проектов, экспериментов, размещённых сервисов и старых работ отдельно от списка репозиториев GitHub.",
 		search: "Поиск проектов…",
@@ -162,7 +172,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "По вашему запросу ничего не найдено.",
 	},
 	es: {
-		title: "Más proyectos",
+		title: "Proyectos",
+		repositories: "GitHub",
 		intro:
 			"Una selección de proyectos personales, experimentos, servicios alojados y trabajos anteriores, aparte de mi lista de repositorios de GitHub.",
 		search: "Buscar proyectos…",
@@ -178,7 +189,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "Ningún proyecto coincide con la búsqueda.",
 	},
 	pt: {
-		title: "Mais projetos",
+		title: "Projetos",
+		repositories: "GitHub",
 		intro:
 			"Uma seleção de projetos pessoais, experimentos, serviços hospedados e trabalhos antigos, separada da minha lista de repositórios do GitHub.",
 		search: "Buscar projetos…",
@@ -194,7 +206,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "Nenhum projeto corresponde à pesquisa.",
 	},
 	id: {
-		title: "Proyek lainnya",
+		title: "Proyek",
+		repositories: "GitHub",
 		intro:
 			"Pilihan proyek pribadi, eksperimen, layanan yang dihosting, dan karya lama, terpisah dari daftar repositori GitHub saya.",
 		search: "Cari proyek…",
@@ -210,7 +223,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "Tidak ada proyek yang cocok dengan pencarian.",
 	},
 	hi: {
-		title: "और प्रोजेक्ट",
+		title: "प्रोजेक्ट",
+		repositories: "GitHub",
 		intro:
 			"GitHub रिपॉज़िटरी सूची से अलग, व्यक्तिगत प्रोजेक्ट, प्रयोग, होस्ट की गई सेवाएँ और पुराने काम।",
 		search: "प्रोजेक्ट खोजें…",
@@ -226,7 +240,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "आपकी खोज से मेल खाता कोई प्रोजेक्ट नहीं।",
 	},
 	ar: {
-		title: "المزيد من المشاريع",
+		title: "المشاريع",
+		repositories: "GitHub",
 		intro:
 			"مجموعة من المشاريع الشخصية والتجارب والخدمات المستضافة والأعمال السابقة، منفصلة عن قائمة مستودعات GitHub.",
 		search: "ابحث في المشاريع…",
@@ -242,7 +257,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "لا توجد مشاريع تطابق بحثك.",
 	},
 	vi: {
-		title: "Thêm dự án",
+		title: "Dự án",
+		repositories: "GitHub",
 		intro:
 			"Một số dự án cá nhân, thử nghiệm, dịch vụ được lưu trữ và công việc trước đây, tách biệt với danh sách kho GitHub.",
 		search: "Tìm dự án…",
@@ -258,7 +274,8 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 		empty: "Không tìm thấy dự án phù hợp.",
 	},
 	th: {
-		title: "โปรเจกต์เพิ่มเติม",
+		title: "โปรเจกต์",
+		repositories: "GitHub",
 		intro:
 			"รวมโปรเจกต์ส่วนตัว การทดลอง บริการที่โฮสต์ และผลงานเก่า แยกจากรายการรีโพซิทอรี GitHub",
 		search: "ค้นหาโปรเจกต์…",

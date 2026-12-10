@@ -30,7 +30,7 @@ const slug = Astro.params.slug as string;
 
 <BaseLayout title={repo?.name ?? slug} description={repo?.description ?? ""} wide>
   <article>
-    <p class="project-back"><a href="/projects">← Back to projects</a></p>
+    <p class="project-back"><a href="/more-projects">← Back to projects</a></p>
     {repo ? (
       <>
         <div class="project-header-meta">
