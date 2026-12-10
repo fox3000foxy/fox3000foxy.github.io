@@ -54,9 +54,9 @@
 
 ~~注：我有很多私有仓库，我不想谈论它们，但主要是我不想与世界分享的项目，或者还没有完成的项目，或者只是为了好玩而对别人没什么实际用处的项目。~~
 
-NB 2: Honestly I'm starting to have a lot of public and private repos. On the weekend of 11/07 I did a huge cleanup and quite a few of my repos were made public and archived. I have 194 repos -- can you believe it? That's a lot. I have 132 public repos and therefore 62 private repos. I'll probably write a blog post to show you my projects. But I already wrote about the ones I enjoyed the most and found the most interesting.
+补充2：后来我又好好整理了一番！截至2026年12月，我的个人 GitHub 账号有83个仓库（67个公开、16个私有），其中38个已归档。还有不少项目放在我的组织里。我把 GitHub 主页重新整理成了一个图书馆，也会在这里介绍自己觉得最有意思的项目。
 
-你可以在[项目页面](/projects)和我的 [GitHub 主页](https://github.com/fox3000foxy)上发现我的项目。
+你可以在[项目页面](/projects)和我的 [GitHub 主页](https://github.com/fox3000foxy)上发现我的项目。 · [Gitea](https://gitea.fox3000foxy.com/fox3000foxy)
 
 ## 博客介绍的项目
 
@@ -69,7 +69,7 @@ NB 2: Honestly I'm starting to have a lot of public and private repos. On the we
 
 ## 我为谁工作
 
-我为不少人工作过！我和 Discord 的员工是朋友，认识一些内容创作者，比如 NTTS、Squiduu、HatsuOtaku、Sciences Trash、Sushi Nihiliste，甚至法国故事讲述者 Ego。我被 What a Fail 拉黑了，因为他仅仅因为一句"你好"就拉黑了我。我认识 Belle Delphine 和 ggu.bbu2，向他问好！还有更多人！
+我为不少人工作过！我和 Discord 的员工是朋友，认识一些内容创作者，比如 NTTS、 Sako_0、Squiduu、HatsuOtaku、Sciences Trash、Sushi Nihiliste，甚至法国故事讲述者 Ego。我被 What a Fail 拉黑了，因为他仅仅因为一句"你好"就拉黑了我。我认识 Belle Delphine 和 ggu.bbu2，向他问好！还有更多人！
 
 但我不想认识电视明星，我觉得他们高不可攀又自命不凡。我相信很多人很好，但演艺圈的名人大多很自私……
 
@@ -84,4 +84,4 @@ NB 2: Honestly I'm starting to have a lot of public and private repos. On the we
 
 ## 社交媒体
 以下是我的社交媒体链接：<br><br>
-<a href="https://fox3000foxy.com"><img src="https://cdn.simpleicons.org/googlechrome/7c3aed" width="40" alt="网站" /></a> &nbsp;&nbsp;&nbsp; <a href="https://github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/github/ffffff" width="40" alt="GitHub" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.youtube.com/channel/UCUM9i9jQSJiQh6NWY8Kbujg"><img src="https://cdn.simpleicons.org/youtube/ff0000" width="40" alt="YouTube" /></a> &nbsp;&nbsp;&nbsp; <a href="https://discord.com/users/724847846897221642"><img src="https://cdn.simpleicons.org/discord/5865F2" width="40" alt="Discord" /></a> &nbsp;&nbsp;&nbsp; <a href="https://gist.github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/git/ffffff" width="40" alt="Gists" /></a> &nbsp;&nbsp;&nbsp; <a href="https://instagram.com/fox3000foxy"><img src="https://cdn.simpleicons.org/instagram/E4405F" width="40" alt="Instagram" /></a> &nbsp;&nbsp;&nbsp; <a href="https://twitch.tv/fox3000foxy"><img src="https://cdn.simpleicons.org/twitch/9146ff" width="40" alt="Twitch" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.npmjs.com/~fox3000foxy"><img src="https://cdn.simpleicons.org/npm/CB3837" width="40" alt="npm" /></a> &nbsp;&nbsp;&nbsp; <a href="https://reddit.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/reddit/FF4500" width="40" alt="Reddit" /></a> &nbsp;&nbsp;&nbsp; <a href="https://modrinth.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/modrinth/1BD96A" width="40" alt="Modrinth" /></a> &nbsp;&nbsp;&nbsp; <a href="https://huggingface.co/fox3000foxy"><img src="https://cdn.simpleicons.org/huggingface/FFD21E" width="40" alt="Hugging Face" /></a>
+<a href="https://fox3000foxy.com"><img src="https://cdn.simpleicons.org/googlechrome/7c3aed" width="40" alt="网站" /></a> &nbsp;&nbsp;&nbsp; <a href="https://github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/github/ffffff" width="40" alt="GitHub" /></a> &nbsp;&nbsp;&nbsp; <a href="https://gitea.fox3000foxy.com/fox3000foxy"><img src="https://cdn.simpleicons.org/gitea/609926" width="40" alt="Gitea" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.youtube.com/channel/UCUM9i9jQSJiQh6NWY8Kbujg"><img src="https://cdn.simpleicons.org/youtube/ff0000" width="40" alt="YouTube" /></a> &nbsp;&nbsp;&nbsp; <a href="https://discord.com/users/724847846897221642"><img src="https://cdn.simpleicons.org/discord/5865F2" width="40" alt="Discord" /></a> &nbsp;&nbsp;&nbsp; <a href="https://gist.github.com/fox3000foxy"><img src="https://cdn.simpleicons.org/git/ffffff" width="40" alt="Gists" /></a> &nbsp;&nbsp;&nbsp; <a href="https://instagram.com/fox3000foxy"><img src="https://cdn.simpleicons.org/instagram/E4405F" width="40" alt="Instagram" /></a> &nbsp;&nbsp;&nbsp; <a href="https://twitch.tv/fox3000foxy"><img src="https://cdn.simpleicons.org/twitch/9146ff" width="40" alt="Twitch" /></a> &nbsp;&nbsp;&nbsp; <a href="https://www.npmjs.com/~fox3000foxy"><img src="https://cdn.simpleicons.org/npm/CB3837" width="40" alt="npm" /></a> &nbsp;&nbsp;&nbsp; <a href="https://reddit.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/reddit/FF4500" width="40" alt="Reddit" /></a> &nbsp;&nbsp;&nbsp; <a href="https://modrinth.com/user/fox3000foxy"><img src="https://cdn.simpleicons.org/modrinth/1BD96A" width="40" alt="Modrinth" /></a> &nbsp;&nbsp;&nbsp; <a href="https://huggingface.co/fox3000foxy"><img src="https://cdn.simpleicons.org/huggingface/FFD21E" width="40" alt="Hugging Face" /></a>
