@@ -1,0 +1,147 @@
+---
+import { existsSync } from "node:fs";
+import path from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { moreProjects } from "../data/moreProjects";
+import { moreProjectsUi } from "../data/moreProjectsUi";
+import { ALL_LANGS } from "../i18n/types";
+import type { Lang } from "../i18n/types";
+import { breadcrumbJsonLd } from "../lib/schema";
+
+const pageJsonLd = breadcrumbJsonLd([
+  { name: "Home", url: "/" },
+  { name: "More projects", url: "/more-projects" },
+]);
+const projectIcon = (id: string) => {
+  for (const extension of ["png", "jpg", "ico"]) {
+    const iconPath = `/project-icons/${id}.${extension}`;
+    if (existsSync(path.join(process.cwd(), "public", iconPath.slice(1)))) return iconPath;
+  }
+  return undefined;
+};
+---
+
+<BaseLayout
+  title="More projects"
+  description="Side projects, experiments, hosted services, and older work."
+  canonical="/more-projects"
+  extraHead={`<script type="application/ld+json">${pageJsonLd}</script>`}
+  wide
+>
+  {ALL_LANGS.map((lang) => {
+    const ui = moreProjectsUi[lang as Lang];
+    return (
+      <section class="more-projects lang-content" data-lang={lang} aria-labelledby={`more-projects-title-${lang}`}>
+        <h1 id={`more-projects-title-${lang}`}>{ui.title}</h1>
+        <p class="more-projects-intro">{ui.intro}</p>
+        <div class="project-controls">
+          <label class="sr-only" for={`project-search-${lang}`}>{ui.search}</label>
+          <input id={`project-search-${lang}`} class="project-search" type="search" placeholder={ui.search} />
+          <div class="project-filters" role="group" aria-label={ui.title}>
+            {(["all", "personal", "collaborative", "hosted", "archived"] as const).map((filter) => (
+              <button type="button" class:list={["project-filter", { "is-active": filter === "all" }]} data-filter={filter} aria-pressed={filter === "all"}>
+                {ui[filter]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p class="project-results" data-results-template={ui.results} aria-live="polite">
+          {ui.results.replace("{count}", String(moreProjects.length))}
+        </p>
+        <div class="more-project-grid">
+          {moreProjects.map((project) => (
+            <article
+              class="more-project-card"
+              data-kind={project.kind}
+              data-archived={project.archived ? "true" : "false"}
+              data-search={`${project.name} ${project.descriptions[lang as Lang]} ${project.kind} ${project.archived ? ui.archived : ""}`.toLocaleLowerCase(lang)}
+            >
+              <div class="card-heading">
+                {projectIcon(project.id) ? (
+                  <img src={projectIcon(project.id)} class="project-icon" alt="" width="40" height="40" loading="lazy" />
+                ) : (
+                  <span class="project-icon icon-fallback" aria-hidden="true">{project.name.slice(0, 2).toUpperCase()}</span>
+                )}
+                <h2>{project.name}</h2>
+                {project.archived && <span class="archived-badge">{ui.archivedBadge}</span>}
+              </div>
+              <p class="project-description">{project.descriptions[lang as Lang]}</p>
+              <div class="project-links">
+                <a href={project.url} target="_blank" rel="noopener noreferrer">{ui.website}<span aria-hidden="true"> ↗</span></a>
+                {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer">{ui.source}<span aria-hidden="true"> ↗</span></a>}
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="project-empty" hidden>{ui.empty}</p>
+      </section>
+    );
+  })}
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".more-projects").forEach((section) => {
+    const search = section.querySelector<HTMLInputElement>(".project-search");
+    const cards = Array.from(section.querySelectorAll<HTMLElement>(".more-project-card"));
+    const results = section.querySelector<HTMLElement>(".project-results");
+    const empty = section.querySelector<HTMLElement>(".project-empty");
+    const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>(".project-filter"));
+    const resultTemplate = results?.dataset.resultsTemplate ?? "{count}";
+    let activeFilter = "all";
+
+    const update = () => {
+      const query = search?.value.trim().toLocaleLowerCase() ?? "";
+      let count = 0;
+      for (const card of cards) {
+        const category = activeFilter === "all"
+          || (activeFilter === "archived" ? card.dataset.archived === "true" : card.dataset.kind === activeFilter);
+        const matches = category && (card.dataset.search ?? "").includes(query);
+        card.hidden = !matches;
+        if (matches) count += 1;
+      }
+      if (results) results.textContent = resultTemplate.replace("{count}", String(count));
+      if (empty) empty.hidden = count !== 0;
+    };
+
+    search?.addEventListener("input", update);
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter ?? "all";
+        for (const candidate of buttons) {
+          const selected = candidate === button;
+          candidate.classList.toggle("is-active", selected);
+          candidate.setAttribute("aria-pressed", String(selected));
+        }
+        update();
+      });
+    }
+    update();
+  });
+</script>
+
+<style>
+  .more-projects { max-width: 1280px; margin: 0 auto; }
+  .more-projects h1 { margin-bottom: 0.4rem; }
+  .more-projects-intro { color: var(--text-muted); margin: 0 0 1.5rem; }
+  .project-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .project-search { flex: 1 1 240px; min-width: 0; padding: 0.7rem 0.85rem; color: var(--text); background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+  .project-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-filter { border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.8rem; color: var(--text-secondary); background: var(--bg-secondary); font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .project-filter:hover, .project-filter.is-active { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--bg-secondary)); }
+  .project-results { min-height: 1.4em; margin: 0.8rem 0; color: var(--text-muted); font-size: 0.9rem; }
+  .more-project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
+  .more-project-card { min-width: 0; display: flex; flex-direction: column; padding: 1.15rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); }
+  .more-project-card[hidden] { display: none; }
+  .card-heading { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+  .card-heading h2 { min-width: 0; overflow-wrap: anywhere; margin: 0; color: var(--accent); font-size: 1.1rem; }
+  .project-icon { width: 40px; height: 40px; flex: 0 0 40px; object-fit: contain; border-radius: 8px; }
+  .icon-fallback { display: grid; place-items: center; background: var(--bg); border: 1px solid var(--border); color: var(--accent); font-weight: 700; }
+  .archived-badge { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 0.18rem 0.5rem; color: var(--text-muted); font-size: 0.72rem; }
+  .project-description { flex: 1; margin: 0.85rem 0 1rem; color: var(--text-muted); line-height: 1.5; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.8rem; border-top: 1px solid var(--border); padding-top: 0.75rem; }
+  .project-links a { color: var(--accent); font-size: 0.9rem; text-decoration: none; }
+  .project-links a:hover { text-decoration: underline; }
+  .project-empty { color: var(--text-muted); text-align: center; padding: 2rem 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 600px) { .project-controls { align-items: stretch; } .project-search { flex-basis: 100%; } }
+</style>

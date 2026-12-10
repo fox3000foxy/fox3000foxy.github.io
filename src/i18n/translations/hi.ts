@@ -7,6 +7,7 @@ const hi: TranslationMap = {
 	"nav.tags": "टैग",
 	"nav.archive": "संग्रह",
 	"nav.projects": "प्रोजेक्ट",
+	"nav.moreProjects": "और प्रोजेक्ट",
 	"nav.portfolio": "पुराना",
 	"blog.title": "ब्लॉग पोस्ट",
 	"blog.search": "लेख खोजें…",

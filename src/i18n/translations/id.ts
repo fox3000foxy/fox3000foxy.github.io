@@ -7,6 +7,7 @@ const id: TranslationMap = {
 	"nav.tags": "Tag",
 	"nav.archive": "Arsip",
 	"nav.projects": "Proyek",
+	"nav.moreProjects": "Proyek lainnya",
 	"nav.portfolio": "Warisan",
 	"blog.title": "Artikel Blog",
 	"blog.search": "Cari artikel…",

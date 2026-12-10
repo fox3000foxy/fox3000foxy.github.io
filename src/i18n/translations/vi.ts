@@ -7,6 +7,7 @@ const vi: TranslationMap = {
 	"nav.tags": "Thẻ",
 	"nav.archive": "Lưu trữ",
 	"nav.projects": "Dự án",
+	"nav.moreProjects": "Thêm dự án",
 	"nav.portfolio": "Di sản",
 	"blog.title": "Bài viết",
 	"blog.search": "Tìm kiếm bài viết…",

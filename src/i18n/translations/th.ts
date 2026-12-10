@@ -7,6 +7,7 @@ const th: TranslationMap = {
 	"nav.tags": "แท็ก",
 	"nav.archive": "คลังเก็บ",
 	"nav.projects": "โปรเจกต์",
+	"nav.moreProjects": "โปรเจกต์เพิ่มเติม",
 	"nav.portfolio": "ผลงานเก่า",
 	"blog.title": "บทความ",
 	"blog.search": "ค้นหาบทความ…",

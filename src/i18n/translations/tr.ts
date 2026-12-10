@@ -6,6 +6,7 @@ const tr: TranslationMap = {
 	"nav.blog": "Blog",
 	"nav.archive": "Arşiv",
 	"nav.projects": "Projeler",
+	"nav.moreProjects": "Daha fazla proje",
 	"nav.portfolio": "Legacy",
 	"blog.title": "Blog Yazıları",
 	"blog.search": "Makale ara…",

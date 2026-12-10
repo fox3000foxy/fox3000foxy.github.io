@@ -6,6 +6,7 @@ const ru: TranslationMap = {
 	"nav.blog": "Блог",
 	"nav.archive": "Архив",
 	"nav.projects": "Проекты",
+	"nav.moreProjects": "Другие проекты",
 	"nav.portfolio": "Legacy",
 	"blog.title": "Статьи",
 	"blog.search": "Поиск…",

@@ -7,6 +7,7 @@ const ar: TranslationMap = {
 	"nav.tags": "الوسوم",
 	"nav.archive": "الأرشيف",
 	"nav.projects": "المشاريع",
+	"nav.moreProjects": "المزيد من المشاريع",
 	"nav.portfolio": "السابق",
 	"blog.title": "مقالات المدونة",
 	"blog.search": "بحث في المقالات…",

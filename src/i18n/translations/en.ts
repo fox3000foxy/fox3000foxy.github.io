@@ -7,6 +7,7 @@ const en: TranslationMap = {
 	"nav.tags": "Tags",
 	"nav.archive": "Archive",
 	"nav.projects": "Projects",
+	"nav.moreProjects": "More projects",
 	"nav.portfolio": "Legacy",
 	"blog.title": "Blog Posts",
 	"blog.search": "Search articles…",
