@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" role="img" aria-labelledby="title desc">
+  <title id="title">AuroFlow image preparation timings</title>
+  <desc id="desc">Historical measurements: preparation without cache took 52.79 seconds. With cache, restore took about 39 seconds and preparation took 3.46 seconds, for 42.46 seconds total. These are preparation timings, not full Windows startup measurements.</desc>
+  <style>
+    text{font:600 16px system-ui,sans-serif;fill:#172033}.note{font:14px system-ui,sans-serif;fill:#334155}.axis{stroke:#64748b;stroke-width:2}.grid{stroke:#cbd5e1;stroke-width:1}.bar1{fill:#2563eb}.bar2{fill:#7c3aed}.bar3{fill:#10b981}.bar4{fill:#f59e0b}
+    @media(prefers-color-scheme:dark){.chart-bg{fill:#111827}text{fill:#f8fafc}.note{fill:#e2e8f0}.axis{stroke:#cbd5e1}.grid{stroke:#475569}.bar1{fill:#60a5fa}.bar2{fill:#a78bfa}.bar3{fill:#34d399}.bar4{fill:#fbbf24}}
+  </style>
+  <rect x="8" y="8" width="804" height="374" rx="20" class="chart-bg" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="32" y="42" font-size="21">Image preparation time (seconds)</text>
+  <line x1="235" y1="75" x2="235" y2="278" class="axis"/><line x1="235" y1="278" x2="760" y2="278" class="axis"/>
+  <g class="note"><text x="228" y="302">0</text><text x="325" y="302">10</text><text x="425" y="302">20</text><text x="525" y="302">30</text><text x="625" y="302">40</text><text x="725" y="302">50</text></g>
+  <g class="grid"><path d="M335 75v203M435 75v203M535 75v203M635 75v203M735 75v203"/></g>
+  <text x="28" y="112">Without cache</text><rect x="235" y="88" width="528" height="34" rx="7" class="bar1"/><text x="773" y="112">52.79 s</text>
+  <text x="28" y="170">Cache restore</text><rect x="235" y="146" width="390" height="34" rx="7" class="bar2"/><text x="635" y="170">≈39 s</text>
+  <text x="28" y="228">Cached preparation</text><rect x="235" y="204" width="35" height="34" rx="7" class="bar3"/><text x="280" y="228">3.46 s</text>
+  <text x="28" y="270">Cached total</text><rect x="235" y="246" width="425" height="34" rx="7" class="bar4"/><text x="670" y="270">42.46 s</text>
+  <text x="32" y="340" class="note">Historical engine measurements · totals include cache restore; not full Windows startup.</text>
+  <text x="32" y="362" class="note">Approximate restore duration; preparation values and reported total are shown as documented.</text>
+</svg>

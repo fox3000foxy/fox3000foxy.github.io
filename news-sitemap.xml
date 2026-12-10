@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://fox3000foxy.com/blog/github-music-rss-sharding</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Fox's Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09</news:publication_date>
+      <news:title>How I Used GitHub to Host My Music Library</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://fox3000foxy.com/blog/comment-j-ai-reconstruit-les-filtres-vocaux-discord</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Fox's Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09</news:publication_date>
+      <news:title>I Tried to Resurrect Discord&apos;s Voice Filters</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://fox3000foxy.com/blog/auroflow-github-actions-vm</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Fox's Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09</news:publication_date>
+      <news:title>AuroFlow: What If GitHub Actions Could Host a Windows Virtual Machine?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://fox3000foxy.com/blog/piperbot-synthese-vocale-serverless</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Fox's Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09</news:publication_date>
+      <news:title>PiperBot: giving a Discord bot a voice with serverless text-to-speech</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://fox3000foxy.com/blog/leanmcp-capacites-agentiques</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Fox's Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09</news:publication_date>
+      <news:title>LeanMCP: giving AI agentic capabilities without handing it the keys to the system</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://fox3000foxy.com/blog/voracle-conversion-vocale-locale</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Fox's Blog</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09</news:publication_date>
+      <news:title>Voracle: local voice conversion, from the lab to Android and Chromium</news:title>
+    </news:news>
+  </url>
+</urlset>
