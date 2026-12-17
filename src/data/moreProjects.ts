@@ -40,7 +40,6 @@ export const moreProjects: MoreProject[] = [
 		id: "shugoi",
 		name: "Shugoi",
 		url: "https://shugoi.com/",
-		source: "https://github.com/ShugoiTeam",
 		kind: "collaborative",
 		descriptions: {
 			en: "A browser-fingerprinting and anti-abuse project from ShugoiTeam.",
@@ -91,7 +90,7 @@ export const moreProjects: MoreProject[] = [
 		name: "Sabaki",
 		url: "https://sabaki.fox3000foxy.com/",
 		source: "https://github.com/sabaki-js/sabaki",
-		kind: "collaborative",
+		kind: "personal",
 		descriptions: {
 			en: "A compact TypeScript router for typed decisions and specialist plugins.",
 			fr: "Un routeur TypeScript compact pour les décisions typées et les extensions spécialisées.",
@@ -115,7 +114,7 @@ export const moreProjects: MoreProject[] = [
 		id: "eminium",
 		name: "Eminium",
 		url: "https://eminium.ovh/",
-		kind: "collaborative",
+		kind: "personal",
 		descriptions: {
 			en: "A Minecraft community and game server.",
 			fr: "Une communauté Minecraft et son serveur de jeu.",
@@ -140,7 +139,7 @@ export const moreProjects: MoreProject[] = [
 		name: "Nibi",
 		url: "https://nibi.vercel.app/",
 		source: "https://github.com/Let-s-Learn-Japanese-Together/Nibi",
-		kind: "collaborative",
+		kind: "personal",
 		descriptions: {
 			en: "A dining concierge for a Japanese-learning community.",
 			fr: "Un concierge de restauration pour une communauté d’apprentissage du japonais.",
@@ -359,7 +358,7 @@ export const moreProjects: MoreProject[] = [
 		id: "nausicaa",
 		name: "Nausicaa",
 		url: "https://nausicaa-game.github.io/",
-		kind: "collaborative",
+		kind: "personal",
 		archived: true,
 		descriptions: {
 			en: "An archived turn-based strategy game built around mythological creatures.",

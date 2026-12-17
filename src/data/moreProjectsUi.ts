@@ -2,6 +2,7 @@ import type { Lang } from "../i18n/types";
 
 export interface MoreProjectsUi {
 	title: string;
+	moreTitle: string;
 	repositories: string;
 	intro: string;
 	search: string;
@@ -20,6 +21,7 @@ export interface MoreProjectsUi {
 export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	en: {
 		title: "Projects",
+		moreTitle: "More projects",
 		repositories: "GitHub",
 		intro:
 			"A selection of side projects, experiments, hosted services, and older work, separate from my GitHub repository list.",
@@ -37,6 +39,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	fr: {
 		title: "Projets",
+		moreTitle: "Autres projets",
 		repositories: "GitHub",
 		intro:
 			"Une sélection de projets personnels, d’expérimentations, de services hébergés et d’anciens travaux, en complément de la liste de mes dépôts GitHub.",
@@ -54,6 +57,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	zh: {
 		title: "项目",
+		moreTitle: "更多项目",
 		repositories: "GitHub",
 		intro:
 			"这里精选了一些个人项目、实验、托管服务和旧作品，与 GitHub 仓库列表分开。",
@@ -71,6 +75,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	ja: {
 		title: "プロジェクト",
+		moreTitle: "その他のプロジェクト",
 		repositories: "GitHub",
 		intro:
 			"GitHubリポジトリ一覧とは別に、個人制作、実験、ホスト中のサービス、過去の作品を紹介します。",
@@ -88,6 +93,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	ko: {
 		title: "프로젝트",
+		moreTitle: "더 많은 프로젝트",
 		repositories: "GitHub",
 		intro:
 			"GitHub 저장소 목록과 별도로 개인 프로젝트, 실험, 호스팅 서비스와 이전 작업을 소개합니다.",
@@ -105,6 +111,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	tr: {
 		title: "Projeler",
+		moreTitle: "Daha fazla proje",
 		repositories: "GitHub",
 		intro:
 			"GitHub depo listemden ayrı olarak kişisel projeler, deneyler, barındırılan hizmetler ve eski çalışmalar.",
@@ -122,6 +129,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	it: {
 		title: "Progetti",
+		moreTitle: "Altri progetti",
 		repositories: "GitHub",
 		intro:
 			"Una selezione di progetti personali, esperimenti, servizi ospitati e lavori passati, separata dall’elenco dei repository GitHub.",
@@ -139,6 +147,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	de: {
 		title: "Projekte",
+		moreTitle: "Weitere Projekte",
 		repositories: "GitHub",
 		intro:
 			"Eine Auswahl persönlicher Projekte, Experimente, gehosteter Dienste und älterer Arbeiten, getrennt von meiner GitHub-Repository-Liste.",
@@ -156,6 +165,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	ru: {
 		title: "Проекты",
+		moreTitle: "Другие проекты",
 		repositories: "GitHub",
 		intro:
 			"Подборка личных проектов, экспериментов, размещённых сервисов и старых работ отдельно от списка репозиториев GitHub.",
@@ -173,6 +183,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	es: {
 		title: "Proyectos",
+		moreTitle: "Más proyectos",
 		repositories: "GitHub",
 		intro:
 			"Una selección de proyectos personales, experimentos, servicios alojados y trabajos anteriores, aparte de mi lista de repositorios de GitHub.",
@@ -190,6 +201,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	pt: {
 		title: "Projetos",
+		moreTitle: "Mais projetos",
 		repositories: "GitHub",
 		intro:
 			"Uma seleção de projetos pessoais, experimentos, serviços hospedados e trabalhos antigos, separada da minha lista de repositórios do GitHub.",
@@ -207,6 +219,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	id: {
 		title: "Proyek",
+		moreTitle: "Proyek lainnya",
 		repositories: "GitHub",
 		intro:
 			"Pilihan proyek pribadi, eksperimen, layanan yang dihosting, dan karya lama, terpisah dari daftar repositori GitHub saya.",
@@ -224,6 +237,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	hi: {
 		title: "प्रोजेक्ट",
+		moreTitle: "और प्रोजेक्ट",
 		repositories: "GitHub",
 		intro:
 			"GitHub रिपॉज़िटरी सूची से अलग, व्यक्तिगत प्रोजेक्ट, प्रयोग, होस्ट की गई सेवाएँ और पुराने काम।",
@@ -241,6 +255,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	ar: {
 		title: "المشاريع",
+		moreTitle: "المزيد من المشاريع",
 		repositories: "GitHub",
 		intro:
 			"مجموعة من المشاريع الشخصية والتجارب والخدمات المستضافة والأعمال السابقة، منفصلة عن قائمة مستودعات GitHub.",
@@ -258,6 +273,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	vi: {
 		title: "Dự án",
+		moreTitle: "Thêm dự án",
 		repositories: "GitHub",
 		intro:
 			"Một số dự án cá nhân, thử nghiệm, dịch vụ được lưu trữ và công việc trước đây, tách biệt với danh sách kho GitHub.",
@@ -275,6 +291,7 @@ export const moreProjectsUi: Record<Lang, MoreProjectsUi> = {
 	},
 	th: {
 		title: "โปรเจกต์",
+		moreTitle: "โปรเจกต์เพิ่มเติม",
 		repositories: "GitHub",
 		intro:
 			"รวมโปรเจกต์ส่วนตัว การทดลอง บริการที่โฮสต์ และผลงานเก่า แยกจากรายการรีโพซิทอรี GitHub",

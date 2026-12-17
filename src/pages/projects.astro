@@ -14,7 +14,7 @@ const pageJsonLd = breadcrumbJsonLd([
 ]);
 const projectIcon = (id: string) => {
   for (const extension of ["png", "jpg", "ico"]) {
-    const iconPath = `/project-icons/${id}.${extension}`;
+    const iconPath = `/icons/more-projects/${id}.${extension}`;
     if (existsSync(path.join(process.cwd(), "public", iconPath.slice(1)))) return iconPath;
   }
   return undefined;
@@ -33,7 +33,7 @@ const projectIcon = (id: string) => {
     return (
       <section class="more-projects lang-content" data-lang={lang} aria-labelledby={`more-projects-title-${lang}`}>
         <h1 id={`more-projects-title-${lang}`}>{ui.title}</h1>
-        <p><a href="/more-projects">{ui.repositories}</a></p>
+        <p><a href="/more-projects">{ui.moreTitle}</a></p>
         <p class="more-projects-intro">{ui.intro}</p>
         <div class="project-controls">
           <label class="sr-only" for={`project-search-${lang}`}>{ui.search}</label>

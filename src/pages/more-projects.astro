@@ -1,156 +1,201 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { fetchRepos } from "../lib/github";
+import { moreProjects } from "../data/moreProjects";
+import { moreProjectsUi } from "../data/moreProjectsUi";
+import { ALL_LANGS } from "../i18n/types";
+import type { Lang } from "../i18n/types";
+import projectIcons from "../data/moreProjectIcons.json";
 import { breadcrumbJsonLd } from "../lib/schema";
 
-const LANGUAGE_COLORS: Record<string, string> = {
-  TypeScript: "#3178c6", JavaScript: "#f1e05a", Python: "#3572A5",
-  Java: "#b07219", "C#": "#178600", "C++": "#f34b7d", C: "#555555",
-  HTML: "#e34c26", CSS: "#563d7c", Rust: "#dea584", Go: "#00ADD8",
-  Kotlin: "#A97BFF", Swift: "#F05138", Ruby: "#701516", PHP: "#4F5D95",
-  Shell: "#89e051", Lua: "#000080", Dart: "#00B4AB", Vue: "#41b883",
-};
-const LANG_PRIORITY = ["TypeScript", "JavaScript", "Python", "Java", "C#", "C++", "C", "Kotlin", "Rust", "Go", "Swift", "Ruby", "PHP", "Shell", "Lua", "Dart", "HTML", "CSS", "Vue"];
-
-let repos: Awaited<ReturnType<typeof fetchRepos>> = [];
-let error = "";
-try {
-  repos = await fetchRepos();
-} catch (e) {
-  error = (e as Error).message;
-}
-
-const sortedRepos = [...repos].sort((a, b) => {
-  const ia = LANG_PRIORITY.indexOf(a.language ?? "");
-  const ib = LANG_PRIORITY.indexOf(b.language ?? "");
-  const pa = ia === -1 ? LANG_PRIORITY.length : ia;
-  const pb = ib === -1 ? LANG_PRIORITY.length : ib;
-  if (pa !== pb) return pa - pb;
-  return new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime();
-});
-
-const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
-const cutoff = Date.now() - ONE_YEAR_MS;
-const active = sortedRepos.filter((r) => !r.fork && new Date(r.pushed_at).getTime() > cutoff);
-const lessActive = sortedRepos.filter((r) => !r.fork && new Date(r.pushed_at).getTime() <= cutoff);
-const forked = sortedRepos.filter((r) => r.fork);
-
-function formatDate(d: string): string {
-  const diff = Date.now() - new Date(d).getTime();
-  const days = Math.floor(diff / 86400000);
-  if (days < 1) return "today";
-  if (days < 30) return `${days}d ago`;
-  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
-  return `${Math.floor(days / 365)}y ago`;
-}
-const langColor = (l: string | null) => LANGUAGE_COLORS[l ?? ""] ?? "#ccc";
-const projectsJsonLd = breadcrumbJsonLd([
-  { name: "Home", url: "/" },
-  { name: "More projects", url: "/more-projects" },
+const pageJsonLd = breadcrumbJsonLd([
+	{ name: "Home", url: "/" },
+	{ name: "Projects", url: "/projects" },
+	{ name: "More projects", url: "/more-projects" },
 ]);
+
+const projectIcon = (id: string) =>
+	projectIcons[id as keyof typeof projectIcons];
+
+const initials = (name: string) =>
+	name
+		.split(/[\s-]+/)
+		.slice(0, 2)
+		.map((part) => part[0])
+		.join("")
+		.toUpperCase();
 ---
 
-<BaseLayout canonical="/more-projects" title="More projects" description="My open-source projects -- active, less active, forks and contributions" extraHead={`<script type="application/ld+json">${projectsJsonLd}</script>`} wide>
-  <div class="project-list">
-    <h1>More projects</h1>
-    <p><a href="/projects">Projects &amp; websites</a></p>
-    <p class="project-subtitle">{repos.length} repositories</p>
-    {error && <p class="projects-error">⚠️ {error}</p>}
+<BaseLayout
+	title="More projects"
+	description="A selection of side projects, experiments, hosted services, and older work."
+	canonical="/more-projects"
+	extraHead={`<script type="application/ld+json">${pageJsonLd}</script>`}
+	wide
+>
+	{
+		ALL_LANGS.map((lang) => {
+			const ui = moreProjectsUi[lang as Lang];
+			return (
+				<section class="more-projects lang-content" data-lang={lang} aria-labelledby={`more-projects-title-${lang}`}>
+					<div class="page-heading">
+						<p class="eyebrow">{ui.results.replace("{count}", String(moreProjects.length))}</p>
+						<h1 id={`more-projects-title-${lang}`}>{ui.moreTitle}</h1>
+						<p class="intro">{ui.intro}</p>
+					</div>
 
-    {active.length > 0 && (
-      <section class="project-section">
-        <h3 class="project-section-title">Active</h3>
-        <div class="project-grid">
-          {active.map((repo) => (
-            <a href={`/projects/${repo.name}`} class="project-card">
-              <div class="project-card-body">
-                <h3 class="project-card-title">{repo.name}</h3>
-                <p class="project-card-desc">{repo.description ?? <em>No description</em>}</p>
-              </div>
-              <div class="project-card-footer">
-                <div>
-                  {repo.language && <span class="project-lang"><span class="lang-dot" style={`background-color:${langColor(repo.language)}`}></span>{repo.language}</span>}
-                  {repo.stargazers_count > 0 && <span class="project-stars">⭐ {repo.stargazers_count}</span>}
-                </div>
-                <span class="repo-updated">{formatDate(repo.pushed_at)}</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
+					<div class="project-controls">
+						<label class="search-wrap" for={`project-search-${lang}`}>
+							<span class="search-icon" aria-hidden="true">⌕</span>
+							<span class="visually-hidden">{ui.search}</span>
+							<input
+								id={`project-search-${lang}`}
+								class="project-search"
+								type="search"
+								placeholder={ui.search}
+								autocomplete="off"
+							/>
+						</label>
+						<div class="filters" role="group" aria-label={ui.title}>
+							{(["all", "personal", "collaborative", "hosted", "archived"] as const).map((filter) => (
+								<button
+									type="button"
+									class:list={["filter-button", { active: filter === "all" }]}
+									data-filter={filter}
+									aria-pressed={filter === "all"}
+								>
+									{ui[filter]}
+								</button>
+							))}
+						</div>
+					</div>
 
-    {lessActive.length > 0 && (
-      <section class="project-section">
-        <h3 class="project-section-title">Less active</h3>
-        <div class="project-grid">
-          {lessActive.map((repo) => (
-            <a href={`/projects/${repo.name}`} class="project-card">
-              <div class="project-card-body">
-                <h3 class="project-card-title">{repo.name}</h3>
-                <p class="project-card-desc">{repo.description ?? <em>No description</em>}</p>
-              </div>
-              <div class="project-card-footer">
-                <div>
-                  {repo.language && <span class="project-lang"><span class="lang-dot" style={`background-color:${langColor(repo.language)}`}></span>{repo.language}</span>}
-                  {repo.stargazers_count > 0 && <span class="project-stars">⭐ {repo.stargazers_count}</span>}
-                </div>
-                <span class="repo-updated">{formatDate(repo.pushed_at)}</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {forked.length > 0 && (
-      <section class="project-section">
-        <h3 class="project-section-title">Forks & contributions</h3>
-        <div class="project-grid">
-          {forked.map((repo) => (
-            <a href={repo.html_url} target="_blank" rel="noopener noreferrer" class="project-card">
-              <div class="project-card-body">
-                <h3 class="project-card-title">{repo.name}</h3>
-                <p class="project-card-desc">{repo.description ?? <em>No description</em>}</p>
-              </div>
-              <div class="project-card-footer">
-                <div>
-                  {repo.language && <span class="project-lang"><span class="lang-dot" style={`background-color:${langColor(repo.language)}`}></span>{repo.language}</span>}
-                  {repo.stargazers_count > 0 && <span class="project-stars">⭐ {repo.stargazers_count}</span>}
-                </div>
-                <span class="repo-updated">{formatDate(repo.pushed_at)}</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
-  </div>
+					<p class="results-count" data-results-template={ui.results} aria-live="polite">
+						{ui.results.replace("{count}", String(moreProjects.length))}
+					</p>
+					<div class="project-grid">
+						{moreProjects.map((project) => (
+							<article
+								class="project-card"
+								data-category={project.kind}
+								data-archived={project.archived ? "true" : "false"}
+								data-search={`${project.name} ${project.descriptions[lang as Lang]} ${project.kind} ${project.archived ? ui.archived : ""}`.toLocaleLowerCase(lang)}
+							>
+								<div class="card-top">
+									{projectIcon(project.id) ? (
+										<img
+											src={projectIcon(project.id)}
+											class="project-icon"
+											alt=""
+											width="48"
+											height="48"
+											loading="lazy"
+											decoding="async"
+										/>
+									) : (
+										<span class="project-icon icon-fallback" aria-hidden="true">{initials(project.name)}</span>
+									)}
+									<div class="project-title-wrap">
+										<h2>{project.name}</h2>
+										<span class="kind-badge">{ui[project.kind]}</span>
+										{project.archived && <span class="archived-badge">{ui.archivedBadge}</span>}
+									</div>
+								</div>
+								<p class="description">{project.descriptions[lang as Lang]}</p>
+								<div class="card-links">
+									<a href={project.url} target="_blank" rel="noopener noreferrer">
+										{ui.website}<span aria-hidden="true"> ↗</span>
+									</a>
+									{project.source && (
+										<a href={project.source} target="_blank" rel="noopener noreferrer">
+											{ui.source}<span aria-hidden="true"> ↗</span>
+										</a>
+									)}
+								</div>
+							</article>
+						))}
+					</div>
+					<p class="no-results" hidden>{ui.empty}</p>
+				</section>
+			);
+		})
+	}
 </BaseLayout>
 
+<script>
+	document.querySelectorAll<HTMLElement>(".more-projects").forEach((section) => {
+		const search = section.querySelector<HTMLInputElement>(".project-search");
+		const cards = Array.from(section.querySelectorAll<HTMLElement>(".project-card"));
+		const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>(".filter-button"));
+		const count = section.querySelector<HTMLElement>(".results-count");
+		const empty = section.querySelector<HTMLElement>(".no-results");
+		const template = count?.dataset.resultsTemplate ?? "{count}";
+		let activeFilter = "all";
+
+		const update = () => {
+			const query = (search?.value ?? "").trim().toLocaleLowerCase();
+			let visible = 0;
+			for (const card of cards) {
+				const archived = card.dataset.archived === "true";
+				const matchesFilter =
+					activeFilter === "all" ||
+					(activeFilter === "archived" ? archived : card.dataset.category === activeFilter);
+				const matchesSearch = (card.dataset.search ?? "").includes(query);
+				const show = matchesFilter && matchesSearch;
+				card.hidden = !show;
+				if (show) visible += 1;
+			}
+			if (count) count.textContent = template.replace("{count}", String(visible));
+			if (empty) empty.hidden = visible > 0;
+		};
+
+		search?.addEventListener("input", update);
+		for (const button of buttons) {
+			button.addEventListener("click", () => {
+				activeFilter = button.dataset.filter ?? "all";
+				for (const candidate of buttons) {
+					const selected = candidate === button;
+					candidate.classList.toggle("active", selected);
+					candidate.setAttribute("aria-pressed", String(selected));
+				}
+				update();
+			});
+		}
+		update();
+	});
+</script>
+
 <style>
-  .project-list { max-width: 1280px; margin: 0 auto; text-align: left; }
-  .project-subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-  .projects-error { color: var(--accent); font-size: 0.85rem; }
-  .project-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  @media (max-width: 1024px) { .project-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 768px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 480px) { .project-grid { grid-template-columns: 1fr; } }
-  .project-card {
-    display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 10px; padding: 1.25rem 1.5rem; text-decoration: none; color: inherit;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; min-width: 0; overflow: hidden;
-  }
-  .project-card:hover { border-color: var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 15%, transparent); transform: translateY(-2px); }
-  .project-card-body { flex: 1; }
-  .project-card-title { margin: 0 0 0.5rem; font-size: 1.25rem; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .project-card:hover .project-card-title { color: var(--accent-hover); }
-  .project-card-desc { margin: 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
-  .project-card-footer { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; }
-  .project-lang { display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--text-muted); }
-  .lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .project-stars { font-size: 0.85rem; color: var(--text-muted); }
-  .project-section { margin-bottom: 2.5rem; }
-  .project-section-title { font-size: 1.3rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-hover); }
-  .repo-updated { font-size: 0.8rem; color: var(--text-dim); }
+	.more-projects { max-width: 1160px; margin: 0 auto; }
+	.page-heading { max-width: 760px; margin: 0 auto 2rem; text-align: center; }
+	.page-heading h1 { margin: 0.3rem 0 0.75rem; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.035em; }
+	.eyebrow { margin: 0; color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+	.intro { margin: 0; color: var(--text-muted); font-size: 1.05rem; line-height: 1.65; }
+	.project-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 auto 1rem; padding: 0.85rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; }
+	.search-wrap { display: flex; align-items: center; gap: 0.5rem; width: min(100%, 340px); padding: 0 0.8rem; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text-muted); }
+	.search-icon { font-size: 1.4rem; line-height: 1; }
+	.project-search { width: 100%; min-width: 0; padding: 0.7rem 0; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; }
+	.project-search::placeholder { color: var(--text-dim); }
+	.search-wrap:focus-within { border-color: var(--accent); }
+	.filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+	.filter-button { padding: 0.55rem 0.85rem; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text-muted); font: inherit; font-size: 0.85rem; cursor: pointer; transition: color 0.15s, background 0.15s, border-color 0.15s; }
+	.filter-button:hover, .filter-button.active { color: var(--text); background: color-mix(in srgb, var(--accent) 15%, var(--bg-card)); border-color: var(--accent); }
+	.results-count { min-height: 1.4em; margin: 0 0 0.8rem; color: var(--text-dim); font-size: 0.85rem; }
+	.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+	.project-card { display: flex; min-width: 0; min-height: 210px; flex-direction: column; padding: 1.2rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; }
+	.project-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 15%, transparent); }
+	.card-top { display: flex; align-items: center; gap: 0.85rem; min-width: 0; }
+	.project-icon { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-secondary); color: var(--accent); object-fit: contain; font-size: 0.95rem; font-weight: 750; }
+	.icon-fallback { display: grid; place-items: center; }
+	.project-title-wrap { min-width: 0; }
+	.project-title-wrap h2 { margin: 0; overflow-wrap: anywhere; color: var(--accent); font-size: 1.15rem; line-height: 1.3; }
+	.kind-badge { display: inline-block; margin: 0.3rem 0.3rem 0 0; padding: 0.15rem 0.45rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); font-size: 0.68rem; }
+	.archived-badge { display: inline-block; margin-top: 0.3rem; padding: 0.15rem 0.45rem; border: 1px solid var(--border-hover); border-radius: 999px; color: var(--text-dim); font-size: 0.68rem; }
+	.description { flex: 1; margin: 1rem 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; }
+	.card-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
+	.card-links a { color: var(--text-secondary); font-size: 0.83rem; text-decoration: none; }
+	.card-links a:hover { color: var(--accent); text-decoration: underline; }
+	.no-results { padding: 2rem 1rem; color: var(--text-muted); text-align: center; }
+	[hidden] { display: none !important; }
+	@media (max-width: 900px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .project-controls { align-items: stretch; flex-direction: column; } .search-wrap { width: auto; } }
+	@media (max-width: 560px) { .page-heading { margin-bottom: 1.4rem; text-align: start; } .project-grid { grid-template-columns: 1fr; gap: 0.75rem; } .project-card { min-height: 0; padding: 1rem; } .filters { gap: 0.35rem; } .filter-button { padding: 0.48rem 0.7rem; font-size: 0.8rem; } }
 </style>
