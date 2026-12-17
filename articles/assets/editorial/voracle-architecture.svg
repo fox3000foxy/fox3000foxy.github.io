@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-labelledby="title desc">
+  <title id="title">Voracle local voice-conversion pipeline</title>
+  <desc id="desc">Microphone audio is captured in continuous blocks, preprocessed into features, converted by MeanVC2 using a voice profile, then reconstructed by the Vocos vocoder. Output buffering feeds local monitoring or a compatible virtual audio input. Android and Chromium clients use platform-specific capture and buffering paths.</desc>
+  <style>
+    text{font:600 16px system-ui,sans-serif;fill:#172033}.small{font:13px system-ui,sans-serif;fill:#334155}.panel{fill:#f8fafc;stroke:#64748b;stroke-width:2}.blue{fill:#dbeafe;stroke:#2563eb}.violet{fill:#ede9fe;stroke:#6d28d9}.green{fill:#dcfce7;stroke:#15803d}.amber{fill:#fef3c7;stroke:#b45309}.line{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    @media(prefers-color-scheme:dark){text{fill:#f8fafc}.small{fill:#e2e8f0}.panel{fill:#111827;stroke:#cbd5e1}.blue{fill:#172554;stroke:#60a5fa}.violet{fill:#2e1065;stroke:#a78bfa}.green{fill:#052e16;stroke:#4ade80}.amber{fill:#451a03;stroke:#fbbf24}.line{stroke:#cbd5e1}}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#64748b"/></marker></defs>
+  <rect x="10" y="10" width="940" height="330" rx="22" class="panel"/>
+  <rect x="28" y="110" width="135" height="88" rx="13" class="blue"/><text x="95" y="147" text-anchor="middle">Microphone</text><text x="95" y="174" text-anchor="middle" class="small">audio blocks</text>
+  <rect x="205" y="110" width="160" height="88" rx="13" class="amber"/><text x="285" y="147" text-anchor="middle">Preprocess</text><text x="285" y="174" text-anchor="middle" class="small">features + windows</text>
+  <rect x="407" y="110" width="160" height="88" rx="13" class="violet"/><text x="487" y="147" text-anchor="middle">MeanVC2</text><text x="487" y="174" text-anchor="middle" class="small">voice conversion</text>
+  <rect x="609" y="110" width="145" height="88" rx="13" class="green"/><text x="681" y="147" text-anchor="middle">Vocos</text><text x="681" y="174" text-anchor="middle" class="small">waveform synthesis</text>
+  <rect x="796" y="110" width="135" height="88" rx="13" class="blue"/><text x="863" y="147" text-anchor="middle">Output buffer</text><text x="863" y="174" text-anchor="middle" class="small">monitor / input</text>
+  <path d="M163 154h42M365 154h42M567 154h42M754 154h42" class="line"/>
+  <rect x="170" y="245" width="250" height="60" rx="12" class="panel"/><text x="295" y="271" text-anchor="middle">Android client</text><text x="295" y="292" text-anchor="middle" class="small">native C++ capture path</text>
+  <rect x="540" y="245" width="250" height="60" rx="12" class="panel"/><text x="665" y="271" text-anchor="middle">Chromium client</text><text x="665" y="292" text-anchor="middle" class="small">AudioWorklet + worker</text>
+  <path d="M295 245v-35M665 245v-35" class="line"/>
+</svg>

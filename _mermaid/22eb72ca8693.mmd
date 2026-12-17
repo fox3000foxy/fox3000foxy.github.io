@@ -1,0 +1,11 @@
+flowchart TD
+    A[GitHub Releases] --> B[Golden Image Cache]
+    B --> C[Immutable QCOW2 Base]
+    H[Private Hugging Face Dataset] --> D[Previous Layers]
+    C --> D
+    D --> E[Writable Session Overlay]
+    E --> F[Windows VM - QEMU/KVM]
+    G[RDP Client] <-->|ngrok TCP| F
+    E --> I[Clean Shutdown]
+    I --> J[Compression and Integrity Checks]
+    J --> H

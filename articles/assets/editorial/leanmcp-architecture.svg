@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-labelledby="title desc">
+  <title id="title">LeanMCP request and execution boundary</title>
+  <desc id="desc">An MCP client sends an authenticated request to LeanMCP. LeanMCP validates the request and dispatches only an explicitly listed diagnostic action to a bounded worker. The action invokes a predefined executable with fixed arguments, and a structured response returns to the client. A worker limit is not a sandbox.</desc>
+  <style>
+    text{font:600 17px system-ui,sans-serif;fill:#172033}.small{font:14px system-ui,sans-serif;fill:#334155}.panel{fill:#f8fafc;stroke:#64748b;stroke-width:2}.blue{fill:#dbeafe;stroke:#2563eb}.violet{fill:#ede9fe;stroke:#6d28d9}.green{fill:#dcfce7;stroke:#15803d}.amber{fill:#fef3c7;stroke:#b45309}.line{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    @media(prefers-color-scheme:dark){text{fill:#f8fafc}.small{fill:#e2e8f0}.panel{fill:#111827;stroke:#cbd5e1}.blue{fill:#172554;stroke:#60a5fa}.violet{fill:#2e1065;stroke:#a78bfa}.green{fill:#052e16;stroke:#4ade80}.amber{fill:#451a03;stroke:#fbbf24}.line{stroke:#cbd5e1}}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#64748b"/></marker></defs>
+  <rect x="10" y="10" width="940" height="330" rx="22" class="panel"/>
+  <rect x="35" y="118" width="165" height="88" rx="14" class="blue"/><text x="117" y="153" text-anchor="middle">MCP client</text><text x="117" y="180" text-anchor="middle" class="small">authenticated request</text>
+  <rect x="265" y="118" width="180" height="88" rx="14" class="violet"/><text x="355" y="153" text-anchor="middle">LeanMCP</text><text x="355" y="180" text-anchor="middle" class="small">validate + route</text>
+  <rect x="510" y="55" width="190" height="82" rx="14" class="amber"/><text x="605" y="88" text-anchor="middle">Explicit tool list</text><text x="605" y="114" text-anchor="middle" class="small">named diagnostic action</text>
+  <rect x="510" y="205" width="190" height="82" rx="14" class="green"/><text x="605" y="238" text-anchor="middle">Bounded worker</text><text x="605" y="264" text-anchor="middle" class="small">timeout · output cap</text>
+  <rect x="765" y="118" width="160" height="88" rx="14" class="blue"/><text x="845" y="153" text-anchor="middle">Fixed executable</text><text x="845" y="180" text-anchor="middle" class="small">structured result</text>
+  <path d="M200 162h65M445 150l65-54M445 174l65 72M700 96l65 44M700 246l65-50" class="line"/>
+  <text x="36" y="320" class="small">Worker limits reduce resource risk; they do not isolate a process or create a sandbox.</text>
+</svg>
